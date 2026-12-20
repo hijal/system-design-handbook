@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: taskflow
       POSTGRES_DB: taskflow
     ports:
-      - '5446:5432'
+      - '127.0.0.1:5446:5432'
     cpus: 2
     shm_size: 256mb
     healthcheck:
