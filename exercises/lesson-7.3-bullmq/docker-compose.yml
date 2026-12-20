@@ -10,7 +10,7 @@ services:
     #   everysec     - fsync every second: a crash can lose at most ~1 second of writes
     command: redis-server --maxmemory 256mb --maxmemory-policy noeviction --appendonly yes --appendfsync everysec
     ports:
-      - '6381:6379'
+      - '127.0.0.1:6381:6379'
     volumes:
       - redis-data:/data
     healthcheck:
