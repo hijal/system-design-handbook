@@ -127,7 +127,7 @@ Here you see microservices' real benefit: in the monolith the export's bug shuts
   10                   99.00%      430 minutes
 ```
 
-If even half of the proposed 12 services sit on the board's path, then even with every one of them good (99.9%) the board is down three and a half hours a month - instead of the monolith's 43 minutes. A fallback takes that service off the path (like a parallel component) - so a fallback is not just nice UX, it is the arithmetic of availability.
+If even half of the proposed 12 services sit on the board's path, then even with every one of them good (99.9%) the board is down over four hours a month - instead of the monolith's 43 minutes. A fallback takes that service off the path (like a parallel component) - so a fallback is not just nice UX, it is the arithmetic of availability.
 
 And one cost the exercise does not measure: **finding out what broke.** In a monolith, one stack trace. In microservices a slow request crossed six services - where did the time go? For that you need distributed tracing (Lesson 10.4) - without it, on-call nights get long.
 

@@ -127,7 +127,7 @@ Lesson 6.1 এর partial failure - "কিছু অংশ কাজ করছ�
   10                   99.00%      430 minutes
 ```
 
-প্রস্তাবের ১২টা service এর অর্ধেকও যদি board এর পথে থাকে, প্রতিটা ভালো হলেও (99.9%) board মাসে সাড়ে তিন ঘণ্টা বন্ধ - monolith এর ৪৩ মিনিটের জায়গায়। Fallback থাকলে সেই service পথ থেকে বাদ যায় (parallel এর মতো) - তাই fallback শুধু সুন্দর UX না, availability এর গণিত।
+প্রস্তাবের ১২টা service এর অর্ধেকও যদি board এর পথে থাকে, প্রতিটা ভালো হলেও (99.9%) board মাসে চার ঘণ্টার বেশি বন্ধ - monolith এর ৪৩ মিনিটের জায়গায়। Fallback থাকলে সেই service পথ থেকে বাদ যায় (parallel এর মতো) - তাই fallback শুধু সুন্দর UX না, availability এর গণিত।
 
 আর একটা দাম যা exercise মাপে না: **কী ভাঙল, খোঁজা।** Monolith এ একটা stack trace। Microservices এ একটা ধীর request ছয়টা service পার হয়েছে - কোনটায় সময় গেল? এর জন্য distributed tracing (Lesson 10.4) - না থাকলে on-call এর রাত লম্বা।
 
