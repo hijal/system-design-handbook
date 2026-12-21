@@ -4,8 +4,8 @@ const config = ConfigSchema.parse(process.env);
 const { app, clicks } = createShortener(config);
 
 const flusher = setInterval(() => clicks.flush(), 1_000);
-const server = app.listen(config.PORT, () => {
-	console.log(`URL shortener running: ${config.SHORT_ORIGIN} (port ${config.PORT})`);
+const server = app.listen(config.PORT, '127.0.0.1', () => {
+	console.log(`URL shortener running: ${config.SHORT_ORIGIN} (http://127.0.0.1:${config.PORT})`);
 });
 
 const shutdown = (): void => {

@@ -117,6 +117,6 @@ app.get('/api/tasks', (_req: Request, res: Response<{ tasks: Task[]; count: numb
 });
 
 const PORT = 3000;
-app.listen(PORT, (): void => {
-	console.log(`TaskFlow idempotency demo server listening on port ${PORT}`);
+app.listen(PORT, '127.0.0.1', (): void => {
+	console.log(`TaskFlow idempotency demo server listening on http://127.0.0.1:${PORT}`);
 });
