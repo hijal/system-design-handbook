@@ -36,7 +36,7 @@
 					inLanguage: data.locale,
 					learningResourceType: data.lesson.kind === 'challenge' ? 'Exercise' : 'Lesson',
 					isPartOf: { '@type': 'Course', name: 'System Design Handbook', url: page.url.origin },
-					url: `${page.url.origin}${page.url.pathname}`
+					url: canonical
 				}
 			: null
 	);
@@ -185,7 +185,7 @@
 	{#if editions.includes('bn')}<link
 			rel="alternate"
 			hreflang="x-default"
-			href={`${page.url.origin}${page.url.pathname}`}
+			href={`${page.url.origin}${localizedHref(page.url.pathname, 'bn')}`}
 		/>{/if}
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- schemaScript is our own JSON.stringify output (lesson title + static copy, never user input), with "<" escaped -->
 	{@html schemaScript}</svelte:head
@@ -218,7 +218,7 @@
 					<span><Icon name="book" size={15} />{data.locale === 'bn' ? 'বাংলা' : 'English'}</span
 					>{#if data.lesson.available}<span
 							><Icon name="clock" size={15} />{data.lesson.minutes} {t.read}</span
-						><button class="copy-markdown" onclick={copyMarkdown}
+						><button class="copy-markdown" disabled={copyState === 'copying'} onclick={copyMarkdown}
 							><Icon name={copyState === 'copied' ? 'check' : 'copy'} size={14} /><span
 								aria-live="polite"
 								>{copyState === 'copied'
@@ -241,18 +241,18 @@
 						<details class="ai-actions" bind:this={aiMenu} onfocusout={closeAiMenuOnFocusLeave}>
 							<summary><Icon name="external" size={14} /><span>{t.moreWays}</span></summary>
 							<div class="ai-actions-menu">
-								<a href={mdUrl} target="_blank" rel="noopener" onclick={closeAiMenu}
+								<a href={mdUrl} target="_blank" rel="noopener noreferrer" onclick={closeAiMenu}
 									><Icon name="external" size={13} />{t.viewMarkdown}</a
 								><a
 									href={`https://chatgpt.com/?q=${encodeURIComponent(aiPrompt)}`}
 									onclick={closeAiMenu}
 									target="_blank"
-									rel="noopener"><Icon name="external" size={13} />{t.openChatGPT}</a
+									rel="noopener noreferrer"><Icon name="external" size={13} />{t.openChatGPT}</a
 								><a
 									href={`https://claude.ai/new?q=${encodeURIComponent(aiPrompt)}`}
 									onclick={closeAiMenu}
 									target="_blank"
-									rel="noopener"><Icon name="external" size={13} />{t.openClaude}</a
+									rel="noopener noreferrer"><Icon name="external" size={13} />{t.openClaude}</a
 								>
 							</div>
 						</details>{:else}<span>{t.coming}</span>{/if}

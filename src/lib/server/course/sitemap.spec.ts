@@ -38,7 +38,7 @@ describe('sitemap', () => {
 		const both = entry('https://example.com/lesson-1.1?lang=en');
 		expect(both).toContain('hreflang="bn" href="https://example.com/lesson-1.1?lang=bn"');
 		expect(both).toContain('hreflang="en" href="https://example.com/lesson-1.1?lang=en"');
-		expect(both).toContain('hreflang="x-default" href="https://example.com/lesson-1.1"');
+		expect(both).toContain('hreflang="x-default" href="https://example.com/lesson-1.1?lang=bn"');
 		const bnOnly = entry('https://example.com/lesson-1.2?lang=bn');
 		expect(bnOnly).not.toContain('hreflang="en"');
 	});

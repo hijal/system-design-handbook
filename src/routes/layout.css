@@ -179,19 +179,6 @@ html {
 	padding: 1px 5px;
 	font-size: 12px;
 }
-.language-label {
-	color: var(--muted);
-	white-space: nowrap;
-	margin-left: auto;
-	font-size: 13px;
-}
-.language-label span {
-	border: 1px solid var(--line);
-	border-radius: 4px;
-	margin-left: 10px;
-	padding: 4px;
-	font-size: 11px;
-}
 .search-results {
 	border: 1px solid var(--line);
 	max-height: 65vh;
@@ -670,7 +657,6 @@ html {
 	.brand {
 		min-width: 240px;
 	}
-	.language-label,
 	.note-label {
 		display: none;
 	}
@@ -804,9 +790,6 @@ html {
 	}
 	.intro > p {
 		font-size: 15px;
-	}
-	.desktop-break {
-		display: none;
 	}
 	.intro-actions {
 		gap: 18px;
@@ -943,13 +926,6 @@ html {
 	font-size: 10px;
 	line-height: 1.7;
 }
-.eyebrow-divider {
-	margin: 0 4px;
-	background: var(--line) !important;
-	border-radius: 0 !important;
-	width: 1px !important;
-	height: 11px !important;
-}
 .lesson-kicker {
 	font-family: var(--mono);
 	color: var(--muted);
@@ -1060,23 +1036,6 @@ html {
 .read-progress progress::-moz-progress-bar {
 	background: var(--green);
 }
-.reading-note {
-	border-top: 1px solid var(--line);
-	color: var(--muted);
-	margin-top: 30px;
-	padding: 19px 0;
-}
-.reading-note .eyebrow {
-	letter-spacing: 1px;
-	margin-top: 13px;
-	font-size: 8px;
-}
-.reading-note p {
-	color: var(--muted);
-	margin: 10px 0;
-	font-size: 12px;
-	line-height: 1.9;
-}
 .doc-content {
 	color: var(--ink);
 	overflow-wrap: break-word;
@@ -1151,8 +1110,6 @@ html {
 	text-decoration: underline var(--underline);
 }
 .doc-content a:hover {
-	-webkit-text-decoration-color: var(--green);
-	-webkit-text-decoration-color: var(--green);
 	-webkit-text-decoration-color: var(--green);
 	text-decoration-color: var(--green);
 }
@@ -1575,9 +1532,6 @@ html {
 .code-toolbar,
 .code-toolbar button {
 	font-size: 12px;
-}
-.reading-note p {
-	font-size: 13px;
 }
 .lesson-pagination strong {
 	font-size: 14px;
@@ -2059,7 +2013,7 @@ body:has(.reader-page) .workspace {
 .doc-content {
 	font-size: 16px;
 	line-height: 1.95;
-	color: var(--muted);
+	color: var(--ink);
 }
 .doc-content strong {
 	color: var(--heading);
@@ -2245,7 +2199,7 @@ body:has(.reader-page) .workspace {
 }
 
 /* Keep the outline pinned to the far right edge, independent of article width. */
-@media (min-width: 851px) {
+@media (min-width: 1101px) {
 	.workspace .reader-page {
 		max-width: none;
 		padding-right: 24px;
@@ -2727,8 +2681,6 @@ body:has(.reader-page) .workspace {
 		background-image: none;
 		overflow: visible;
 	}
-	.doc-content pre,
-	.doc-content table,
 	.doc-content blockquote,
 	.doc-content tr {
 		break-inside: avoid;

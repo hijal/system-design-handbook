@@ -24,7 +24,7 @@
 		name: 'System Design Handbook',
 		description: t.intro,
 		inLanguage: data.locale,
-		url: `${page.url.origin}/`,
+		url: canonical,
 		provider: { '@type': 'Organization', name: 'System Design Handbook' }
 	});
 	const schemaScript = $derived(
@@ -39,7 +39,11 @@
 	<link rel="canonical" href={canonical} />
 	<link rel="alternate" hreflang="bn" href={`${page.url.origin}${localizedHref('/', 'bn')}`} />
 	<link rel="alternate" hreflang="en" href={`${page.url.origin}${localizedHref('/', 'en')}`} />
-	<link rel="alternate" hreflang="x-default" href={`${page.url.origin}/`} />
+	<link
+		rel="alternate"
+		hreflang="x-default"
+		href={`${page.url.origin}${localizedHref('/', 'bn')}`}
+	/>
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- schemaScript is our own JSON.stringify output (curriculum titles + static copy, never user input), with "<" escaped -->
 	{@html schemaScript}
 </svelte:head>
@@ -130,7 +134,7 @@
 						><Icon name="arrow" size={18} />
 					</div>
 					<h3>{module.title}</h3>
-					<p>{descriptions[module.id] ?? 'Concept, practice আর design trade-off-ধাপে ধাপে।'}</p>
+					<p>{descriptions[module.id] ?? 'Concept, practice আর design trade-off - ধাপে ধাপে।'}</p>
 					<div class="card-bottom">
 						<span><Icon name="book" size={14} />{count} lessons</span><span
 							class:ready={ready > 0}

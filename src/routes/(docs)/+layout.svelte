@@ -14,6 +14,7 @@
 	let searchInput: HTMLInputElement;
 	let searchWrap: HTMLDivElement;
 	let mobileToggle: HTMLButtonElement;
+	let sidebarEl: HTMLElement;
 	let expanded = $state<Record<number, boolean>>({});
 	let searchResults = $state<SearchResult[]>([]);
 	let searchTotal = $state(0);
@@ -45,9 +46,15 @@
 		}
 		searching = true;
 		let cancelled = false;
+		const controller = new AbortController();
 		const timer = setTimeout(() => {
-			fetch(`/search?q=${encodeURIComponent(q)}&lang=${data.locale}`)
-				.then((res) => res.json() as Promise<{ results: SearchResult[]; total: number }>)
+			fetch(`/search?q=${encodeURIComponent(q)}&lang=${data.locale}`, {
+				signal: controller.signal
+			})
+				.then((res) => {
+					if (!res.ok) throw new Error(`HTTP ${res.status}`);
+					return res.json() as Promise<{ results: SearchResult[]; total: number }>;
+				})
 				.then((body) => {
 					if (cancelled) return;
 					searchResults = body.results;
@@ -65,6 +72,7 @@
 		return () => {
 			cancelled = true;
 			clearTimeout(timer);
+			controller.abort();
 		};
 	});
 	$effect(() => {
@@ -121,6 +129,7 @@
 	}
 	$effect(() => {
 		document.documentElement.classList.toggle('nav-locked', mobileOpen);
+		if (mobileOpen) sidebarEl?.focus({ preventScroll: true });
 	});
 	$effect(() => {
 		const wide = window.matchMedia('(width > 850px)');
@@ -235,7 +244,13 @@
 </header>
 {#if mobileOpen}<button class="nav-backdrop" aria-label={t.closeNav} onclick={closeMobileNav}
 	></button>{/if}
-<aside class:mobile-open={mobileOpen} class="sidebar" aria-label={t.curriculumNav}>
+<aside
+	bind:this={sidebarEl}
+	tabindex="-1"
+	class:mobile-open={mobileOpen}
+	class="sidebar"
+	aria-label={t.curriculumNav}
+>
 	<div class="sidebar-inner">
 		<div class="sidebar-caption">YOUR LEARNING SPACE</div>
 		<a
