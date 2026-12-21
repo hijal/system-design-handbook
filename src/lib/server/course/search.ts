@@ -15,15 +15,22 @@ export type SearchResult = { id: string; title: string; href: string; snippet: s
 export type SearchResponse = { results: SearchResult[]; total: number };
 const maxQueryLength = 100;
 
+function normalizeText(value: string): string {
+	return value.normalize('NFC');
+}
+
 function toPlainText(raw: string): string {
-	return lessonBody(raw)
-		.replace(/```[\s\S]*?```/g, ' ')
-		.replace(/`[^`]*`/g, ' ')
-		.replace(/!\[[^\]]*]\([^)]*\)/g, ' ')
-		.replace(/\[([^\]]*)]\([^)]*\)/g, '$1')
-		.replace(/[#>*_~|]/g, ' ')
-		.replace(/\s+/g, ' ')
-		.trim();
+	return normalizeText(
+		lessonBody(raw)
+			.replace(/```[\s\S]*?```/g, ' ')
+			.replace(/`([^`]*)`/g, '$1')
+			.replace(/!\[[^\]]*]\([^)]*\)/g, ' ')
+			.replace(/\[([^\]]*)]\([^)]*\)/g, '$1')
+			.replace(/<[^>]+>/g, ' ')
+			.replace(/[#>*_~|]/g, ' ')
+			.replace(/\s+/g, ' ')
+			.trim()
+	);
 }
 
 const glossaryHeading = /^##\s+[৪4]\.\s.*Glossary.*$/m;
@@ -35,7 +42,7 @@ function glossaryTerms(raw: string): string[] {
 	const end = rest.search(/^##\s/m);
 	const section = end === -1 ? rest : rest.slice(0, end);
 	return [...section.matchAll(/^\|\s*\*\*([^*]+)\*\*\s*\|/gm)].map((term) =>
-		(term[1] ?? '').trim().toLocaleLowerCase()
+		normalizeText((term[1] ?? '').trim()).toLocaleLowerCase()
 	);
 }
 
@@ -45,7 +52,7 @@ export function buildSearchIndex(catalog: Catalog, locale: Locale): SearchIndexE
 		if (!lesson.available) continue;
 		const raw = catalog.contents.get(`${lesson.id}:${locale}`) ?? '';
 		const plain = toPlainText(raw);
-		const heading = `${lesson.id} ${lesson.title}`.toLocaleLowerCase();
+		const heading = normalizeText(`${lesson.id} ${lesson.title}`).toLocaleLowerCase();
 		entries.push({
 			id: lesson.id,
 			title: lesson.title,
@@ -72,7 +79,7 @@ function snippet(entry: SearchIndexEntry, query: string): string {
 // Lessons whose number or title match rank first, then lessons whose glossary defines the query,
 // then lessons that only mention it; within each group the curriculum order is kept.
 export function search(index: SearchIndexEntry[], rawQuery: string, limit = 20): SearchResponse {
-	const query = rawQuery.slice(0, maxQueryLength).trim().toLocaleLowerCase();
+	const query = normalizeText(rawQuery.slice(0, maxQueryLength).trim()).toLocaleLowerCase();
 	if (query.length < 2) return { results: [], total: 0 };
 	const matches = index.filter((entry) => entry.haystack.includes(query));
 	const titled = matches.filter((entry) => entry.heading.includes(query));

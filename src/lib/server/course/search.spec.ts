@@ -8,7 +8,8 @@ const base = `## ৯. Curriculum
 - 1.3 Not written yet
 ## ১০. Interaction Commands`;
 const sources = {
-	'/course/module-01/lesson-1.1-caching.md': '# 1.1\n\nKeep hot data close. See `redis` below.',
+	'/course/module-01/lesson-1.1-caching.md':
+		'# 1.1\n\nKeep hot data close. See `EXPLAIN ANALYZE` below.\n\n```ts\nconst hiddenFenceToken = 1;\n```\n\n<details><summary><strong>Answer Key</strong></summary>কাজ হয়েছে।</details>',
 	'/course/module-01/lesson-1.2-queues.md':
 		'# 1.2\n\nA queue sits in front of a slow worker, like a cache sits in front of a database.',
 	'/course/module-01/lesson-1.3-draft.md': '# 1.3'
@@ -24,10 +25,24 @@ describe('lesson search', () => {
 		expect(search(index, 'KEEP HOT').results[0]?.id).toBe('1.1');
 		expect(search(index, '1.2').results[0]?.id).toBe('1.2');
 	});
-	it('ignores short queries, unwritten lessons, and inline code', () => {
+	it('ignores short queries, unwritten lessons, fenced code blocks, and HTML tags', () => {
 		expect(search(index, 'c')).toEqual({ results: [], total: 0 });
 		expect(search(index, 'not written')).toEqual({ results: [], total: 0 });
-		expect(search(index, 'redis')).toEqual({ results: [], total: 0 });
+		expect(search(index, 'hiddenFenceToken')).toEqual({ results: [], total: 0 });
+		expect(search(index, 'details')).toEqual({ results: [], total: 0 });
+		expect(search(index, 'summary')).toEqual({ results: [], total: 0 });
+	});
+	it('indexes inline code terms and strips HTML tags from snippets', () => {
+		const res = search(index, 'explain analyze');
+		expect(res.results.map((r) => r.id)).toEqual(['1.1']);
+		expect(res.results[0]?.snippet).toContain('EXPLAIN ANALYZE');
+		expect(res.results[0]?.snippet).not.toMatch(/<\/?(?:details|summary|strong)/);
+	});
+	it('matches Bangla queries regardless of NFC vs decomposed nukta form', () => {
+		const decomposed = 'হয\u09bcেছে';
+		const precomposed = 'হ\u09dfেছে';
+		expect(search(index, decomposed).results.map((r) => r.id)).toEqual(['1.1']);
+		expect(search(index, precomposed).results.map((r) => r.id)).toEqual(['1.1']);
 	});
 	it('returns a snippet around the match', () => {
 		expect(search(index, 'database').results[0]?.snippet).toContain('in front of a database');
