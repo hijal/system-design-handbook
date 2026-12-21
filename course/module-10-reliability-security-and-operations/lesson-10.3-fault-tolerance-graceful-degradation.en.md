@@ -512,7 +512,7 @@ The two 99.5% dependencies are almost all of the damage - the other three togeth
 
 **Tier 1 - Runnable Code** (five scripts, all deterministic simulations; no Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-10.3-fault-tolerance/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.3-fault-tolerance) - `npm install`, then `npm run matrix`, `npm run redundancy`, `npm run brownout`, `npm run static`, `npm run chaos`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-10.3-fault-tolerance/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.3-fault-tolerance) - `npm install`, then `npm run matrix`, `npm run redundancy`, `npm run brownout`, `npm run static`, `npm run chaos`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `matrix` runs TaskFlow's seven journeys in code written two ways - the old code and code written with degradation in mind - killing each dependency once and slowing it once; then it measures availability over 10 years of simulated outages. `redundancy` puts the three-copy formula up against instance, AZ and deploy failures. `brownout` runs five policies side by side through the Monday-morning rush. `static` runs four config designs through a 45-minute control plane outage, with crashes and autoscaling. `chaos` measures blast radius and two kinds of abort rule - a loud bug, a subtle bug, and a harmless fault.
 

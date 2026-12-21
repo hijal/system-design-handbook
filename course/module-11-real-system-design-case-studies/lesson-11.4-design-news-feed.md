@@ -318,7 +318,7 @@ Ranking এর একটা নকশাগত প্রভাব: cursor আর
 
 **Tier 1 - Runnable Code** (তিনটা deterministic model আর একটা আসল Express + Zod hybrid feed service; Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.4-news-feed/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.4-news-feed) - `npm install`, তারপর `npm run estimate`, `npm run fanout`, `npm run read`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.4-news-feed/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.4-news-feed) - `npm install`, তারপর `npm run estimate`, `npm run fanout`, `npm run read`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `estimate` follower এর power law বণ্টন (গড় ২০০ তে মেলানো) থেকে traffic আর push, pull আর hybrid এর লেখা, পড়া আর cache হিসাব করে। `fanout` ১০ মিনিটের fan-out queue চালায়, celebrity দের post সহ, তিনটা নীতিতে। `read` একটা feed পড়ায় K টা fetch এর tail (hedge সহ) আর চলমান feed এ offset বনাম cursor মাপে। `smoke` একটা আসল hybrid feed service চালিয়ে ১০টা ধাপ দেখায়।
 

@@ -255,7 +255,7 @@ outbox, on top of the relay crashes: 15 worker crashes after sending the email; 
 | ---------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | full microservices                       | the team's size and boundaries aren't settled yet; the price of distributed transactions (9.1, 9.3)   | when a module's deploy rhythm and team diverge from the rest            |
 | active-active writes, in several regions | 10.8's pilot silently lost ~2,000 edits a day                                                         | if latency demands can't be met from the home region, with a CRDT model |
-| Kafka                                    | at ~90 events/s Redis Streams is enough; the cost of running another cluster (7.2)                    | when long replay history and many independent consumers are needed      |
+| Kafka                                    | at ~135 events/s Redis Streams is enough; the cost of running another cluster (7.2)                   | when long replay history and many independent consumers are needed      |
 | hash sharding today                      | 1.2: there's headroom for writes; the price of cross-shard queries and migration                      | 1.5's stage 4, on the cell path                                         |
 | pessimistic lock (`SELECT … FOR UPDATE`) | a lock can't be held through the user's thinking time; a lock across two HTTP requests is meaningless | for a small read-modify-write inside the server (e.g. a counter)        |
 | CRDT in descriptions                     | a non-goal; writing together is rare                                                                  | if user research shows demand for writing together                      |
@@ -353,7 +353,7 @@ Think before you look at the answers. Write at least two or three lines in your 
 
 **Tier 1 - Runnable Code** (Postgres + Redis in Docker; Express + Sequelize + Zod + BullMQ, real HTTP)
 
-> **Ready to run in the repo:** [`exercises/lesson-12.6-capstone-taskflow/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-12.6-capstone-taskflow) - `docker compose up -d --wait`, `npm install`, then `npm run smoke`, `npm run concurrency`, `npm run idempotency`, `npm run crash`, `npm run load`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-12.6-capstone-taskflow/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-12.6-capstone-taskflow) - `docker compose up -d --wait`, `npm install`, then `npm run smoke`, `npm run concurrency`, `npm run idempotency`, `npm run crash`, `npm run load`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `smoke` runs the write path's 11 steps over real HTTP. `concurrency` compares read-then-write and the optimistic lock on 50 simultaneous assignments. `idempotency` measures lost responses and retries, including concurrent pairs. `crash` injects crashes into three write orders. `load` measures this write path's throughput and latency.
 

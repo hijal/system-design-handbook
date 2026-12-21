@@ -352,7 +352,7 @@ In practice many systems keep both: `actorId` (for relationships and filtering) 
 
 **Tier 1 - Runnable Code**
 
-> **Ready to run in the repo:** [`exercises/lesson-5.2-data-modeling/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.2-data-modeling) - `docker compose up -d --wait && npm install`, then `npm run anomalies`, `npm run dashboard`, `npm run counter`. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-5.2-data-modeling/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.2-data-modeling) - `docker compose up -d --wait && npm install`, then `npm run anomalies`, `npm run dashboard`, `npm run counter`. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 This exercise holds the same TaskFlow data in two schemas - the hackathon's "everything in one table" version, and a normalised (3NF) version with the `openTaskCount` counter. Verified by running it in the sandbox: `tsc --noEmit` is clean, the three scripts' output matches the README, and the query plans were checked with `EXPLAIN ANALYZE`. (The scripts print their labels in Bangla; the output shown in this edition is translated - the numbers are identical.)
 

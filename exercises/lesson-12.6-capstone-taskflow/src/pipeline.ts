@@ -22,7 +22,9 @@ export type Hooks = {
 const outboxRowSchema = z.array(z.object({ id: z.coerce.number(), payload: z.unknown() }));
 
 export function connect(): IORedis {
-	return new IORedis(config.REDIS_URL, { maxRetriesPerRequest: null });
+	const client = new IORedis(config.REDIS_URL, { maxRetriesPerRequest: null });
+	client.on('error', () => {});
+	return client;
 }
 
 export function createQueue(name: string, connection: IORedis): Queue {
@@ -89,7 +91,7 @@ export function startWorker(
 	provider: FakeEmailProvider,
 	hooks: Hooks = {}
 ): Worker {
-	return new Worker(
+	const worker = new Worker(
 		queueName,
 		async (job: Job): Promise<string> => {
 			const event = taskEventSchema.parse(job.data);
@@ -121,6 +123,8 @@ export function startWorker(
 		},
 		{ connection, concurrency: 10 }
 	);
+	worker.on('error', () => {});
+	return worker;
 }
 
 export async function waitForQueue(queue: Queue): Promise<void> {

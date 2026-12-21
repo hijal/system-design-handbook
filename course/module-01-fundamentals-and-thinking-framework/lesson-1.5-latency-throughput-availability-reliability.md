@@ -82,7 +82,7 @@ Availability = Uptime / (Uptime + Downtime)
 
 | Availability | নাম (common usage) | বছরে Downtime | মাসে Downtime |
 | ------------ | ------------------ | ------------- | ------------- |
-| 99%          | "two nines"        | ~৩.৬৫ দিন     | ~৭.৩ ঘণ্টা    |
+| 99%          | "two nines"        | ~৩.৬৫ দিন     | ~৭.২ ঘণ্টা    |
 | 99.9%        | "three nines"      | ~৮.৭৬ ঘণ্টা   | ~৪৩.২ মিনিট   |
 | 99.99%       | "four nines"       | ~৫২.৬ মিনিট   | ~৪.৩ মিনিট    |
 | 99.999%      | "five nines"       | ~৫.২৬ মিনিট   | ~২৬ সেকেন্ড   |
@@ -103,7 +103,7 @@ Available + Unreliable  →  System up আছে, কিন্তু ভুল/c
 Unavailable              →  System সাড়াই দিচ্ছে না  (চোখে সহজে পড়ে, তাই দ্রুত ধরা পড়ে)
 ```
 
-এই পার্থক্যটা গুরুত্বপূর্ণ কারণ - **Unreliable কিন্তু Available system প্রায়ই বেশি বিপজ্জনক**, কারণ এটা monitoring এ ধরা পড়ে না সহজে (server তো "up" দেখাচ্ছে!)। এই কারণেই শুধু "server চালু আছে কিনা" চেক করা যথেষ্ট না - Module 10.4 (Observability) তে আমরা দেখব কীভাবে সঠিকতা পর্যবেক্ষণ করতে হয়, শুধু uptime না।
+এই পার্থক্যটা গুরুত্বপূর্ণ কারণ - **Unreliable কিন্তু Available system প্রায়ই বেশি বিপজ্জনক**, কারণ এটা monitoring এ ধরা পড়ে না সহজে (server তো "up" দেখাচ্ছে!)। এই কারণেই শুধু "server চালু আছে কিনা" চেক করা যথেষ্ট না - Lesson 10.4 (Observability) তে আমরা দেখব কীভাবে সঠিকতা পর্যবেক্ষণ করতে হয়, শুধু uptime না।
 
 ### ১.৫ SLA, SLO, এবং Error Budget - এগুলো কীভাবে একসাথে কাজ করে
 
@@ -201,9 +201,9 @@ Error Budget = 100% - SLO target
 <details>
 <summary><strong>Answer Key</strong></summary>
 
-**প্রশ্ন ১:** Average আর p99 এর মধ্যে এত বড় ফারাক (৮০ms vs ৩০০০ms) বলে দেয় যে **বেশিরভাগ request দ্রুত, কিন্তু একটা ছোট অংশ (~১%) কোনো কারণে খুবই ধীর**। এটা প্রায়ই ইঙ্গিত দেয় কোনো নির্দিষ্ট edge case বা resource contention আছে - যেমন, নির্দিষ্ট কিছু query database lock এ আটকে যাচ্ছে, বা কোনো নির্দিষ্ট user এর data set অস্বাভাবিক বড় (N+1 query problem, যেটা আমরা Module 5.6 তে দেখব), অথবা periodic garbage collection pause। মূল কথা - এই gap টা দেখেই বোঝা যায় সমস্যাটা "সবখানে সমানভাবে ছড়ানো" না, বরং নির্দিষ্ট কোনো condition এ ঘটছে, যেটা খুঁজে বের করা দরকার।
+**প্রশ্ন ১:** Average আর p99 এর মধ্যে এত বড় ফারাক (৮০ms vs ৩০০০ms) বলে দেয় যে **বেশিরভাগ request দ্রুত, কিন্তু একটা ছোট অংশ (~১%) কোনো কারণে খুবই ধীর**। এটা প্রায়ই ইঙ্গিত দেয় কোনো নির্দিষ্ট edge case বা resource contention আছে - যেমন, নির্দিষ্ট কিছু query database lock এ আটকে যাচ্ছে, বা কোনো নির্দিষ্ট user এর data set অস্বাভাবিক বড় (N+1 query problem, যেটা আমরা Lesson 5.6 তে দেখব), অথবা periodic garbage collection pause। মূল কথা - এই gap টা দেখেই বোঝা যায় সমস্যাটা "সবখানে সমানভাবে ছড়ানো" না, বরং নির্দিষ্ট কোনো condition এ ঘটছে, যেটা খুঁজে বের করা দরকার।
 
-**প্রশ্ন ২:** Reliability যাচাই করতে হলে শুধু "response এসেছে কিনা" চেক করলে চলবে না - **response এর ভেতরের content সঠিক কিনা** সেটা যাচাই করতে হবে। এর জন্য দরকার হয় synthetic monitoring (নির্দিষ্ট known input দিয়ে test request পাঠিয়ে, expected output এর সাথে মিলিয়ে দেখা), error rate tracking (HTTP 200 আসলেও response body তে error message থাকতে পারে), এবং data correctness এর ওপর alert (যেমন, "task count হঠাৎ ০ হয়ে গেছে" - এটা সন্দেহজনক, যদিও server "up")। এই deeper monitoring টাই Module 10.4 তে বিস্তারিত আসবে।
+**প্রশ্ন ২:** Reliability যাচাই করতে হলে শুধু "response এসেছে কিনা" চেক করলে চলবে না - **response এর ভেতরের content সঠিক কিনা** সেটা যাচাই করতে হবে। এর জন্য দরকার হয় synthetic monitoring (নির্দিষ্ট known input দিয়ে test request পাঠিয়ে, expected output এর সাথে মিলিয়ে দেখা), error rate tracking (HTTP 200 আসলেও response body তে error message থাকতে পারে), এবং data correctness এর ওপর alert (যেমন, "task count হঠাৎ ০ হয়ে গেছে" - এটা সন্দেহজনক, যদিও server "up")। এই deeper monitoring টাই Lesson 10.4 তে বিস্তারিত আসবে।
 
 </details>
 

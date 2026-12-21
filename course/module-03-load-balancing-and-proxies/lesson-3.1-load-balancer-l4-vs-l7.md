@@ -204,4 +204,4 @@ Next: 3.2 - LB Algorithms (Round Robin, Least Connections, Consistent Hashing - 
 
 ## ৮. পরের Lesson
 
-Exercise টা করে পাঠান। রেডি হলে `next` লিখুন - Lesson 3.2 এ যাব: Load Balancing Algorithms - Round Robin, Least Connections, আর Consistent Hashing এর একটা প্রাথমিক পরিচিতি (full depth পরে Module 10.1 এ)।
+Exercise টা করে পাঠান। রেডি হলে `next` লিখুন - Lesson 3.2 এ যাব: Load Balancing Algorithms - Round Robin, Least Connections, আর Consistent Hashing এর একটা প্রাথমিক পরিচিতি (full depth পরে Lesson 10.1 এ)।

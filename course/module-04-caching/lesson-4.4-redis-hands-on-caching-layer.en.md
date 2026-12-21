@@ -206,7 +206,7 @@ So on a cache client, **turn the offline queue off** (there's no point queueing 
 
 **Tier 1 - Runnable Code**
 
-> **It is ready to run in the repo:** [`exercises/lesson-4.4-redis-cache/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-4.4-redis-cache) - `docker compose up -d && npm install && npm run seed`, then `npm run build && npm start`. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **It is ready to run in the repo:** [`exercises/lesson-4.4-redis-cache/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-4.4-redis-cache) - `docker compose up -d && npm install && npm run seed`, then `npm run build && npm start`. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 This exercise puts all of Module 4's decisions together - Cache-Aside reads, invalidate-on-write (including derived views), TTL 60s, `allkeys-lru`, and a fail-safe cache layer.
 

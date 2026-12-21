@@ -377,7 +377,7 @@ The lesson: here the lock is fine as an "efficiency lock" (it's better that two 
 
 **Tier 1 - Runnable Code** (a seeded simulation + two real Node processes)
 
-> **Ready to run in the repo:** [`exercises/lesson-6.1-split-brain/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-6.1-split-brain) - `npm install`, then `npm run detector`, `npm run split-brain`, `npm run fenced`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-6.1-split-brain/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-6.1-split-brain) - `npm install`, then `npm run detector`, `npm run split-brain`, `npm run fenced`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 `detector` is a seeded simulation - exactly the same numbers every time. In `split-brain` and `fenced`, three small services (lock, storage, email provider) run in one Express process, and A and B are separate Node processes - so A's pause is real: its event loop is blocked while the rest keep running.
 

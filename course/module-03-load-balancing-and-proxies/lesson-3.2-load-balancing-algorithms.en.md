@@ -9,7 +9,7 @@
 **By the end of this lesson you will be able to:**
 
 1. Understand how Round Robin, Weighted Round Robin, and Least Connections work, and when each fits.
-2. Grasp the basic idea of IP hash and consistent hashing (in the context of session affinity) - an introduction, with full depth in Module 10.1.
+2. Grasp the basic idea of IP hash and consistent hashing (in the context of session affinity) - an introduction, with full depth in Lesson 10.1.
 3. Look at TaskFlow's specific traffic pattern and pick the right algorithm.
 
 **Tier:** 3 - Design Exercise
@@ -89,7 +89,7 @@ The same client IP can give completely different results under % 3 and % 4 -
 meaning nearly every client suddenly lands on a different server!
 ```
 
-That is exactly the problem **consistent hashing** solves - a more sophisticated hashing technique where adding or removing a server re-maps only **a small fraction** of clients, not almost all of them. It is such an important and deep topic (used not only in load balancing but in distributed database sharding, CDN routing, and much else) that we have given it **an entire separate lesson - Module 10.1**. For today, just know this: the problem (all hashes collapsing when the server count changes) exists, and there is an elegant solution we will go into later.
+That is exactly the problem **consistent hashing** solves - a more sophisticated hashing technique where adding or removing a server re-maps only **a small fraction** of clients, not almost all of them. It is such an important and deep topic (used not only in load balancing but in distributed database sharding, CDN routing, and much else) that we have given it **an entire separate lesson - Lesson 10.1**. For today, just know this: the problem (all hashes collapsing when the server count changes) exists, and there is an elegant solution we will go into later.
 
 > **Trade-off Table - LB Algorithms**
 
@@ -116,7 +116,7 @@ Another question that connects directly to Lesson 1.6 - "is session affinity (st
 - **Weighted Round Robin** - handles differing server capacity with manual weights
 - **Least Connections** - routes by current active load, fairer when request costs vary
 - **IP hash / session affinity** - pins a client to one server, but changing the server count causes big disruption
-- **Consistent hashing** solves that disruption problem - details in Module 10.1
+- **Consistent hashing** solves that disruption problem - details in Lesson 10.1
 - Session affinity is a workaround; a stateless architecture (Lesson 1.6) is the ideal long-term solution
 
 ---

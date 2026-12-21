@@ -600,7 +600,7 @@ Role token এ আসবে না, আর এখানে কারণটা �
 
 **Tier 1 - Runnable Code** (পাঁচটা deterministic script; কোনো network, identity provider, CDN বা Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.5-security-jwt-oauth-ddos/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.5-security-jwt-oauth-ddos) - `npm install`, তারপর `npm run authz`, `npm run sessions`, `npm run oauth`, `npm run secrets`, `npm run abuse`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.5-security-jwt-oauth-ddos/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.5-security-jwt-oauth-ddos) - `npm install`, তারপর `npm run authz`, `npm run sessions`, `npm run oauth`, `npm run secrets`, `npm run abuse`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `authz` এ আসল RS256 token দিয়ে naive আর strict verifier, ৬০,০০০ board এ BOLA এর scan, UUID বনাম ফাঁস হওয়া id, আর route × actor matrix test। `sessions` এ ৬০,০০০ session এর ৮ ঘণ্টা ছয়টা token নীতিতে চলে (revoke এর দেরি, identity এর চাপ, outage সহ্য করা), সাথে refresh token চুরির দুটো দৃশ্য। `oauth` এ একটা authorization server আর client আছে, চারটা আক্রমণ × পাঁচটা প্রতিরক্ষার সেট, আর ID token বনাম access token। `secrets` এ একটা ছোট git history এ secret scanner, ১,০০০টা ফাঁসের আয়ু চারটা নীতিতে, আর service ধরে secret এর ভাগ। `abuse` এ ১২ লাখ চেষ্টার credential stuffing ছয়টা নীতিতে, volumetric আর L7 flood।
 

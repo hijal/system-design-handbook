@@ -49,16 +49,25 @@ export function createApp(options: { naiveRoute: boolean }): Express {
 			res.status(400).json(error);
 			return;
 		}
-		const result = await createTask(
-			{ boardId: params.data.boardId, title: body.data.title, assigneeId: body.data.assigneeId },
-			key.data
-		);
-		if (result.status === 422) {
-			res.status(422).json({ error: result.error });
-			return;
+		try {
+			const result = await createTask(
+				{
+					boardId: params.data.boardId,
+					title: body.data.title,
+					assigneeId: body.data.assigneeId
+				},
+				key.data
+			);
+			if (result.status === 422) {
+				res.status(422).json({ error: result.error });
+				return;
+			}
+			if (result.replayed) res.setHeader('Idempotent-Replayed', 'true');
+			res.status(201).json(result.task);
+		} catch (error: unknown) {
+			console.error('createTask failed:', error instanceof Error ? error.message : String(error));
+			res.status(500).json({ error: 'internal error' });
 		}
-		if (result.replayed) res.setHeader('Idempotent-Replayed', 'true');
-		res.status(201).json(result.task);
 	});
 
 	app.get('/tasks/:id', async (req: Request, res: Response) => {
@@ -67,12 +76,17 @@ export function createApp(options: { naiveRoute: boolean }): Express {
 			res.status(400).json({ error: 'invalid id' });
 			return;
 		}
-		const task = await Task.findByPk(params.data.id);
-		if (task === null) {
-			res.status(404).json({ error: 'not found' });
-			return;
+		try {
+			const task = await Task.findByPk(params.data.id);
+			if (task === null) {
+				res.status(404).json({ error: 'not found' });
+				return;
+			}
+			res.json(toDto(task));
+		} catch (error: unknown) {
+			console.error('getTask failed:', error instanceof Error ? error.message : String(error));
+			res.status(500).json({ error: 'internal error' });
 		}
-		res.json(toDto(task));
 	});
 
 	const update =
@@ -84,11 +98,16 @@ export function createApp(options: { naiveRoute: boolean }): Express {
 				res.status(400).json({ error: 'invalid request' });
 				return;
 			}
-			const result = await write(params.data.id, toUpdateInput(body.data));
-			if (result.status === 404) res.status(404).json({ error: 'not found' });
-			else if (result.status === 409)
-				res.status(409).json({ error: 'version conflict', current: result.current });
-			else res.json(result.task);
+			try {
+				const result = await write(params.data.id, toUpdateInput(body.data));
+				if (result.status === 404) res.status(404).json({ error: 'not found' });
+				else if (result.status === 409)
+					res.status(409).json({ error: 'version conflict', current: result.current });
+				else res.json(result.task);
+			} catch (error: unknown) {
+				console.error('updateTask failed:', error instanceof Error ? error.message : String(error));
+				res.status(500).json({ error: 'internal error' });
+			}
 		};
 
 	app.patch('/tasks/:id', update(updateTask));

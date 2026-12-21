@@ -18,9 +18,7 @@ function urlEntries(origin: string, path: string, available: Locale[]): string[]
 		(locale) => `\t\t<xhtml:link rel="alternate" hreflang="${locale}" href="${href(locale)}"/>`
 	);
 	if (available.includes('bn'))
-		alternates.push(
-			`\t\t<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${origin}${path}`)}"/>`
-		);
+		alternates.push(`\t\t<xhtml:link rel="alternate" hreflang="x-default" href="${href('bn')}"/>`);
 	return available.map((locale) =>
 		['\t<url>', `\t\t<loc>${href(locale)}</loc>`, ...alternates, '\t</url>'].join('\n')
 	);

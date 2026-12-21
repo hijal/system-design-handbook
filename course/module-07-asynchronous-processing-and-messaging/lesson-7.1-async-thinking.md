@@ -432,7 +432,7 @@ TaskFlow এ প্রয়োগ করলে:
 
 **Tier 1 - Runnable Code** (তিনটা আসল Node process)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.1-async-thinking/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.1-async-thinking) - `npm install`, তারপর `npm run compare` (চারটা mode পরপর, ~১ মিনিট ৪০ সেকেন্ড) বা `npm run scenario -- <mode>`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.1-async-thinking/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.1-async-thinking) - `npm install`, তারপর `npm run compare` (চারটা mode পরপর, ~১ মিনিট ৪০ সেকেন্ড) বা `npm run scenario -- <mode>`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 `provider` একটা নকল email provider (latency বদলানো যায়; একসাথে ৫০টার বেশি এলে `429`), `api` হলো TaskFlow এর Express API - assign route এর চারটা সংস্করণ, আর একটা list route যেটা email ছোঁয় না - আর `scenario` load দেয়, মাঝপথে provider কে ধীর করে, তারপর phase অনুযায়ী মাপে। Connection pool টা Sequelize এর pool এর একটা ছোট নকল (max, লাইন, `acquire` সীমা) - database আসল না, কারণ আজকের প্রশ্ন pool **কে ধরে রাখে** তার, query এর না।
 

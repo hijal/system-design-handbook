@@ -30,8 +30,8 @@ function unit(id: number): number {
 	return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
 }
 
-const redis = connectRedis();
-redis.on('error', () => {}); // connection errors are caught in publish()'s throw
+const redis = env.MODE === 'outbox' ? null : connectRedis();
+redis?.on('error', () => {}); // connection errors are caught in publish()'s throw
 
 function die(): never {
 	process.kill(process.pid, 'SIGKILL');
@@ -59,7 +59,7 @@ async function createComment(id: number): Promise<void> {
 			});
 			if (crash) die(); // committed, but the event hasn't gone yet
 			try {
-				await publish(redis, event);
+				if (redis !== null) await publish(redis, event);
 			} catch {
 				// the comment is saved - the user gets 201, the event's failure is only in the log
 				process.send?.({ publishFailed: id });
@@ -70,7 +70,7 @@ async function createComment(id: number): Promise<void> {
 			const t = await sequelize.transaction();
 			try {
 				await Comment.create({ id, taskId, body: `comment ${id}` }, { transaction: t });
-				await publish(redis, event);
+				if (redis !== null) await publish(redis, event);
 				if (crash) die(); // the event has gone, the transaction is still open - if the connection drops Postgres rolls back
 				await t.commit();
 			} catch {
@@ -102,13 +102,13 @@ async function createComment(id: number): Promise<void> {
 
 async function main(): Promise<void> {
 	await sequelize.authenticate();
-	await waitReady(redis);
+	if (redis !== null) await waitReady(redis);
 	for (let id = env.FROM; id <= env.TO; id++) {
 		process.send?.({ started: id });
 		await createComment(id);
 		if (env.WRITE_DELAY_MS) await sleep(env.WRITE_DELAY_MS);
 	}
-	redis.disconnect();
+	redis?.disconnect();
 	await sequelize.close();
 }
 

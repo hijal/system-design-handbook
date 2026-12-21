@@ -205,4 +205,4 @@ Next: 3.2 - LB Algorithms (Round Robin, Least Connections, Consistent Hashing - 
 
 ## 8. Next Lesson
 
-Send the exercise over. When you are ready, write `next` - we move to Lesson 3.2: load balancing algorithms - Round Robin, Least Connections, and an introduction to consistent hashing (full depth later, in Module 10.1).
+Send the exercise over. When you are ready, write `next` - we move to Lesson 3.2: load balancing algorithms - Round Robin, Least Connections, and an introduction to consistent hashing (full depth later, in Lesson 10.1).

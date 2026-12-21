@@ -357,7 +357,7 @@ Worker যা করবে: retry - কিন্তু এমনভাবে য
 
 **Tier 1 - Runnable Code** (deterministic simulation)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-6.2-raft/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-6.2-raft) - `npm install`, তারপর `npm run election`, `npm run partition`, `npm run unsafe`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-6.2-raft/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-6.2-raft) - `npm install`, তারপর `npm run election`, `npm run partition`, `npm run unsafe`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 `src/raft.ts` এ Raft এর মূল অংশ (~300 লাইন) - paper এর Figure 2 এর নিয়ম মেনে, প্রতিটা নিয়মের পাশে comment। `src/sim.ts` একটা discrete-event simulator: message এর দেরি seed দেওয়া random, আর যেকোনো link কাটা যায়। Membership change, snapshot, disk এ persist, PreVote বাদ - এটা পড়ার আর ভাঙার জন্য, production এর জন্য না।
 

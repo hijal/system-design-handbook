@@ -382,7 +382,7 @@ const sold = affected === 1;
 
 **Tier 1 - Runnable Code**
 
-> **Ready to run in the repo:** [`exercises/lesson-5.5-transactions/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.5-transactions) - `docker compose up -d --wait && npm install`, then `npm run anomalies` and `npm run lostupdate`. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-5.5-transactions/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.5-transactions) - `docker compose up -d --wait && npm install`, then `npm run anomalies` and `npm run lostupdate`. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 Two scripts: `anomalies` runs two transactions' steps in a hand-arranged order to show the five anomalies - identical output every time; `lostupdate` measures 100 concurrent `+1`s with seven strategies. The retry helper recognises Postgres error codes with Zod (not with `as`). Verified by running it in the sandbox: `tsc --noEmit` is clean, `anomalies` run twice with byte-identical output, `lostupdate` run three times with strategies 3–7 at 100/100 every time. (The scripts print their labels in Bangla; the output shown in this edition is translated - the numbers are identical.)
 

@@ -13,9 +13,12 @@ const rules: Rule[] = [
 let clock = 1_000_000;
 const limiter = createLimiterService(rules, () => clock);
 
-const listen = (app: { listen: (port: number) => Server }, port = 0): Promise<Server> =>
+const listen = (
+	app: { listen: (port: number, hostname: string) => Server },
+	port = 0
+): Promise<Server> =>
 	new Promise((resolve) => {
-		const server = app.listen(port);
+		const server = app.listen(port, '127.0.0.1');
 		server.once('listening', () => resolve(server));
 	});
 const portOf = (server: Server): number => {

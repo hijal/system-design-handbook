@@ -278,7 +278,7 @@ TaskFlow এর জন্য ব্যবহারিক ফল: Postgres primar
 
 **Tier 1 - Runnable Code** (deterministic)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-6.5-consistency-models/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-6.5-consistency-models) - `npm install`, তারপর `npm run models` আর `npm run jepsen`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-6.5-consistency-models/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-6.5-consistency-models) - `npm install`, তারপর `npm run models` আর `npm run jepsen`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 `checker.ts` এ ছয়টা model এর checker - linearizable আর sequential এর জন্য সম্ভাব্য সারি খোঁজা (backtracking + memo), causal এর জন্য happens-before (6.4), আর session guarantee গুলোর সরাসরি যাচাই। `models.ts` Module 5–6 এর সাতটা ঘটনা, `jepsen.ts` চারটা simulated system।
 

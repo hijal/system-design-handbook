@@ -320,7 +320,7 @@ TTL ছোট রাখা জরুরি, নাহলে জিনিসট�
 
 **Tier 1 - Runnable Code**
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-4.4-redis-cache/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-4.4-redis-cache) - Lesson 4.4 এর সেই setup টাই, সাথে এই lesson এর জন্য `npm run stampede` যোগ করা হয়েছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-4.4-redis-cache/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-4.4-redis-cache) - Lesson 4.4 এর সেই setup টাই, সাথে এই lesson এর জন্য `npm run stampede` যোগ করা হয়েছে।
 
 ```bash
 docker compose up -d && npm install && npm run seed

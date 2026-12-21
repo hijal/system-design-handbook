@@ -375,7 +375,7 @@ Time: 40,000 ÷ 80/s = 500 s ≈ **8–9 minutes** (if it's spread over jitter's
 
 **Tier 1 - Runnable Code** (deterministic simulation)
 
-> **Ready to run in the repo:** [`exercises/lesson-7.4-reliable-consumers/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.4-reliable-consumers) - `npm install`, then `npm run idempotency`, `npm run storm`, `npm run dlq`, `npm run backpressure`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-7.4-reliable-consumers/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.4-reliable-consumers) - `npm install`, then `npm run idempotency`, `npm run storm`, `npm run dlq`, `npm run backpressure`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 `idempotency.ts` writes the six consumer techniques as lists of steps, then counts a crash after every step and every interleaving of two workers - no randomness. `storm.ts`, `dlq.ts` and `backpressure.ts` are seeded simulations - the exact same numbers every time.
 

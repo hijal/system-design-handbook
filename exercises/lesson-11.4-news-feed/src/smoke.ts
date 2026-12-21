@@ -26,7 +26,7 @@ const show = (what: string, result: string): void => {
 };
 
 async function main(): Promise<void> {
-	const server: Server = createFeedApp(store).listen(0);
+	const server: Server = createFeedApp(store).listen(0, '127.0.0.1');
 	await new Promise<void>((resolve) => server.once('listening', () => resolve()));
 	const address = server.address();
 	if (address === null || typeof address === 'string') throw new Error('could not get the port');

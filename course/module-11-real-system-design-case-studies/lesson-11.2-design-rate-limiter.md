@@ -395,7 +395,7 @@ Customer এর সীমা যদি "সারা পৃথিবী মি�
 
 **Tier 1 - Runnable Code** (চারটা deterministic model আর একটা আসল limiter service + client library + API server; Docker বা Redis লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.2-rate-limiter-service/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.2-rate-limiter-service) - `npm install`, তারপর `npm run estimate`, `npm run accuracy`, `npm run hotkey`, `npm run failure`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.2-rate-limiter-service/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.2-rate-limiter-service) - `npm install`, তারপর `npm run estimate`, `npm run accuracy`, `npm run hotkey`, `npm run failure`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `estimate` op/s, shard, network, cross-AZ খরচ, memory আর latency এর বাজেট হিসাব করে। `accuracy` virtual time এ ছয়টা কৌশল (নিজের bucket, সীমা / N, atomic, GET + SET, token lease, async sync) চারটা অবস্থায় চালায়, আর lease এর আকারের sweep। `hotkey` Zipf tenant কে hash slot ধরে shard এ বসিয়ে ব্যস্ততম shard মাপে। `failure` store এর সুস্থ, ধীর আর blackhole অবস্থায় পাঁচটা নীতি তুলনা করে। `smoke` একটা আসল Express limiter, client library আর API server চালিয়ে ১১টা ধাপ যাচাই করে।
 

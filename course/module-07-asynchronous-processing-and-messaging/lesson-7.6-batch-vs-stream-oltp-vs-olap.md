@@ -278,7 +278,7 @@ Exercise এর `npm run stream` - এক দিনে ~৫০ হাজার `
 
 **Tier 1 - Runnable Code** (Docker এ Postgres; DuckDB একটা npm library; আর একটা deterministic stream simulation)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.6-batch-stream-olap/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.6-batch-stream-olap) - `docker compose up -d --wait && npm install && npm run seed`, তারপর `npm run olap` আর `npm run stream`। পুরো setup, acceptance criteria, experiment আর teardown ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.6-batch-stream-olap/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.6-batch-stream-olap) - `docker compose up -d --wait && npm install && npm run seed`, তারপর `npm run olap` আর `npm run stream`। পুরো setup, acceptance criteria, experiment আর teardown ওখানকার `README.md` এ আছে।
 
 `seed` ৩০ লাখ `task_events` একই সূত্রে দুই জায়গায় বানায় - Postgres (২টা CPU তে সীমিত) আর একটা DuckDB file - আর analytics এর প্রশ্নের ফল মিলিয়ে দেখে। `olap` board এর query একা আর finance এর query সহ মাপে, তারপর একই প্রশ্ন দুই engine এ। `stream` এক দিনের ঘটনা দেরি আর একটা outage সহ বানিয়ে আটটা পদ্ধতিতে ঘণ্টার সংখ্যা গোনে।
 

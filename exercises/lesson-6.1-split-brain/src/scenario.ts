@@ -72,7 +72,7 @@ function startWorker(
 async function main(): Promise<void> {
 	const start = Date.now();
 	const services = createServices(mode === 'fenced', start, leaseMs);
-	const server = services.app.listen(0);
+	const server = services.app.listen(0, '127.0.0.1');
 	await new Promise<void>((resolve) => server.once('listening', () => resolve()));
 	// after listen(0), address() is always an AddressInfo (not a pipe) - so this assertion is safe
 	const { port } = server.address() as AddressInfo;
@@ -120,4 +120,7 @@ async function main(): Promise<void> {
 	console.log(`   final cursor: ${services.finalCursor()}\n`);
 }
 
-void main();
+main().catch((error: unknown) => {
+	console.error(error);
+	process.exit(1);
+});

@@ -53,7 +53,7 @@ export function percentile(sorted: readonly number[], p: number): number {
 
 export async function listen(app: Express): Promise<{ server: Server; base: string }> {
 	return new Promise((resolve, reject) => {
-		const server = app.listen(0, () => {
+		const server = app.listen(0, '127.0.0.1', () => {
 			const address: AddressInfo | string | null = server.address();
 			if (address === null || typeof address === 'string') {
 				reject(new Error('the server has no TCP address'));

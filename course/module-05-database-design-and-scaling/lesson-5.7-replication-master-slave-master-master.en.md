@@ -300,7 +300,7 @@ Think before you look at the answers - write at least two or three lines for eac
 
 **Tier 2 - Infra Setup** (with TypeScript scripts)
 
-> **Ready to run in the repo:** [`exercises/lesson-5.7-replication/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.7-replication) - `docker compose up -d --wait && npm install`, then `npm run lag`, `npm run ryw`, `npm run failover` (after the last one, `docker compose down -v && docker compose up -d --wait`). The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-5.7-replication/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.7-replication) - `docker compose up -d --wait && npm install`, then `npm run lag`, `npm run ryw`, `npm run failover` (after the last one, `docker compose down -v && docker compose up -d --wait`). The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 A real Postgres streaming-replication cluster in Docker - a primary and a replica (built with `pg_basebackup -R`). The app connects through Sequelize's built-in `replication` config, so the bug arises exactly as in TaskFlow's real code. The `failover` script itself uses Docker to cut off the replica, kill the primary, and promote the replica. (The scripts print their labels in Bangla; the output shown in this edition is translated - the numbers are identical.)
 

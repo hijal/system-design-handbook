@@ -90,7 +90,7 @@ docker compose down -v
        size not signed, a bigger file arrived   → rejected: size 1500 (declared 30) - object deleted
 
 ── Presigned URL for download (GET) ──
-    9. presigned GET                                                  → 200 · attachment; filename*=UTF-8''Release%20notes%20%E2%80%94%20v2.1.pdf
+    9. presigned GET                                                  → 200 · attachment; filename*=UTF-8''Release%20notes%20-%20v2.1.pdf
    10. the same object, without a signature                           → 403
 
 ── CORS … (preflight) ──

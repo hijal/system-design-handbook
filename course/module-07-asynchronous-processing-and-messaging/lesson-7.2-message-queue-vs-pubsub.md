@@ -365,7 +365,7 @@ Mention email এর জন্য: **কাজের পরে ack** - কার
 
 **Tier 1 - Runnable Code** (deterministic simulation)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.2-queue-vs-pubsub/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.2-queue-vs-pubsub) - `npm install`, তারপর `npm run all` (বা আলাদা করে `fanout`, `crash`, `slow`, `replay`, `ordering`)। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.2-queue-vs-pubsub/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.2-queue-vs-pubsub) - `npm install`, তারপর `npm run all` (বা আলাদা করে `fanout`, `crash`, `slow`, `replay`, `ordering`)। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 `brokers.ts` এ তিনটা broker এর নিয়ম - `runPubSub` (Redis Pub/Sub এর মতো), `runQueue` (RabbitMQ এর queue এর মতো, round-robin আর ack সহ), `runLog` (Kafka/Redis Streams এর মতো, partition, consumer group, offset commit, retention সহ)। `model.ts` এর `Recorder` প্রতিটা service এর চোখে মাপে: কী পেল, কয়বার, কোন ক্রমে, কত দেরিতে। প্রতিটা ঘটনার প্রক্রিয়ার সময় সব broker এ একই - তুলনাটা যাতে সৎ থাকে।
 

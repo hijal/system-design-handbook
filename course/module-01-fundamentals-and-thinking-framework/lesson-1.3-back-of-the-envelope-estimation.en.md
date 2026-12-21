@@ -132,7 +132,7 @@ Say each notification record holds an id, message text, timestamp, user_id, and 
 
 → Yearly storage = 200 MB × 365 ≈ **~73 GB/year**
 
-Looking at that number you can tell this is not a storage problem big enough to start thinking about sharding today (in Module 5.8 we will see when sharding is genuinely needed). But if the arithmetic had given you "73 PB/year", you would have had to think about storage strategy from day one.
+Looking at that number you can tell this is not a storage problem big enough to start thinking about sharding today (in Lesson 5.8 we will see when sharding is genuinely needed). But if the arithmetic had given you "73 PB/year", you would have had to think about storage strategy from day one.
 
 > **Insight Table - What Goes Wrong Without Estimation**
 
@@ -193,7 +193,7 @@ Think it through yourself first, then open the answer key.
 
 **Question 1:** 100 nanoseconds = 0.0001 millisecond. The SSD takes 0.1 millisecond. So the SSD is 0.1 ÷ 0.0001 = **1000 times slower**. That is the "memory vs disk ≈ 1000×" rule from the lesson.
 
-**Question 2:** Daily uploads = 50,000 × 2 = 100,000 files. At 5 MB each, that is 100,000 × 5 MB = 500,000 MB = **500 GB/day** (since 1000 MB ≈ 1 GB). From that number you can see this reaches roughly ~180 TB in a year, which is definitely not something to keep on a single server's local disk - you need object storage like S3 (Module 8.1), and this estimate is exactly what justifies that decision.
+**Question 2:** Daily uploads = 50,000 × 2 = 100,000 files. At 5 MB each, that is 100,000 × 5 MB = 500,000 MB = **500 GB/day** (since 1000 MB ≈ 1 GB). From that number you can see this reaches roughly ~180 TB in a year, which is definitely not something to keep on a single server's local disk - you need object storage like S3 (Lesson 8.1), and this estimate is exactly what justifies that decision.
 
 </details>
 

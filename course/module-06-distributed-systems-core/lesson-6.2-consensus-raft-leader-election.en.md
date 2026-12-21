@@ -359,7 +359,7 @@ What the worker should do: retry - but in a way where applying twice does no har
 
 **Tier 1 - Runnable Code** (a deterministic simulation)
 
-> **Ready to run in the repo:** [`exercises/lesson-6.2-raft/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-6.2-raft) - `npm install`, then `npm run election`, `npm run partition`, `npm run unsafe`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-6.2-raft/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-6.2-raft) - `npm install`, then `npm run election`, `npm run partition`, `npm run unsafe`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 `src/raft.ts` holds Raft's core (~300 lines) - following the paper's Figure 2, with a comment beside each rule. `src/sim.ts` is a discrete-event simulator: message delays are seeded-random, and any link can be cut. Membership changes, snapshots, persisting to disk and PreVote are left out - this is for reading and breaking, not for production.
 

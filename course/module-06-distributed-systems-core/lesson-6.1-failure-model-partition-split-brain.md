@@ -377,7 +377,7 @@ TaskFlow এর reminder কোন ধরনের? এক-আধবার dupli
 
 **Tier 1 - Runnable Code** (seed দেওয়া simulation + দুটো আসল Node process)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-6.1-split-brain/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-6.1-split-brain) - `npm install`, তারপর `npm run detector`, `npm run split-brain`, `npm run fenced`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-6.1-split-brain/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-6.1-split-brain) - `npm install`, তারপর `npm run detector`, `npm run split-brain`, `npm run fenced`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 `detector` একটা seed দেওয়া simulation - প্রতিবার হুবহু একই সংখ্যা। `split-brain` আর `fenced` এ তিনটা ছোট service (lock, storage, email provider) একটা Express process এ চলে, আর A ও B আলাদা Node process - তাই A এর pause সত্যিকারের: তার event loop আটকে থাকে, বাকিরা চলে।
 

@@ -8,7 +8,7 @@ x-shard: &shard
     POSTGRES_PASSWORD: taskflow
     POSTGRES_DB: taskflow
   healthcheck:
-    test: ['CMD-SHELL', 'pg_isready -U taskflow']
+    test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U taskflow']
     interval: 2s
     timeout: 3s
     retries: 15

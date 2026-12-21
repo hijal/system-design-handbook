@@ -632,7 +632,7 @@ Contract এর ভিত্তি তারিখ না, **মাপা ব্
 
 **Tier 1 - Runnable Code** (তিনটা deterministic simulation; localhost এ আসল HTTP দিয়ে rolling restart; আসল PostgreSQL এ দুটো lab, Docker দিয়ে)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.6-deployment/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.6-deployment) - `docker compose up -d --wait`, `npm install`, তারপর `npm run rollout`, `npm run flags`, `npm run drain`, `npm run locks`, `npm run rename`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.6-deployment/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.6-deployment) - `docker compose up -d --wait`, `npm install`, তারপর `npm run rollout`, `npm run flags`, `npm run drain`, `npm run locks`, `npm run rename`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `rollout` তিন রকম bug কে ছয়টা কৌশলে চালায়, ভালো version এর দাম মাপে, canary এর আকার আর সময়ের পরিসংখ্যান দেখায়, আর sticky বনাম এলোমেলো routing তুলনা করে। `flags` এ percentage এর ভাগ, kill switch এর গতি আর দুই service এর অমিল। `drain` localhost এ একটা আসল round-robin LB আর চারটা `node:http` instance দিয়ে পাঁচ রকম rolling restart চালায়। `locks` আসল Postgres এ ১০ লাখ row এর পাশে চলমান app load রেখে `ALTER`, index, backfill আর `NOT NULL` মাপে। `rename` আসল Postgres আর Sequelize এ চার রকম app version একই table এ চালায়: এক ধাপে rename, expand/contract, আর চারটা ভুল।
 

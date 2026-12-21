@@ -300,7 +300,7 @@ after-failover     1/1  ✓
 
 **Tier 2 - Infra Setup** (সাথে TypeScript script)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.7-replication/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.7-replication) - `docker compose up -d --wait && npm install`, তারপর `npm run lag`, `npm run ryw`, `npm run failover` (শেষেরটার পরে `docker compose down -v && docker compose up -d --wait`)। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.7-replication/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.7-replication) - `docker compose up -d --wait && npm install`, তারপর `npm run lag`, `npm run ryw`, `npm run failover` (শেষেরটার পরে `docker compose down -v && docker compose up -d --wait`)। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 Docker এ একটা আসল Postgres streaming replication cluster - primary আর replica (`pg_basebackup -R` দিয়ে তৈরি)। App connection Sequelize এর built-in `replication` config দিয়ে, তাই bug টা TaskFlow এর আসল code এর মতোই জন্মায়। `failover` script নিজে Docker দিয়ে replica বিচ্ছিন্ন করে, primary মারে, replica promote করে।
 

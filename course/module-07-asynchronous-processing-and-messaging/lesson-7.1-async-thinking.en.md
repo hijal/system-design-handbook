@@ -434,7 +434,7 @@ The core point: `setImmediate` changes **when** the work happens, but doesn't gi
 
 **Tier 1 - Runnable Code** (three real Node processes)
 
-> **Ready to run in the repo:** [`exercises/lesson-7.1-async-thinking/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.1-async-thinking) - `npm install`, then `npm run compare` (four modes in a row, ~1 minute 40 seconds) or `npm run scenario -- <mode>`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-7.1-async-thinking/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.1-async-thinking) - `npm install`, then `npm run compare` (four modes in a row, ~1 minute 40 seconds) or `npm run scenario -- <mode>`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 `provider` is a fake email provider (its latency can be changed; more than 50 at once gets a `429`), `api` is TaskFlow's Express API - four versions of the assign route, and a list route that never touches email - and `scenario` generates load, makes the provider slow partway through, then measures per phase. The connection pool is a small imitation of Sequelize's pool (max, a line, an `acquire` limit) - the database isn't real, because today's question is about **who holds** the pool, not about queries.
 

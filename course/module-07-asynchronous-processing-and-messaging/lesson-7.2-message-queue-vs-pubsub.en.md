@@ -367,7 +367,7 @@ For the mention email: **ack after the work** - because a mention email not goin
 
 **Tier 1 - Runnable Code** (deterministic simulation)
 
-> **Ready to run in the repo:** [`exercises/lesson-7.2-queue-vs-pubsub/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.2-queue-vs-pubsub) - `npm install`, then `npm run all` (or `fanout`, `crash`, `slow`, `replay`, `ordering` separately). No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-7.2-queue-vs-pubsub/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.2-queue-vs-pubsub) - `npm install`, then `npm run all` (or `fanout`, `crash`, `slow`, `replay`, `ordering` separately). No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 `brokers.ts` has the rules of three brokers - `runPubSub` (like Redis Pub/Sub), `runQueue` (like a RabbitMQ queue, with round-robin and acks), `runLog` (like Kafka/Redis Streams, with partitions, consumer groups, offset commits and retention). `model.ts`'s `Recorder` measures through each service's eyes: what it got, how many times, in what order, how late. Each event's processing time is the same on every broker - so the comparison stays honest.
 

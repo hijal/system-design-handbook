@@ -8,9 +8,12 @@ export const redis = new Redis(REDIS_URL, {
 	// But careful - these two options alone don't guarantee that. Because ioredis's offline queue
 	// (enableOfflineQueue, default true) is on, when Redis is down every command sits in the queue
 	// waiting for a reconnect, and latency reaches seconds. This is left in deliberately -
-	// in Lesson 4.4's experiment 4 you will measure it and fix it yourself.
+	// in Lesson 4.4's experiment 2 you will measure it and fix it yourself.
 	maxRetriesPerRequest: 1,
 	connectTimeout: 1000
+});
+redis.on('error', () => {
+	// handled per command in readList / writeList / invalidate so Redis outages don't spam unhandled error events
 });
 
 // What comes from Redis is runtime input - so it is parsed with a schema,

@@ -328,7 +328,7 @@ Think for yourself before looking at the answers. Write at least two or three li
 
 **Tier 1 - Runnable Code** (four deterministic models and a real Express + Zod notification service, with a fake provider; no Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-11.5-notification-system/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.5-notification-system) - `npm install`, then `npm run estimate`, `npm run queue`, `npm run retry`, `npm run aggregate`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-11.5-notification-system/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.5-notification-system) - `npm install`, then `npm run estimate`, `npm run queue`, `npm run retry`, `npm run aggregate`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `estimate` works out the load, campaigns, cost by channel, dead tokens and history. `queue` runs a campaign and OTPs below the provider's limit under four policies. `retry` measures retries on timeouts and failures, idempotency keys and failover, and backoff vs a breaker in a provider outage. `aggregate` shows four policies for viral likes, and night-time quiet. `smoke` runs a real notification service with a fake provider through 10 steps.
 

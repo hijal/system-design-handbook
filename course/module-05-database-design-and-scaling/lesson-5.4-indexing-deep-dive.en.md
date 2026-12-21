@@ -370,7 +370,7 @@ If the app runs this query with various statuses → A. If only the "todo" view 
 
 **Tier 1 - Runnable Code**
 
-> **Ready to run in the repo:** [`exercises/lesson-5.4-indexing/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.4-indexing) - `docker compose up -d --wait && npm install && npm run seed`, then `npm run lab` and `npm run writecost`. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-5.4-indexing/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.4-indexing) - `docker compose up -d --wait && npm install && npm run seed`, then `npm run lab` and `npm run writecost`. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 A lab over 1,000,000 tasks - TaskFlow's real queries in 7 steps, each with different indexes, `EXPLAIN (ANALYZE, BUFFERS)` results side by side. Indexes are created with `queryInterface.addIndex`, exactly as you'd write them in a Sequelize migration. Verified by running it in the sandbox: `tsc --noEmit` is clean, the lab was run several times with identical plans and pages each time, and `writecost` was run twice with identical WAL. (The scripts print their labels in Bangla; the output shown in this edition is translated - the numbers are identical.)
 

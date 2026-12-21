@@ -143,7 +143,7 @@ minutes in a 30-day month                 43,200      4 × 10^4     1.08×
 
 **৮. Fan-out এর tail - ~৩৯.৫%।** সব shard দ্রুত হওয়ার সম্ভাবনা ০.৯৯⁵⁰ = ৬০.৫%; তাই অন্তত একটা ধীর = **৩৯.৫%**। মাথায়: ৫০ × ১% = ৫০% (n × p = ০.৫, "ছোট" না, তাই আন্দাজ একটু বেশি বলে)। **তাই:** প্রতি shard এর বিরল tail প্রতি request এর সাধারণ tail হয়ে যায়। Hedged request, বা কম shard এ fan-out (11.4)।
 
-**৯. Availability এর শিকল - ~১২৯ মিনিট/মাস।** ০.৯৯৯³ = ৯৯.৭%; (১ − ০.৯৯৭) × ৪৩,২০০ = **১২৯.৫**। মাথায়: ৩ × ০.১% = ০.৩%, × ৪৩,২০০ ≈ ১৩০ (এখানে n × p = ০.০০৩, খুব ছোট, তাই আন্দাজ প্রায় নিখুঁত)। **তাই:** একটা service এর budget এর তিন গুণ। Product যদি পুরোটার জন্য 99.9% প্রতিশ্রুতি দেয়, একটা service কে পথ থেকে সরান বা async করুন (1.5, 10.3)।
+**৯. Availability এর শিকল - ~১২৯.৫ মিনিট/মাস।** ০.৯৯৯³ = ৯৯.৭০০৩%; (১ − ০.৯৯৯³) × ৪৩,২০০ = **১২৯.৫** (গোল করা ৯৯.৭% ধরলে ১২৯.৬)। মাথায়: ৩ × ০.১% = ০.৩%, × ৪৩,২০০ ≈ ১৩০ (এখানে n × p = ০.০০৩, খুব ছোট, তাই আন্দাজ প্রায় নিখুঁত)। **তাই:** একটা service এর budget এর তিন গুণ। Product যদি পুরোটার জন্য 99.9% প্রতিশ্রুতি দেয়, একটা service কে পথ থেকে সরান বা async করুন (1.5, 10.3)।
 
 **১০. Log এর পরিমাণ - ~১,০৮০ GB/দিন।** ৫০০ × ৫০ × ৫০০ B = ১২.৫ MB/s; × ৮৬,৪০০ = **১,০৮০ GB** (~১ TB)। মাথায়: ১২.৫ MB × ১০⁵ = ১,২৫০ GB। **তাই:** ৩০ দিনে ~৩২ TB একটা search cluster এ। Debug log sample করুন, ধারা দেখার জন্য metric রাখুন, পুরনো log object storage এ সরান (10.4, 10.7)।
 
@@ -163,7 +163,7 @@ drill                                      exact  in your head    off by
 worst rounding error: 1.27×
 ```
 
-(বাকি পাঁচটায় গোল করার কিছু ছিল না, ১.০০×।) দশটার মধ্যে সবচেয়ে বড় ভুল **১.২৭ গুণ**, আর সেটাও গোল করা থেকে না, n × p এর আন্দাজ থেকে (drill ৮)। এই মাপের ভুলে কোনো সিদ্ধান্ত বদলায় না: ৬০,০০০ আর ৬৯,০০০ দুটোতেই cache লাগে।
+(বাকি পাঁচটায় গোল করার পার্থক্য প্রায় শূন্য, ১.০০×।) দশটার মধ্যে সবচেয়ে বড় ভুল **১.২৭ গুণ**, আর সেটাও গোল করা থেকে না, n × p এর আন্দাজ থেকে (drill ৮)। এই মাপের ভুলে কোনো সিদ্ধান্ত বদলায় না: ৬০,০০০ আর ৬৯,০০০ দুটোতেই cache লাগে।
 
 Part B একই chain এ **একটা ধাপ** ভুল করে:
 
@@ -291,7 +291,7 @@ Estimation interview এ কয়েকটা চেনা রূপে আস�
 
 **Tier 1 - Runnable Code** (একটা interactive drill যা সময় মাপে আর উত্তর মেলায়, আর একটা script যা গোল করা আর ভুল ধাপের প্রভাব মাপে; Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-12.2-estimation-drills/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-12.2-estimation-drills) - `npm install`, তারপর `npm run drill`, `npm run answers`, `npm run rounding`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-12.2-estimation-drills/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-12.2-estimation-drills) - `npm install`, তারপর `npm run drill`, `npm run answers`, `npm run rounding`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `drill` দশটা প্রশ্ন একটা একটা করে দেখায়, প্রতিটায় সময় মাপে, আপনার উত্তর (`70k`, `20 GB` এর মতো লেখা চলে, Zod দিয়ে যাচাই করা) reference এর সাথে মেলায়, আর শেষে একটা summary দেয়: কতগুলো ২ গুণের মধ্যে, কতগুলো ১০ গুণের মধ্যে, কতগুলো সময়ের বাইরে। `answers` প্রতিটা drill এর chain ধাপে ধাপে দেখায়। `rounding` উপরের ১.৫ এর তিনটা টেবিল দেয়।
 

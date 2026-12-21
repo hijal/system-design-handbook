@@ -324,7 +324,7 @@ nothing (only the deploy blip)                       7                   7      
 - **এক ঘণ্টার burn rate:** অকারণ page শূন্য - দুই মিনিটের ঝাঁকুনি এক ঘণ্টার গড়ে মিলিয়ে যায়। কিন্তু ধীর ক্ষয় (burn ৪) কখনো ১৪.৪ ছোঁয় না।
 - **Multi-window:** অকারণ page শূন্য, বড় ঘটনা ৫ মিনিটে, আর ধীর ক্ষয় ধরে ১৪.৪ ঘণ্টায় একটা **ticket** হিসেবে - budget এর ৭.৭% এ, ৩৮.৪% এ না। দুটো window এর যুক্তি: লম্বা window (১ ঘণ্টা) বলে "যথেষ্ট budget গেছে যে কারো জাগা উচিত"; ছোট window (৫ মিনিট) বলে "আর এটা **এখনো** চলছে" - তাই ঘটনা থেমে গেলে alert নিজেই দ্রুত বন্ধ হয়।
 
-আর দামটা সৎভাবে: **মাঝারি ঘটনা (১.৫% error, দুই ঘণ্টা) ধরতে burn rate এর alert ৫৮ মিনিট নেয়** - ১% এর alert নেয় ৪ মিনিট। এক ঘণ্টা ধরে প্রতি ৬৭টা request এর একটা ব্যর্থ, আর কেউ জাগেনি। এটা নকশার সচেতন সিদ্ধান্ত: বিনিময়ে সপ্তাহে সাতটা মিথ্যা page নেই, আর মানুষ alert কে বিশ্বাস করে। কোন দিকে ঝুঁকবেন, সেটা আবার error budget এর হিসাব - দুই ঘণ্টায় ৪.১% খরচ মাসের budget এর মধ্যে সহ্য করা যায়; রোজ সাতবার জাগানো মানুষ সহ্য করে না।
+আর দামটা সৎভাবে: **মাঝারি ঘটনা (১.৫% error, দুই ঘণ্টা) ধরতে burn rate এর alert ৫৮ মিনিট নেয়** - ১% এর alert নেয় ৪ মিনিট। এক ঘণ্টা ধরে প্রতি ৬৭টা request এর একটা ব্যর্থ, আর কেউ জাগেনি। এটা নকশার সচেতন সিদ্ধান্ত: বিনিময়ে সপ্তাহে সাতটা মিথ্যা page নেই, আর মানুষ alert কে বিশ্বাস করে। কোন দিকে ঝুঁকবেন, সেটা আবার error budget এর হিসাব - দুই ঘণ্টায় ৪.১% খরচ মাসের budget এর মধ্যে সহ্য করা যায়; সপ্তাহে সাতবার জাগানো মানুষ সহ্য করে না।
 
 এই সীমা আর window গুলো (১৪.৪ - ১ ঘ/৫ মি, ৬ - ৬ ঘ/৩০ মি, ১ - ৩ দিন/৬ ঘ) Google এর SRE Workbook এর "Alerting on SLOs" অধ্যায়ের প্রস্তাব (এখানে যাচাই করা না)। Exercise এর experiment ৪: SLO ৯৯.৯৯% করলে কোনো ঘটনা ছাড়াই multi-window একটা ticket তোলে - স্বাভাবিক ০.০২% error আর রোজকার deploy মিলেই সেই budget এর চেয়ে দ্রুত খায়। SLO টা নিজেই অসৎ; alert শুধু সেটা ধরিয়ে দিচ্ছে।
 
@@ -481,7 +481,7 @@ Alert: একটা SLO - "৯৯% assign email ২ মিনিটের মধ
 
 **Tier 1 - Runnable Code** (চারটা script deterministic simulation; পঞ্চমটা localhost এ চারটা আসল HTTP service; Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.4-observability/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.4-observability) - `npm install`, তারপর `npm run percentiles`, `npm run cardinality`, `npm run sampling`, `npm run alerts`, `npm run trace`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.4-observability/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.4-observability) - `npm install`, তারপর `npm run percentiles`, `npm run cardinality`, `npm run sampling`, `npm run alerts`, `npm run trace`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `percentiles` এক ঘণ্টার board খোলায় গড়, percentile, মিনিটের rollup, histogram এর bucket আর মাত্রা ধরে ভাগ মাপে। `cardinality` একদিনের traffic এ label এর সেট ধরে time series গোনে, আর log ও trace এর আয়তন। `sampling` একদিনের trace এ head, tail আর বিচ্ছিন্ন sampling মেলায়। `alerts` সাত দিনের error এ চারটা alert নীতি - কে কোন ঘটনা কখন ধরে, আর কতবার অকারণে জাগায়। `trace` localhost এ চারটা আসল `node:http` service চালায়, নিজের হাতে লেখা ছোট tracing library দিয়ে (`traceparent`, `AsyncLocalStorage`, JSON log) - waterfall, trace id দিয়ে log খোঁজা, আর একটা hop header না পাঠালে কী হয়।
 

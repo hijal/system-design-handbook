@@ -9,9 +9,9 @@ import {
 } from 'sequelize';
 import { z } from 'zod';
 
-const HOST = process.env.DB_HOST ?? 'localhost';
-const PRIMARY_PORT = Number(process.env.PRIMARY_PORT ?? 5438);
-const REPLICA_PORT = Number(process.env.REPLICA_PORT ?? 5439);
+export const HOST = process.env.DB_HOST ?? 'localhost';
+export const PRIMARY_PORT = Number(process.env.PRIMARY_PORT ?? 5438);
+export const REPLICA_PORT = Number(process.env.REPLICA_PORT ?? 5439);
 const credentials = { username: 'taskflow', password: 'taskflow', database: 'taskflow' };
 
 // TaskFlow's app connection - Sequelize's built-in read replication.
@@ -73,7 +73,14 @@ export function sleep(ms: number): Promise<void> {
 export async function setApplyDelay(ms: number): Promise<void> {
 	await replica.query(`ALTER SYSTEM SET recovery_min_apply_delay = '${ms}ms'`);
 	await replica.query('SELECT pg_reload_conf()');
-	const expected = ms === 0 ? '0' : `${ms}ms`;
+	const expected =
+		ms === 0
+			? '0'
+			: ms % 60_000 === 0
+				? `${ms / 60_000}min`
+				: ms % 1000 === 0
+					? `${ms / 1000}s`
+					: `${ms}ms`;
 	for (let i = 0; i < 50; i++) {
 		if (
 			(await scalarText(replica, "SELECT current_setting('recovery_min_apply_delay') AS v")) ===

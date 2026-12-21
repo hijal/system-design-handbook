@@ -197,9 +197,7 @@ for (const { policy, result } of results) {
 	const delays: number[] = [];
 	for (let i = 0; i < count; i++) {
 		const sentAt = random() * 30_000;
-		const back =
-			result.reconnected[Math.floor(random() * result.reconnected.length)] ??
-			Number.POSITIVE_INFINITY;
+		const back = result.reconnected[Math.floor(random() * CLIENTS)] ?? Number.POSITIVE_INFINITY;
 		if (back > sentAt) {
 			lost++;
 			delays.push(back - sentAt);

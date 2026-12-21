@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { Client } from 'pg';
 import { z } from 'zod';
-import { primary, replica, scalarText, sleep, waitForCatchUp } from './db';
+import { HOST, PRIMARY_PORT, primary, replica, scalarText, sleep, waitForCatchUp } from './db';
 
 // Lesson 5.7 §1.5 - failover, and exactly which data is lost with async replication.
 //
@@ -16,7 +16,7 @@ import { primary, replica, scalarText, sleep, waitForCatchUp } from './db';
 // ⚠️ After running this the cluster is left broken (the primary dead, the replica promoted).
 //    To start again: docker compose down -v && docker compose up -d --wait
 
-const PRIMARY_URL = 'postgres://taskflow:taskflow@localhost:5438/taskflow';
+const PRIMARY_URL = `postgres://taskflow:taskflow@${HOST}:${PRIMARY_PORT}/taskflow`;
 
 function docker(...args: string[]): string {
 	return execFileSync('docker', args, {

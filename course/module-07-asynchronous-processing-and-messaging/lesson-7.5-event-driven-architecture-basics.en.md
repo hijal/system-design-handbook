@@ -346,7 +346,7 @@ The decision: this flow is a business rule, order matters, and it needs an owner
 
 **Tier 1 - Runnable Code** (Postgres + Redis in Docker; the writer and the relay really are `SIGKILL`ed midway)
 
-> **Ready to run in the repo:** [`exercises/lesson-7.5-outbox/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.5-outbox) - `docker compose up -d --wait && npm install`, then `npm run scenario` (three modes in a row, ~40 seconds). The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-7.5-outbox/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.5-outbox) - `docker compose up -d --wait && npm install`, then `npm run scenario` (three modes in a row, ~40 seconds). The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in that folder's `README.md`.
 
 `writer.ts` creates comments in three modes and `SIGKILL`s itself exactly between the two writes; `relay.ts` sends from the outbox to the Redis Stream (`FOR UPDATE SKIP LOCKED`), and it too sometimes dies between sending and committing; `scenario.ts` starts new ones in place of dead writers/relays, stops Redis if asked, and at the end reconciles Postgres's comments with the stream's events by comment id.
 

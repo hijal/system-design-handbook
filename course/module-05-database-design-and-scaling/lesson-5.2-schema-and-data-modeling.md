@@ -352,7 +352,7 @@ ran reconcile() - 2 projects had a wrong counter, fixed
 
 **Tier 1 - Runnable Code**
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.2-data-modeling/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.2-data-modeling) - `docker compose up -d --wait && npm install`, তারপর `npm run anomalies`, `npm run dashboard`, `npm run counter`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.2-data-modeling/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.2-data-modeling) - `docker compose up -d --wait && npm install`, তারপর `npm run anomalies`, `npm run dashboard`, `npm run counter`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 এই exercise এ একই TaskFlow data দুটো schema তে - hackathon এর "সব এক table এ" version, আর normalized (3NF) version, `openTaskCount` counter সহ। Sandbox এ চালিয়ে যাচাই করা হয়েছে: `tsc --noEmit` clean, তিনটা script এর output README তে যা আছে তাই, আর query plan `EXPLAIN ANALYZE` দিয়ে মিলিয়ে দেখা।
 

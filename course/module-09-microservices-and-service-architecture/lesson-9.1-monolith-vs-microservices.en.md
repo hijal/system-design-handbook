@@ -59,7 +59,7 @@ Notice two things in this picture, because the three costs in the rest of the le
 
 ### 1.2 Cost 1 - from function call to network call
 
-A function call is a jump within the same memory - nanoseconds. A network call means: serialising an object to JSON, writing to a socket, arriving in another process, parsing, validating, doing the work, JSON again, coming back, parsing, validating. In Lesson 1.3's numbers: a round trip within one data centre is ~0.5 ms - a hundred thousand times more than reading memory.
+A function call is a jump within the same memory - nanoseconds. A network call means: serialising an object to JSON, writing to a socket, arriving in another process, parsing, validating, doing the work, JSON again, coming back, parsing, validating. In Lesson 1.3's numbers: a round trip within one data centre is ~0.5 ms - five thousand times more than reading memory.
 
 From the exercise, `npm run latency`: TaskFlow's board - 50 tasks in a project, each with its assignee and comment count. The same logic, three ways. In the microservices version the tasks service calls the other two - either once per task (**chatty** - the simple code you get from an ORM's lazy loading) or all at once (**batched**):
 
@@ -375,7 +375,7 @@ The choice depends on how separate the reports team really is: separate team, se
 
 **Tier 1 - Runnable Code** (separate Node processes as separate services; Postgres in Docker for `transaction`)
 
-> **Ready to run in the repo:** [`exercises/lesson-9.1-monolith-vs-microservices/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-9.1-monolith-vs-microservices) - `npm install`, then `npm run latency` and `npm run failure` (no Docker); `docker compose up -d --wait`, then `npm run transaction`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-9.1-monolith-vs-microservices/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-9.1-monolith-vs-microservices) - `npm install`, then `npm run latency` and `npm run failure` (no Docker); `docker compose up -d --wait`, then `npm run transaction`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in the `README.md` there.
 
 `latency` serves the same board three ways - in one process, and across three processes with chatty or batched calls - measuring one user's latency alone, boards/s under load, and CPU per board across all processes. `failure` shows what happens to the board during a heavy export and a crash - with and without timeouts and fallbacks - plus the availability multiplication. `transaction` runs "create task" as one transaction in one database and as two writes across two databases, with seeded crashes in between.
 

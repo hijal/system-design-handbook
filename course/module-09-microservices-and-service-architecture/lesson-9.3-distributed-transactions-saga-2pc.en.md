@@ -406,7 +406,7 @@ So the answer: `lock_timeout` shrinks the blast radius - it does not remove the 
 
 **Tier 1 - Runnable Code** (Postgres 17 in Docker - two separate databases as two "services")
 
-> **Ready to run in the repo:** [`exercises/lesson-9.3-saga-2pc/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-9.3-saga-2pc) - `npm install`, `docker compose up -d --wait`, then `npm run twopc` and `npm run saga`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-9.3-saga-2pc/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-9.3-saga-2pc) - `npm install`, `docker compose up -d --wait`, then `npm run twopc` and `npm run saga`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in the `README.md` there.
 
 `twopc` runs real 2PC across two databases with Postgres's `PREPARE TRANSACTION` - 9.1's same 3000 operations and 83 crashes - then kills the coordinator after PREPARE to create in-doubt transactions, runs 8 clients against their locks (with and without `lock_timeout`), and shows recovery from the coordinator's log versus a participant deciding for itself. `saga` runs an orchestrated saga - reserve in billing, create the task, compensate on an archived project - with crashes, recovery from the log, and both idempotent and non-idempotent steps; and it runs many concurrent sagas near the limit to count the wrong "no"s from "reserve first" versus "check first".
 

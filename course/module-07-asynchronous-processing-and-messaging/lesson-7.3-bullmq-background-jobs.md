@@ -454,7 +454,7 @@ API ব্যর্থ হলো না কেন? কারণ ioredis (BullMQ 
 
 **Tier 1 - Runnable Code** (Docker এ Redis; API, worker আর নকল email provider আলাদা Node process)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.3-bullmq/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.3-bullmq) - `docker compose up -d --wait && npm install`, তারপর `npm run scenario` (সাথে `CRASH=api`, `CRASH=worker-kill`, `CRASH=worker-term`, `FAIL_RATE=0.3`, `DOUBLE_SUBMIT=1`) আর `npm run inspect`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.3-bullmq/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.3-bullmq) - `docker compose up -d --wait && npm install`, তারপর `npm run scenario` (সাথে `CRASH=api`, `CRASH=worker-kill`, `CRASH=worker-term`, `FAIL_RATE=0.3`, `DOUBLE_SUBMIT=1`) আর `npm run inspect`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
 
 `api.ts` producer, `worker.ts` consumer (graceful shutdown সহ), `provider.ts` নকল email provider যেটা গোনে কোন email কয়বার পৌঁছাল, আর `scenario.ts` সবাইকে চালায়, load দেয়, দরকার হলে কাউকে মারে, আর শেষে হিসাব মেলায় - কাকে `202` দেওয়া হয়েছিল বনাম provider এ আসলে কী পৌঁছেছে।
 

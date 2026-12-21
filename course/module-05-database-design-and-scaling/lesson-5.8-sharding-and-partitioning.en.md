@@ -146,7 +146,7 @@ Changing the shard key later is almost as hard as rebuilding the whole system. A
 1. **Has many distinct values** - with only 5 values, more than 5 shards will never help
 2. **Spreads data and load evenly** - no single value is abnormally big
 3. **Makes the most frequent queries finish on one shard** - Lesson 5.1's access patterns again
-4. **Keeps together what changes together in a transaction** - because there are no transactions across shards (1.5)
+4. **Keeps together what changes together in a transaction** - because there are no transactions across shards (1.6)
 
 The exercise's `npm run keys` splits the same day's 1,000,000 writes across 4 shards with four different keys (40% of the writes come from one huge workspace):
 
@@ -319,7 +319,7 @@ Think before you look at the answers - write at least two or three lines for eac
 
 **Tier 1 - Runnable Code** (three Postgres instances in Docker)
 
-> **Ready to run in the repo:** [`exercises/lesson-5.8-sharding/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.8-sharding) - `docker compose up -d --wait && npm install`, then `npm run partition`, `npm run shard`, `npm run keys`. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-5.8-sharding/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.8-sharding) - `docker compose up -d --wait && npm install`, then `npm run partition`, `npm run shard`, `npm run keys`. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 Three separate Postgres instances, each a shard. `partition` measures monthly partitioning inside one database; `shard` shows real routing by `workspaceId`, scatter-gather and cross-shard operations; `keys` computes shard keys and resharding without a database (deterministic). Verified by running it in the sandbox: `tsc --noEmit` is clean; `partition` twice, `shard` and `keys` three times - the shard split and `keys`'s numbers identical every time. (The scripts print their labels in Bangla; the output shown in this edition is translated - the numbers are identical.)
 

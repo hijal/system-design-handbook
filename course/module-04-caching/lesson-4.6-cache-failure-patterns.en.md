@@ -320,7 +320,7 @@ Remedies: negative caching (with a short TTL), and if the ids fall in a known ra
 
 **Tier 1 - Runnable Code**
 
-> **It is ready to run in the repo:** [`exercises/lesson-4.4-redis-cache/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-4.4-redis-cache) - the same setup as Lesson 4.4, with `npm run stampede` added for this lesson.
+> **It is ready to run in the repo:** [`exercises/lesson-4.4-redis-cache/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-4.4-redis-cache) - the same setup as Lesson 4.4, with `npm run stampede` added for this lesson.
 
 ```bash
 docker compose up -d && npm install && npm run seed

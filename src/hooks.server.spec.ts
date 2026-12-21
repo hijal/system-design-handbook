@@ -66,4 +66,16 @@ describe('server hook', () => {
 		for (const origin of ['http://localhost:8787', 'http://127.0.0.1:5173', 'http://[::1]:8787'])
 			expect((await run('/', undefined, '/(docs)', origin).response).status).toBe(200);
 	});
+	it('marks workers.dev preview responses noindex', async () => {
+		const preview = await run(
+			'/lesson-1.1',
+			undefined,
+			'/(docs)/[slug]',
+			'https://pr-1.workers.dev'
+		).response;
+		expect(preview.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+		const prod = await run('/lesson-1.1', undefined, '/(docs)/[slug]', 'https://recall.hijal.dev')
+			.response;
+		expect(prod.headers.get('x-robots-tag')).toBeNull();
+	});
 });

@@ -502,7 +502,7 @@ Three problems:
 
 One more subtle gap (a bonus if you name it as a fourth): "`BF.ADD` after the DB commit" - the commit happens, then a process crash or a Redis timeout, and `BF.ADD` never happens. The link is in the DB but not in the filter - a 404 forever, because there is no rebuild. 7.5's dual write. The remedy: an outbox, and regular rebuilds.
 
-**What is right:** the order "add to the filter **after** the DB commit" is correct - adding first and then having the commit fail would leave a non-existent link in the filter, which is only a false positive (the harmless direction). And the idea of a shared filter is not bad in itself - for a low-traffic place like signup (question 1) it is the better choice. The problem is where it is used, and the three conditions (capacity, hot key, fail open) that were left out.
+**What is right:** adding to the filter **before** the DB commit (or via a transactional outbox + rebuild) is safer on failure - adding first and then having the commit fail only leaves a non-existent link in the filter, which is a false positive (the harmless direction), whereas committing first and failing `BF.ADD` causes a false negative (a permanent 404). And the idea of a shared filter is not bad in itself - for a low-traffic place like signup (question 1) it is the better choice. The problem is where it is used, and the three conditions (capacity, hot key, fail open) that were left out.
 
 </details>
 
@@ -512,7 +512,7 @@ One more subtle gap (a bonus if you name it as a fourth): "`BF.ADD` after the DB
 
 **Tier 1 - Runnable Code** (four scripts are deterministic simulations, no Docker needed; Docker for `npm run redis`)
 
-> **Ready to run in the repo:** [`exercises/lesson-10.2-bloom-hll/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.2-bloom-hll) - `npm install`, then `npm run bloom`, `npm run penetration`, `npm run hll`, `npm run heavy`; and `docker compose up -d --wait` followed by `npm run redis`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-10.2-bloom-hll/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.2-bloom-hll) - `npm install`, then `npm run bloom`, `npm run penetration`, `npm run hll`, `npm run heavy`; and `docker compose up -d --wait` followed by `npm run redis`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 A Bloom filter (with a counting Bloom filter), HyperLogLog and a Count-Min Sketch - all three by hand, on top of a MurmurHash3. `bloom` shows bits/item and hash count versus FPR (next to theory), filling past capacity, and the three ways to delete. `penetration` runs Tuesday's incident - cache only, negative cache and Bloom filter side by side; then what happens when the filter does not know about new links. `hll` measures the error from 10 to 10 million, the cost of precision, a weekly merge versus a sum, and how intersection breaks down. `heavy` finds hot boards with a Count-Min Sketch. `redis` measures the memory of a `SET`, a HyperLogLog and a `BF` on a real Redis 8, and shows what happens when a `NONSCALING` filter fills up.
 

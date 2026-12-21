@@ -373,7 +373,7 @@ Lesson 7.1 এ দেখেছি queue **capacity বানায় না** -
 
 **Tier 1 - Runnable Code** (deterministic simulation)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.4-reliable-consumers/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.4-reliable-consumers) - `npm install`, তারপর `npm run idempotency`, `npm run storm`, `npm run dlq`, `npm run backpressure`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.4-reliable-consumers/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.4-reliable-consumers) - `npm install`, তারপর `npm run idempotency`, `npm run storm`, `npm run dlq`, `npm run backpressure`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 `idempotency.ts` ছয়টা consumer কৌশলকে ধাপের তালিকা হিসেবে লেখে, তারপর প্রতিটা ধাপের পরে crash আর দুটো worker এর সব interleaving গুনে দেখে - কোনো random নেই। `storm.ts`, `dlq.ts` আর `backpressure.ts` seed দেওয়া simulation - প্রতিবার হুবহু একই সংখ্যা।
 

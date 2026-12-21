@@ -82,7 +82,7 @@ Client                              Server
 
 **মূল কথা:** TCP handshake + TLS handshake মিলিয়ে, আপনার actual data পাঠানোর _আগেই_ ২-৩টা network round trip খরচ হয়ে যায়। যদি Client, Server থেকে অনেক দূরে থাকে (ভিন্ন মহাদেশে, RTT ~150ms - Lesson 1.3 এর table), তাহলে শুধু connection স্থাপন করতেই লেগে যেতে পারে **৩০০-৪৫০ms** - আপনার actual request-response এর আগেই!
 
-এই কারণেই CDN (Module 4.5) এবং multi-region deployment (Module 10.8) এর মতো জিনিস গুরুত্বপূর্ণ হয়ে ওঠে - Client এর কাছাকাছি একটা server রাখলে এই handshake cost ও কমে যায়।
+এই কারণেই CDN (Lesson 4.5) এবং multi-region deployment (Lesson 10.8) এর মতো জিনিস গুরুত্বপূর্ণ হয়ে ওঠে - Client এর কাছাকাছি একটা server রাখলে এই handshake cost ও কমে যায়।
 
 ### ১.৪ Keep-Alive - বারবার Handshake না করার সমাধান
 
@@ -100,7 +100,7 @@ Client                              Server
 [Connection idle timeout এর পর বন্ধ হয় (সাধারণত কয়েক সেকেন্ড থেকে কয়েক মিনিট)]
 ```
 
-আপনার Express server এ ব্যাপারটা এভাবে ভাবতে পারেন - Node.js এর `http` module default ভাবেই HTTP keep-alive সাপোর্ট করে। এই কারণেই আপনি Sequelize এ যে `pool` option ব্যবহার করেন database connection এর জন্য - সেটাও আসলে একই মূল সমস্যার সমাধান, শুধু database connection এর জন্য। **প্রতিবার নতুন connection তৈরি করা ব্যয়বহুল - তাই সেটা reuse করা** - এই একই নীতি TCP connection, database connection, এমনকি Redis connection (Module 4.4 তে দেখবেন) - সবজায়গায় প্রযোজ্য। এটা system design এর একটা repeating pattern, শুধু HTTP এর নিজস্ব জিনিস না।
+আপনার Express server এ ব্যাপারটা এভাবে ভাবতে পারেন - Node.js এর `http` module default ভাবেই HTTP keep-alive সাপোর্ট করে। এই কারণেই আপনি Sequelize এ যে `pool` option ব্যবহার করেন database connection এর জন্য - সেটাও আসলে একই মূল সমস্যার সমাধান, শুধু database connection এর জন্য। **প্রতিবার নতুন connection তৈরি করা ব্যয়বহুল - তাই সেটা reuse করা** - এই একই নীতি TCP connection, database connection, এমনকি Redis connection (Lesson 4.4 তে দেখবেন) - সবজায়গায় প্রযোজ্য। এটা system design এর একটা repeating pattern, শুধু HTTP এর নিজস্ব জিনিস না।
 
 > **Interview এ common question:** "কেন keep-alive গুরুত্বপূর্ণ?" - উত্তর শুধু "faster" বললে অসম্পূর্ণ। ভালো উত্তর: "প্রতিটা নতুন connection এ TCP handshake (+ TLS হলে সেটাও) এর জন্য অতিরিক্ত round trip লাগে, যেটা RTT অনুযায়ী উল্লেখযোগ্য latency যোগ করে। Keep-alive এই cost টা একবারই দিয়ে, একাধিক request এ amortize (ভাগ) করে দেয়।"
 

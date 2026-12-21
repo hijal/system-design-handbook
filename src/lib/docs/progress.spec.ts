@@ -103,6 +103,9 @@ describe('course progress', () => {
 		storage.setItem(STORAGE_KEY, JSON.stringify({ completed: [], lastVisited: '3.1' }));
 		events.dispatchEvent(Object.assign(new Event('storage'), { key: STORAGE_KEY }));
 		expect(store.isCompleted('3.1')).toBe(false);
+		storage.clear();
+		events.dispatchEvent(Object.assign(new Event('storage'), { key: null }));
+		expect(store.lastVisited).toBe(null);
 	});
 
 	it('keeps several in-memory toggles when storage is unavailable', () => {

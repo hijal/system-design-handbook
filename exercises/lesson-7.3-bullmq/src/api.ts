@@ -5,9 +5,9 @@ import {
 	assignEmailSchema,
 	assignJobId,
 	assignJobOptions,
-	connection,
 	JOB_ASSIGN_EMAIL,
 	QUEUE_NAME,
+	redisAddress,
 	type AssignEmail
 } from './config';
 
@@ -20,7 +20,10 @@ const env = z
 	.object({ ATTEMPTS: z.coerce.number().int().positive().default(5) })
 	.parse(process.env);
 
-const queue = new Queue<AssignEmail>(QUEUE_NAME, { connection });
+// The API is a producer, not a blocking worker: fail fast if Redis is unreachable so it can return 503.
+const queue = new Queue<AssignEmail>(QUEUE_NAME, {
+	connection: { ...redisAddress, maxRetriesPerRequest: 1, enableOfflineQueue: false }
+});
 
 const bodySchema = z.object({
 	assigneeId: z.number().int().positive(),
@@ -59,12 +62,17 @@ app.post('/api/tasks/:id/assign', async (req: Request, res: Response): Promise<v
 
 // The job's state - for long work the client asks this endpoint (Lesson 7.1's 202 + polling)
 app.get('/api/jobs/:id', async (req: Request, res: Response): Promise<void> => {
-	const job = await queue.getJob(String(req.params['id']));
-	if (!job) {
-		res.status(404).json({ error: 'NOT_FOUND' });
-		return;
+	try {
+		const job = await queue.getJob(String(req.params['id']));
+		if (!job) {
+			res.status(404).json({ error: 'NOT_FOUND' });
+			return;
+		}
+		res.json({ id: job.id, state: await job.getState(), attemptsMade: job.attemptsMade });
+	} catch (error: unknown) {
+		console.error('job lookup failed:', error instanceof Error ? error.message : error);
+		res.status(503).json({ error: 'QUEUE_UNAVAILABLE' });
 	}
-	res.json({ id: job.id, state: await job.getState(), attemptsMade: job.attemptsMade });
 });
 
 const server = app.listen(0, '127.0.0.1', () => {

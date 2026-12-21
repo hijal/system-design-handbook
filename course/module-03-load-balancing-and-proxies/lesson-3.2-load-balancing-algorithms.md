@@ -9,7 +9,7 @@
 **আপনি এই lesson শেষে পারবেন:**
 
 1. Round Robin, Weighted Round Robin, এবং Least Connections algorithm কীভাবে কাজ করে এবং কখন কোনটা উপযুক্ত - বুঝবেন
-2. IP Hash / Consistent Hashing এর মূল ধারণা (session affinity এর প্রেক্ষিতে) - প্রাথমিকভাবে বুঝবেন (full depth Module 10.1 এ)
+2. IP Hash / Consistent Hashing এর মূল ধারণা (session affinity এর প্রেক্ষিতে) - প্রাথমিকভাবে বুঝবেন (full depth Lesson 10.1 এ)
 3. TaskFlow এর নির্দিষ্ট traffic pattern দেখে সঠিক algorithm বেছে নিতে পারবেন
 
 **Tier:** 3 - Design Exercise
@@ -89,7 +89,7 @@ Server যোগ করে ৪টা করলে: hash(IP) % 4
 মানে প্রায় সব client ই হঠাৎ ভিন্ন server এ চলে যাবে!
 ```
 
-এটাই সেই সমস্যা যেটার সমাধান করে **Consistent Hashing** - একটা বেশি sophisticated hashing technique যেখানে server যোগ/বাদ দিলে শুধু **সামান্য অংশ** client re-map হয়, প্রায় সবাই না। এটা এতটাই গুরুত্বপূর্ণ এবং গভীর একটা topic (শুধু load balancing না, distributed database sharding, CDN routing - অনেক জায়গায় ব্যবহৃত হয়) যে আমরা এটার জন্য **সম্পূর্ণ আলাদা একটা lesson রেখেছি - Module 10.1**। আজকে শুধু এইটুকু জানেন - এই সমস্যাটা (server সংখ্যা বদলালে সব hash ভেঙে পড়া) exists করে, এবং এর একটা elegant সমাধান আছে, যেটা আমরা পরে গভীরে যাব।
+এটাই সেই সমস্যা যেটার সমাধান করে **Consistent Hashing** - একটা বেশি sophisticated hashing technique যেখানে server যোগ/বাদ দিলে শুধু **সামান্য অংশ** client re-map হয়, প্রায় সবাই না। এটা এতটাই গুরুত্বপূর্ণ এবং গভীর একটা topic (শুধু load balancing না, distributed database sharding, CDN routing - অনেক জায়গায় ব্যবহৃত হয়) যে আমরা এটার জন্য **সম্পূর্ণ আলাদা একটা lesson রেখেছি - Lesson 10.1**। আজকে শুধু এইটুকু জানেন - এই সমস্যাটা (server সংখ্যা বদলালে সব hash ভেঙে পড়া) exists করে, এবং এর একটা elegant সমাধান আছে, যেটা আমরা পরে গভীরে যাব।
 
 > **Trade-off Table - LB Algorithms**
 
@@ -116,7 +116,7 @@ Server যোগ করে ৪টা করলে: hash(IP) % 4
 - **Weighted Round Robin** - server capacity ভিন্ন হলে manual weight দিয়ে সমাধান
 - **Least Connections** - বর্তমান active load দেখে routing, variable request cost এ বেশি ন্যায্য
 - **IP Hash / Session Affinity** - client কে একই server এ পাঠানো, কিন্তু server সংখ্যা বদলালে বড় disruption হতে পারে
-- **Consistent Hashing** এই disruption সমস্যার সমাধান - বিস্তারিত Module 10.1 এ
+- **Consistent Hashing** এই disruption সমস্যার সমাধান - বিস্তারিত Lesson 10.1 এ
 - Session affinity একটা workaround, stateless architecture (Lesson 1.6) হলো ideal, দীর্ঘমেয়াদী সমাধান
 
 ---

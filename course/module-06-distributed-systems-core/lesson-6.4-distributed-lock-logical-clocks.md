@@ -314,7 +314,7 @@ CockroachDB HLC ব্যবহার করে; MongoDB এর cluster time (6.
 
 **Tier 1 - Runnable Code** (deterministic)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-6.4-logical-clocks/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-6.4-logical-clocks) - `npm install`, তারপর `npm run clocks` আর `npm run lww`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-6.4-logical-clocks/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-6.4-logical-clocks) - `npm install`, তারপর `npm run clocks` আর `npm run lww`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 `clocks.ts` একটা হাতে মেলানোর মতো উদাহরণ - Lamport আর vector clock এর নিয়ম comment সহ। `lww.ts` তিনটা replica আর তিনটা conflict নিয়মের simulation, যেটা প্রতিটা লেখার সত্যিকারের কার্যকারণ জানে আর সেটা দিয়ে মাপে কোন নিয়ম কী হারাল।
 

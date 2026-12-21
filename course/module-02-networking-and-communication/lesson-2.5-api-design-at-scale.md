@@ -200,7 +200,7 @@ Pagination নিয়ে একটা common question - "একটা social m
 
 **Tier 1 - Runnable Code**
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-2.5-idempotency/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-2.5-idempotency) - `npm install && npm run dev` করলেই চলবে। পুরো setup, acceptance criteria আর experiment ওই folder এর `README.md` তে আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-2.5-idempotency/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-2.5-idempotency) - `npm install && npm run dev` করলেই চলবে। পুরো setup, acceptance criteria আর experiment ওই folder এর `README.md` তে আছে।
 
 Exercise টা একটা Express + TypeScript endpoint যেটা `Idempotency-Key` header দিয়ে duplicate task creation প্রতিরোধ করে - network retry হলেও একই task দুইবার তৈরি হবে না। Code এর সব নিয়ম মানা হয়েছে: TypeScript `strict: true`, একটাও `any` নেই, আর runtime input Zod দিয়ে validate করা।
 
@@ -244,7 +244,7 @@ res.status(201).json(newTask);
 
 1. একই key দিয়ে কিন্তু **ভিন্ন body** (ভিন্ন title) পাঠান। এই code টা এখন body বদলে গেলেও পুরনো cached result-ই ফেরত দেয়। এটা কি ঠিক আচরণ? (Stripe এর মতো real-world system একই key তে ভিন্ন body এলে `409 Conflict` দেয় - সেটা যোগ করার চেষ্টা করুন।)
 2. `idempotencyStore` তে একটা TTL/expiry যোগ করুন (Reflection Question 2 এর উত্তর অনুযায়ী)।
-3. Server বন্ধ করে আবার চালান - সব idempotency record হারিয়ে গেল কেন? এটাই in-memory storage এর সীমাবদ্ধতা, আর ঠিক এই কারণেই Module 4.4 এর পরে এটা Redis এ যাবে: (a) restart এর পরেও data টিকে থাকে, (b) horizontal scaling এ (Lesson 1.6) সব server একই state দেখে।
+3. Server বন্ধ করে আবার চালান - সব idempotency record হারিয়ে গেল কেন? এটাই in-memory storage এর সীমাবদ্ধতা, আর ঠিক এই কারণেই Lesson 4.4 এর পরে এটা Redis এ যাবে: (a) restart এর পরেও data টিকে থাকে, (b) horizontal scaling এ (Lesson 1.6) সব server একই state দেখে।
 
 ---
 
@@ -253,7 +253,7 @@ res.status(201).json(newTask);
 ```
 === PROGRESS LEDGER ===
 Completed: Module 1 (1.1–1.6) + Exit Challenge, Module 2 (2.1–2.5)
-Current: Module 2 সম্পূর্ণ, Module 2 Exit Challenge বাকি
+Current: 2.5 (Module 2 সম্পূর্ণ, Module 2 Exit Challenge বাকি)
 TaskFlow state: single Express server + 1 Postgres, ~100 users
 Terms learned (Module 1): [System Design, Trade-off, Requirements, Scope, Estimation,
 HLD/Deep Dive, DAU/QPS, TCP Handshake, TLS, Latency/Throughput, Availability/

@@ -138,14 +138,14 @@ Next request ──> [load balancer sends it to any server]
               [both servers can read the session from the same external store]
 ```
 
-Now a request can land on any server and the session data is always reachable - because it is not in one particular server's memory but in a shared place. This is what we build hands-on in Module 4.4 (a session store with Redis).
+Now a request can land on any server and the session data is always reachable - because it is not in one particular server's memory but in a shared place. This is what we build hands-on in Lesson 4.4 (a session store with Redis).
 
 > **In the context of your stack:** if your Express app uses the `express-session` middleware with its default memory store (which tutorials often leave as the default), that is **stateful** - it will only work for a single-server deployment. To scale horizontally you would switch it to a Redis store (with an adapter like `connect-redis`) - that is the practical step of making it stateless.
 
 **Statelessness is not only about sessions - more examples:**
 
 - **File upload (remember the Lesson 1.1 exercise?):** if an uploaded file is saved to the server's local disk, that is stateful too (only that server knows where the file is). This is exactly why we marked "store it in S3" as a _solution_ in the 1.1 deep dive - that reason went unexplained then, and here it is.
-- **In-memory rate limiting counters:** if "how many requests has this user sent" is kept in a server's memory, each server has its own separate count, which gives wrong results (we cover this in detail in Module 9.5).
+- **In-memory rate limiting counters:** if "how many requests has this user sent" is kept in a server's memory, each server has its own separate count, which gives wrong results (we cover this in detail in Lesson 9.5).
 
 > **A common interview question:** "How do you know whether your API is stateless?" - a simple test: **if you can shut the server down at any moment and replace it with a fresh one (without data loss) and the user notices nothing, it is stateless.** If shutting it down loses something (a session, an uploaded file, in-progress data), it is stateful.
 
@@ -199,7 +199,7 @@ Think it through yourself first, then open the answer key.
 
 **Question 1:** Even though TaskFlow has only one server today (so this causes no technical problem yet), the best practice is to keep session data in **the database** (or later in Redis) from the start, rather than in the server's own memory. Then when horizontal scaling becomes necessary, no large refactor is needed - the architecture is already "scale-ready". This is good engineering practice: making a sensible decision now to reduce future migration cost. And it does not contradict the "over-engineering" warning from Lesson 1.1 - no extra infrastructure is being added here, only a thoughtful choice about _where data lives_, which is essentially free.
 
-**Question 2:** It is **stateful**, because the rate limit count is held in one particular server's memory (a plain object). The problem under horizontal scaling: say a user's rate limit is "10 requests per minute". If a load balancer spreads requests across three servers, each server counts separately - Server 1 might see 4 requests (within its limit), Server 2 sees 4 of its own (within its limit), Server 3 another 4. In reality the user sent 12 requests (more than 10!), but no single server has the whole picture, so the limit is never properly enforced. The fix comes in Module 9.5 - keep the rate limit counter in a shared store like Redis, so every server sees the same count.
+**Question 2:** It is **stateful**, because the rate limit count is held in one particular server's memory (a plain object). The problem under horizontal scaling: say a user's rate limit is "10 requests per minute". If a load balancer spreads requests across three servers, each server counts separately - Server 1 might see 4 requests (within its limit), Server 2 sees 4 of its own (within its limit), Server 3 another 4. In reality the user sent 12 requests (more than 10!), but no single server has the whole picture, so the limit is never properly enforced. The fix comes in Lesson 9.5 - keep the rate limit counter in a shared store like Redis, so every server sees the same count.
 
 </details>
 

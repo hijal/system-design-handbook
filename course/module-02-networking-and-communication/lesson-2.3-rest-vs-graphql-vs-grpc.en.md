@@ -82,7 +82,7 @@ Notice - in one request, exactly the needed fields arrived (some from the task, 
 **The problem - GraphQL's own costs:**
 
 - **Caching is hard** - in REST you can cache by URL (`GET /api/tasks/123` always means the same resource), but in GraphQL every query goes to one endpoint (`POST /graphql`), so traditional HTTP/CDN caching does not work easily - you have to build a separate caching layer
-- **The N+1 problem** - a term you may recognise from Sequelize (it arrives formally in Module 5.6). On the GraphQL server side, if a query asks for 100 tasks and each task's assignee, a naive implementation may issue a separate assignee-fetch for each task - 100 task fetches + 100 assignee fetches = 101 database queries! This happens easily when resolvers are not designed carefully (batching patterns like DataLoader fix it, but that complexity lands on your backend)
+- **The N+1 problem** - a term you may recognise from Sequelize (it arrives formally in Lesson 5.6). On the GraphQL server side, if a query asks for 100 tasks and each task's assignee, a naive implementation may issue a separate assignee-fetch for each task - 100 task fetches + 100 assignee fetches = 101 database queries! This happens easily when resolvers are not designed carefully (batching patterns like DataLoader fix it, but that complexity lands on your backend)
 - **More backend complexity** - defining the schema, writing resolvers, thinking about authorisation at every field level - much more setup effort than REST
 
 ### 1.3 gRPC - Built for Service-to-Service Communication

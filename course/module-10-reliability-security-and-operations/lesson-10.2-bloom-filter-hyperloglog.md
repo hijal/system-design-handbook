@@ -502,7 +502,7 @@ Probabilistic data structure নিজে প্রশ্ন হয়ে কম
 
 আরেকটা সূক্ষ্ম ফাঁক (চতুর্থ হিসেবে বললে বোনাস): "DB commit এর পরে `BF.ADD`" - commit হলো, তারপর process crash বা Redis timeout, `BF.ADD` হলো না। Link DB তে আছে, filter এ নেই - চিরকাল 404, কারণ কোনো rebuild নেই। 7.5 এর dual write। প্রতিকার: outbox, আর নিয়মিত rebuild।
 
-**যা ঠিক:** "DB commit এর **পরে** filter এ যোগ" ক্রমটা সঠিক - আগে যোগ করে commit ব্যর্থ হলে filter এ একটা না-থাকা link থাকে, যা শুধু একটা false positive (নিরীহ দিক)। আর একটা shared filter এর ধারণাটা নিজে খারাপ না - signup (প্রশ্ন ১) এর মতো কম traffic এর জায়গায় সেটাই ভালো। সমস্যা তার ব্যবহারের জায়গা, আর যে তিনটা শর্ত (ধারণক্ষমতা, hot key, fail open) বাদ পড়েছে।
+**যা ঠিক:** ব্যর্থতার দিক থেকে DB commit এর **আগে** filter এ যোগ করা (অথবা transactional outbox + rebuild ব্যবহার করা) নিরাপদ - আগে যোগ করে commit ব্যর্থ হলে filter এ একটা না-থাকা link থাকে, যা শুধু একটা false positive (নিরীহ দিক), কিন্তু commit এর পরে `BF.ADD` ব্যর্থ হলে সেটা false negative (স্থায়ী 404) হয়। আর একটা shared filter এর ধারণাটা নিজে খারাপ না - signup (প্রশ্ন ১) এর মতো কম traffic এর জায়গায় সেটাই ভালো। সমস্যা তার ব্যবহারের জায়গা, আর যে তিনটা শর্ত (ধারণক্ষমতা, hot key, fail open) বাদ পড়েছে।
 
 </details>
 
@@ -512,7 +512,7 @@ Probabilistic data structure নিজে প্রশ্ন হয়ে কম
 
 **Tier 1 - Runnable Code** (চারটা script deterministic simulation, Docker লাগে না; `npm run redis` এর জন্য Docker)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.2-bloom-hll/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.2-bloom-hll) - `npm install`, তারপর `npm run bloom`, `npm run penetration`, `npm run hll`, `npm run heavy`; আর `docker compose up -d --wait` করে `npm run redis`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.2-bloom-hll/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.2-bloom-hll) - `npm install`, তারপর `npm run bloom`, `npm run penetration`, `npm run hll`, `npm run heavy`; আর `docker compose up -d --wait` করে `npm run redis`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 Bloom filter (সাথে counting Bloom), HyperLogLog আর Count-Min Sketch - তিনটাই নিজের হাতে, একটা MurmurHash3 এর উপর। `bloom` bit/জিনিস আর hash সংখ্যা বনাম FPR (তত্ত্বের পাশে), ধারণক্ষমতার বেশি ভরা, আর delete এর তিন পথ দেখায়। `penetration` মঙ্গলবারের ঘটনা চালায় - শুধু cache, negative cache, আর Bloom filter পাশাপাশি; তারপর filter নতুন link না জানলে কী হয়। `hll` ১০ জন থেকে ১ কোটি পর্যন্ত ভুল, precision এর দাম, সপ্তাহের merge বনাম যোগফল, আর intersection এর ভাঙন মাপে। `heavy` Count-Min Sketch দিয়ে গরম board খোঁজে। `redis` আসল Redis 8 এ `SET`, HyperLogLog আর `BF` এর memory মাপে, আর `NONSCALING` filter ভরে গেলে কী হয় দেখায়।
 

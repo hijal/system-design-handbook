@@ -29,5 +29,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		transformPageChunk: ({ html }) => html.replace('%course.lang%', locale)
 	});
 	for (const [name, value] of Object.entries(securityHeaders)) response.headers.set(name, value);
+	if (event.url.hostname.endsWith('.workers.dev'))
+		response.headers.set('x-robots-tag', 'noindex, nofollow');
 	return response;
 };

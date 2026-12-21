@@ -318,7 +318,7 @@ Token bucket এ `INCR` যথেষ্ট না কারণ সেখান�
 
 **Tier 1 - Runnable Code** (Express middleware + আসল HTTP; Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-9.5-rate-limiting/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-9.5-rate-limiting) - `npm install`, তারপর `npm run window`, `npm run bucket`, `npm run distributed`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-9.5-rate-limiting/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-9.5-rate-limiting) - `npm install`, তারপর `npm run window`, `npm run bucket`, `npm run distributed`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `window` তিনটা window algorithm কে একই পরীক্ষায় ফেলে - জানালার সীমানায় সাজানো একটা burst, তারপর **সব সম্ভাব্য শুরুর সময়** ধরে সবচেয়ে খারাপ ক্ষেত্রে একজন user কত পাঠাতে পারে, আর শেষে ৫০,০০০ user এ প্রতি user এ কত memory (`--expose-gc` দিয়ে আগে-পরে heap মেপে)। `bucket` একই আগমন (t=0 এ ৩০টার burst, তারপর ৫/s) token bucket আর একটা queue-ভিত্তিক leaky bucket এ চালিয়ে **বেরোনোর আকার** পাশাপাশি আঁকে, আর capacity ১ / ৫ / ১০ / ৫০ এ burst সহনশীলতা বনাম downstream এর শীর্ষ চাপ দেখায়। `distributed` তিনটা আসল Express instance চালায় একই middleware নিয়ে - একবার প্রত্যেকের নিজের গোনা, একবার ভাগ করা store - আর শেষে 429 এর আসল উত্তরটা (`retry-after`, `x-ratelimit-*`) ছাপে।
 

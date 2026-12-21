@@ -382,7 +382,7 @@ const sold = affected === 1;
 
 **Tier 1 - Runnable Code**
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.5-transactions/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.5-transactions) - `docker compose up -d --wait && npm install`, তারপর `npm run anomalies` আর `npm run lostupdate`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.5-transactions/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.5-transactions) - `docker compose up -d --wait && npm install`, তারপর `npm run anomalies` আর `npm run lostupdate`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 দুটো script: `anomalies` দুটো transaction এর ধাপ হাতে সাজানো ক্রমে চালিয়ে পাঁচটা anomaly দেখায় - প্রতিবার হুবহু একই output; `lostupdate` ১০০টা একসাথে `+1` সাতটা কৌশলে মাপে। Retry helper Postgres এর error code Zod দিয়ে চেনে (`as` দিয়ে না)। Sandbox এ চালিয়ে যাচাই করা হয়েছে: `tsc --noEmit` clean, `anomalies` দুবার চালিয়ে output হুবহু এক, `lostupdate` তিনবার চালিয়ে ৩–৭ প্রতিবার ১০০/১০০।
 

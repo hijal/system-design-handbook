@@ -336,7 +336,7 @@ raw: true + only needed columns        68 ms   (100,000 rows, 2.9x)
 
 **প্রশ্ন ২:** Database এ query দ্রুত, CPU ফাঁকা - তাহলে সময়টা database এর **বাইরে** যাচ্ছে। সবচেয়ে সম্ভাব্য: **pool exhaustion** - request গুলো connection পেতে লাইনে দাঁড়িয়ে (৮ সেকেন্ড এর p99 মানে কেউ কেউ অনেকক্ষণ অপেক্ষা করছে)। কেন? কোনো endpoint লম্বা transaction খোলা রেখে ভেতরে ধীর external API call করছে, অথবা একটা N+1 এক request এ শত শত বার connection ধার নিচ্ছে। খুঁজবেন: pool এর metric (কতগুলো connection ব্যস্ত, কতজন লাইনে - Sequelize এর pool বা tracing থেকে), প্রতি request এ query সংখ্যা, আর database এ `pg_stat_activity` - সেখানে `idle in transaction` অবস্থায় অনেক connection থাকলে বুঝবেন transaction খোলা রেখে app অন্য কাজ করছে।
 
-**প্রশ্ন ৩:** পাঁচটা hasMany একসাথে একটা JOIN এ - **cartesian explosion** এর চরম রূপ। প্রতিটা project এর জন্য tasks × members × comments × attachments × activity সংখ্যক row - ধরুন ৫০ × ১০ × ২০০ × ৩০ × ৫০০ - কোটির ঘরে। Database আর network সেই বিশাল row সেট তৈরি আর পাঠাতে ব্যস্ত, আর Sequelize কে সেগুলো আবার ভেঙে সাজাতে হয়। সমাধান: belongsTo (যেমন project এর owner) JOIN এ রাখুন, কিন্তু প্রতিটা hasMany তে `separate: true` - প্রতিটার জন্য একটা `IN` query, মোট ৬টা query, row সংখ্যা আসল data এর সমান। আর প্রশ্ন করুন - একটা page এ কি সত্যিই সব comment আর পুরো activity log লাগে? সম্ভবত সর্বশেষ কয়েকটা, pagination সহ, আলাদা request এ।
+**প্রশ্ন ৩:** পাঁচটা hasMany একসাথে একটা JOIN এ - **cartesian explosion** এর চরম রূপ। প্রতিটা project এর জন্য tasks × members × comments × attachments × activity সংখ্যক row - ধরুন ৫০ × ১০ × ২০০ × ৩০ × ৫০০ = ১৫০ কোটি row। Database আর network সেই বিশাল row সেট তৈরি আর পাঠাতে ব্যস্ত, আর Sequelize কে সেগুলো আবার ভেঙে সাজাতে হয়। সমাধান: belongsTo (যেমন project এর owner) JOIN এ রাখুন, কিন্তু প্রতিটা hasMany তে `separate: true` - প্রতিটার জন্য একটা `IN` query, মোট ৬টা query, row সংখ্যা আসল data এর সমান। আর প্রশ্ন করুন - একটা page এ কি সত্যিই সব comment আর পুরো activity log লাগে? সম্ভবত সর্বশেষ কয়েকটা, pagination সহ, আলাদা request এ।
 
 </details>
 
@@ -346,7 +346,7 @@ raw: true + only needed columns        68 ms   (100,000 rows, 2.9x)
 
 **Tier 1 - Runnable Code**
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.6-pooling-nplusone/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.6-pooling-nplusone) - `docker compose up -d --wait && npm install`, তারপর `npm run pool`, `npm run nplusone`, `npm run hydration`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.6-pooling-nplusone/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.6-pooling-nplusone) - `docker compose up -d --wait && npm install`, তারপর `npm run pool`, `npm run nplusone`, `npm run hydration`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 তিনটা script: connection এর দাম আর pool size (database container ২টা core এ সীমিত, যাতে যেকোনো মেশিনে একই রকম ফল), N+1 আর cartesian explosion (প্রতিটা SQL গুনে), আর hydration। Sandbox এ চালিয়ে যাচাই করা হয়েছে: `tsc --noEmit` clean, pool এর ধাপ ২ দুবার প্রায় হুবহু, `nplusone` এর query আর row সংখ্যা হুবহু এক, তিনটা পদ্ধতির data এক।
 

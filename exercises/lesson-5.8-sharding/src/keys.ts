@@ -111,7 +111,7 @@ function resharding(): void {
 	const pct = (n: number): string => `${((n / KEYS) * 100).toFixed(1)}%`;
 
 	console.log(
-		`   hash % N              ${movedRing > 0 ? pct(movedModulo).padStart(6) : ''}   (${movedModulo.toLocaleString('en-US')})`
+		`   hash % N              ${movedModulo > 0 ? pct(movedModulo).padStart(6) : ''}   (${movedModulo.toLocaleString('en-US')})`
 	);
 	console.log(
 		`   consistent hashing    ${pct(movedRing).padStart(6)}   (${movedRing.toLocaleString('en-US')})`

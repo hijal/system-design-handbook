@@ -1,7 +1,7 @@
 import express, { type Request, type Response } from 'express';
 import { z } from 'zod';
 import { Task, sequelize } from './db';
-import { invalidate, keys, readList, writeList, type TaskDTO } from './cache';
+import { invalidate, keys, readList, redis, writeList, type TaskDTO } from './cache';
 import { single } from './singleflight';
 
 const TTL_SECONDS = 60; // Lesson 4.3's decision: 30-60s for the task list
@@ -58,11 +58,12 @@ app.get(
 	): Promise<void> => {
 		const started = process.hrtime.bigint();
 
-		const userId = Number(req.query.userId);
-		if (!Number.isInteger(userId)) {
+		const rawUserId = typeof req.query.userId === 'string' ? req.query.userId.trim() : '';
+		const userId = rawUserId === '' ? Number.NaN : Number(rawUserId);
+		if (!Number.isInteger(userId) || userId <= 0) {
 			res
 				.status(400)
-				.json({ error: { code: 'BAD_USER_ID', message: 'userId must be an integer' } });
+				.json({ error: { code: 'BAD_USER_ID', message: 'userId must be a positive integer' } });
 			return;
 		}
 		const completedOnly = req.query.completed === 'true';
@@ -70,34 +71,42 @@ app.get(
 
 		const elapsed = (): number => Number(process.hrtime.bigint() - started) / 1_000_000;
 
-		// step 1 - cache
-		const lookup = await readList(key);
-		if (lookup.status === 'hit') {
-			res.setHeader('X-Cache', 'HIT');
-			res.status(200).json({ tasks: lookup.value, source: 'cache', tookMs: elapsed() });
-			return;
+		try {
+			// step 1 - cache
+			const lookup = await readList(key);
+			if (lookup.status === 'hit') {
+				res.setHeader('X-Cache', 'HIT');
+				res.status(200).json({ tasks: lookup.value, source: 'cache', tookMs: elapsed() });
+				return;
+			}
+			res.setHeader('X-Cache', lookup.status === 'error' ? 'ERROR' : 'MISS');
+
+			// step 2 - DB. With ?sf=1 single-flight is on, and then concurrent misses of the
+			// same key share a single DB query (Lesson 4.6).
+			const useSingleFlight = req.query.sf === '1';
+			const simulateSlowQuery = req.query.delay === '200';
+
+			// Important: inside single-flight the DB load **and** the cache write -
+			// both have to be there. Wrapping only the load leaves a narrow gap:
+			// the load has finished and the in-flight entry is gone, but the cache is not written yet -
+			// a request arriving at exactly that moment will miss and start another load.
+			const loadAndCache = async (): Promise<TaskDTO[]> => {
+				const rows = await loadFromDatabase(userId, completedOnly, simulateSlowQuery);
+				await writeList(key, rows, TTL_SECONDS);
+				return rows;
+			};
+
+			// step 2 + 3 - fetch from the DB and keep it in the cache
+			const tasks = useSingleFlight ? await single(key, loadAndCache) : await loadAndCache();
+
+			res.status(200).json({ tasks, source: 'database', tookMs: elapsed() });
+		} catch (error: unknown) {
+			console.error(
+				'GET /api/tasks failed:',
+				error instanceof Error ? error.message : String(error)
+			);
+			res.status(500).json({ error: { code: 'INTERNAL_ERROR', message: 'failed to load tasks' } });
 		}
-		res.setHeader('X-Cache', lookup.status === 'error' ? 'ERROR' : 'MISS');
-
-		// step 2 - DB. With ?sf=1 single-flight is on, and then concurrent misses of the
-		// same key share a single DB query (Lesson 4.6).
-		const useSingleFlight = req.query.sf === '1';
-		const simulateSlowQuery = req.query.delay === '200';
-
-		// Important: inside single-flight the DB load **and** the cache write -
-		// both have to be there. Wrapping only the load leaves a narrow gap:
-		// the load has finished and the in-flight entry is gone, but the cache is not written yet -
-		// a request arriving at exactly that moment will miss and start another load.
-		const loadAndCache = async (): Promise<TaskDTO[]> => {
-			const rows = await loadFromDatabase(userId, completedOnly, simulateSlowQuery);
-			await writeList(key, rows, TTL_SECONDS);
-			return rows;
-		};
-
-		// step 2 + 3 - fetch from the DB and keep it in the cache
-		const tasks = useSingleFlight ? await single(key, loadAndCache) : await loadAndCache();
-
-		res.status(200).json({ tasks, source: 'database', tookMs: elapsed() });
 	}
 );
 
@@ -129,26 +138,39 @@ app.patch(
 			return;
 		}
 
-		const task = await Task.findByPk(taskId);
-		if (task === null) {
-			res.status(404).json({ error: { code: 'NOT_FOUND', message: 'task not found' } });
-			return;
+		try {
+			const task = await Task.findByPk(taskId);
+			if (task === null) {
+				res.status(404).json({ error: { code: 'NOT_FOUND', message: 'task not found' } });
+				return;
+			}
+
+			// step 1 - the source of truth first
+			if (parsed.data.title !== undefined) task.title = parsed.data.title;
+			if (parsed.data.completed !== undefined) task.completed = parsed.data.completed;
+			await task.save();
+
+			// step 2 - then the cache. Note: not just `tasks:user:N`,
+			// the derived view `:completed` has to be deleted too (Lesson 4.3, question 1).
+			const affected = [keys.tasksByUser(task.userId), keys.completedByUser(task.userId)];
+			await invalidate(...affected);
+
+			res.status(200).json({
+				updated: {
+					id: task.id,
+					userId: task.userId,
+					title: task.title,
+					completed: task.completed
+				},
+				invalidated: affected
+			});
+		} catch (error: unknown) {
+			console.error(
+				'PATCH /api/tasks/:id failed:',
+				error instanceof Error ? error.message : String(error)
+			);
+			res.status(500).json({ error: { code: 'INTERNAL_ERROR', message: 'failed to update task' } });
 		}
-
-		// step 1 - the source of truth first
-		if (parsed.data.title !== undefined) task.title = parsed.data.title;
-		if (parsed.data.completed !== undefined) task.completed = parsed.data.completed;
-		await task.save();
-
-		// step 2 - then the cache. Note: not just `tasks:user:N`,
-		// the derived view `:completed` has to be deleted too (Lesson 4.3, question 1).
-		const affected = [keys.tasksByUser(task.userId), keys.completedByUser(task.userId)];
-		await invalidate(...affected);
-
-		res.status(200).json({
-			updated: { id: task.id, userId: task.userId, title: task.title, completed: task.completed },
-			invalidated: affected
-		});
 	}
 );
 
@@ -165,9 +187,17 @@ const PORT = Number(process.env.PORT ?? 3000);
 
 async function main(): Promise<void> {
 	await sequelize.authenticate();
-	app.listen(PORT, (): void => {
-		console.log(`TaskFlow cache demo listening on port ${PORT}`);
+	const server = app.listen(PORT, '127.0.0.1', (): void => {
+		console.log(`TaskFlow cache demo listening on http://127.0.0.1:${PORT}`);
 	});
+	const shutdown = (): void => {
+		server.close(() => {
+			redis.disconnect();
+			void sequelize.close().finally(() => process.exit(0));
+		});
+	};
+	process.on('SIGINT', shutdown);
+	process.on('SIGTERM', shutdown);
 }
 
 main().catch((error: unknown): void => {

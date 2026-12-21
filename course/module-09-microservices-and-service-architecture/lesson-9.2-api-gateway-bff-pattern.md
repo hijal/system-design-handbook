@@ -328,7 +328,7 @@ Event এ user এর JWT রাখলে ভুল: (ক) token টা এক�
 
 **Tier 1 - Runnable Code** (আলাদা Node process গুলো আলাদা service; Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-9.2-gateway-bff/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-9.2-gateway-bff) - `npm install`, তারপর `npm run bff` আর `npm run gateway`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-9.2-gateway-bff/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-9.2-gateway-bff) - `npm install`, তারপর `npm run bff` আর `npm run gateway`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `bff` একটা "task detail" page তিনভাবে খোলে - browser নিজে তিনটা service ডেকে, web BFF দিয়ে, আর mobile BFF দিয়ে - desktop আর mobile এর network এর model এ, আর মাপে request, ধাপ, byte আর সময়; web BFF এর page আর browser এর নিজের জোড়া দেওয়া page হুবহু একই কিনা যাচাই করে। `gateway` একটা খেলনা gateway চালায়: বাড়তি hop এর দাম, token যাচাই আর gateway এড়িয়ে সরাসরি service এ পৌঁছানো (trust আর signed দুই mode এ), আর user ধরে canary routing।
 

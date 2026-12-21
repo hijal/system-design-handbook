@@ -293,8 +293,8 @@ async function loadWhileInDoubt(label: string, lockTimeoutMs: number): Promise<v
 	const stuckSince = busySince.filter((s): s is number => s !== null && deadline - s > 1000);
 	const allStuckAt =
 		stuckSince.length === cfg.CONCURRENCY ? `at ${ms(Math.max(...stuckSince) - began)}` : '-';
-	// the coordinator comes back and decides - releases the locks, the stuck clients move on
-	await recover();
+	// the coordinator comes back and decides - releases only the in-doubt locks so live load* clients move on
+	await recover('doubt');
 	await running;
 	await closeAll(ps);
 	console.log(
@@ -311,7 +311,7 @@ const gidRow = z.object({ gid: z.string() });
 
 // The coordinator came back: it reads its own log and sends the decision for each in-doubt transaction.
 // No "commit" in the log means a commit decision was never made - so rollback ("presumed abort").
-async function recover(): Promise<{ tasks: Outcome; billing: Outcome }> {
+async function recover(gidPrefix?: string): Promise<{ tasks: Outcome; billing: Outcome }> {
 	const tasks = pool('tasks_svc', 1);
 	const billing = pool('billing_svc', 1);
 	const logged = new Set(
@@ -322,9 +322,13 @@ async function recover(): Promise<{ tasks: Outcome; billing: Outcome }> {
 	);
 	const settle = async (p: Pool): Promise<Outcome> => {
 		const out: Outcome = { commit: 0, rollback: 0 };
-		const r = await p.query(
-			'SELECT gid FROM pg_prepared_xacts WHERE database = current_database()'
-		);
+		const r =
+			gidPrefix === undefined
+				? await p.query('SELECT gid FROM pg_prepared_xacts WHERE database = current_database()')
+				: await p.query(
+						'SELECT gid FROM pg_prepared_xacts WHERE database = current_database() AND gid LIKE $1',
+						[`${gidPrefix}%`]
+					);
 		for (const { gid } of z.array(gidRow).parse(r.rows)) {
 			const base = gid.slice(0, gid.lastIndexOf(':'));
 			if (logged.has(base)) {

@@ -132,7 +132,7 @@ Back-of-the-envelope মানেই হলো - একটা খামের �
 
 → বছরে storage = ২০০ MB × ৩৬৫ ≈ **~৭৩ GB/year**
 
-এই সংখ্যাটা দেখে আপনি বুঝতে পারেন - এটা এমন কোনো বিশাল storage সমস্যা না যে আজকেই sharding নিয়ে ভাবতে হবে (Module 5.8 তে আমরা দেখব কখন sharding সত্যিই দরকার হয়)। কিন্তু যদি হিসাব করে পেতে "৭৩ PB/year", তখন Day 1 থেকেই storage strategy আলাদাভাবে ভাবতে হতো।
+এই সংখ্যাটা দেখে আপনি বুঝতে পারেন - এটা এমন কোনো বিশাল storage সমস্যা না যে আজকেই sharding নিয়ে ভাবতে হবে (Lesson 5.8 তে আমরা দেখব কখন sharding সত্যিই দরকার হয়)। কিন্তু যদি হিসাব করে পেতে "৭৩ PB/year", তখন Day 1 থেকেই storage strategy আলাদাভাবে ভাবতে হতো।
 
 > **Trade-off/Insight Table - Estimation না করলে কী ভুল হয়**
 
@@ -193,7 +193,7 @@ Estimation ধাপ interview এ প্রায়ই সবচেয়ে �
 
 **প্রশ্ন ১:** ১০০ nanosecond = ০.০০০১ millisecond। SSD নেয় ০.১ millisecond। তাহলে SSD, memory এর চেয়ে ০.১ ÷ ০.০০০১ = **১০০০ গুণ ধীর**। এটাই সেই "memory vs disk = ~1000x" rule যেটা lesson এ বলা হয়েছে।
 
-**প্রশ্ন ২:** দৈনিক upload সংখ্যা = ৫০,০০০ × ২ = ১ লাখ ফাইল। প্রতিটা ৫ MB হলে, মোট = ১ লাখ × ৫ MB = ৫ লাখ MB = **৫০০ GB/day** (যেহেতু ১০০০ MB ≈ ১ GB)। এই সংখ্যা দেখে বোঝা যায়, বছরে এটা প্রায় ~১৮০ TB এ পৌঁছাবে, যেটা নিশ্চিতভাবে single-server local storage তে রাখার মতো না - এখানে S3-এর মতো object storage (Module 8.1) দরকার হবে, এবং এই estimation-ই সেই সিদ্ধান্তকে justify করে।
+**প্রশ্ন ২:** দৈনিক upload সংখ্যা = ৫০,০০০ × ২ = ১ লাখ ফাইল। প্রতিটা ৫ MB হলে, মোট = ১ লাখ × ৫ MB = ৫ লাখ MB = **৫০০ GB/day** (যেহেতু ১০০০ MB ≈ ১ GB)। এই সংখ্যা দেখে বোঝা যায়, বছরে এটা প্রায় ~১৮০ TB এ পৌঁছাবে, যেটা নিশ্চিতভাবে single-server local storage তে রাখার মতো না - এখানে S3-এর মতো object storage (Lesson 8.1) দরকার হবে, এবং এই estimation-ই সেই সিদ্ধান্তকে justify করে।
 
 </details>
 

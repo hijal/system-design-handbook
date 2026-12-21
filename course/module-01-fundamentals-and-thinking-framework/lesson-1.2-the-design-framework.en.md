@@ -147,7 +147,7 @@ This framework is also a **time management tool** for the interview. A 45-minute
 
 The most common mistake: candidates burn 25–30 minutes on the high-level design (it is "fun", drawing boxes is easy) and leave no time for the deep dive. But **the deep dive is where your technical depth is actually tested**. Anyone can memorise a high-level design from a video; discussing trade-offs inside a deep dive cannot be memorised, and that is where real understanding shows.
 
-That is why the curriculum has a separate lesson on the "ten most common mistakes" in Module 12.1 - but remember this now: **knowing the five steps is not enough, you have to practise the clock as well.** We will practise exactly that, with a timer, in the Module 12 mock interviews.
+That is why the curriculum has a separate lesson on the "ten most common mistakes" in Lesson 12.1 - but remember this now: **knowing the five steps is not enough, you have to practise the clock as well.** We will practise exactly that, with a timer, in the Module 12 mock interviews.
 
 ---
 

@@ -395,7 +395,7 @@ The lesson: log three things on every 429: which rule, which source (centre, lea
 
 **Tier 1 - Runnable Code** (four deterministic models and a real limiter service + client library + API servers; no Docker or Redis needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-11.2-rate-limiter-service/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.2-rate-limiter-service) - `npm install`, then `npm run estimate`, `npm run accuracy`, `npm run hotkey`, `npm run failure`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-11.2-rate-limiter-service/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.2-rate-limiter-service) - `npm install`, then `npm run estimate`, `npm run accuracy`, `npm run hotkey`, `npm run failure`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `estimate` works out op/s, shards, network, cross-AZ cost, memory and the latency budget. `accuracy` runs six strategies (own bucket, limit / N, atomic, GET + SET, token lease, async sync) in four situations in virtual time, plus a sweep of lease sizes. `hotkey` places Zipf tenants onto shards by hash slot and measures the busiest shard. `failure` compares five policies with the store healthy, slow and blackholed. `smoke` runs a real Express limiter, client library and API servers and checks 11 steps.
 

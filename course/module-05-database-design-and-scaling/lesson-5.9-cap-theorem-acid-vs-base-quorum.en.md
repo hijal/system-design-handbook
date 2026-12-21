@@ -286,7 +286,7 @@ Think before you look at the answers - write at least two or three lines for eac
 
 **Tier 1 - Runnable Code** (a single-process simulation)
 
-> **Ready to run in the repo:** [`exercises/lesson-5.9-quorum/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.9-quorum) - `npm install`, then `npm run quorum` and `npm run partition`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-5.9-quorum/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.9-quorum) - `npm install`, then `npm run quorum` and `npm run partition`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 A small, seeded simulation - the time of every network trip is controlled, so the result is exactly the same every time. `quorum` measures six (W, R) pairs; `partition` plays out the CP and AP story in a 3|2 partition. Verified by running it in the sandbox: `tsc --noEmit` is clean, and several runs gave byte-identical output. Remember it's a simulation - it doesn't include every behaviour of a real leaderless database (hinted handoff, read repair). (The scripts print their labels in Bangla; the output shown in this edition is translated - the numbers are identical.)
 

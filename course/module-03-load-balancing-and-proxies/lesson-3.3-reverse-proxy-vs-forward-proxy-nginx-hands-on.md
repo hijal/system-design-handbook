@@ -119,7 +119,7 @@ Client এর দৃষ্টিকোণ থেকে: "একটাই server 
 
 **Tier 2 - Infra Setup**
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-3.3-nginx-reverse-proxy/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-3.3-nginx-reverse-proxy) - `docker compose up` করলেই চলবে। পুরো setup, acceptance criteria আর experiment ওই folder এর `README.md` তে আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-3.3-nginx-reverse-proxy/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-3.3-nginx-reverse-proxy) - `docker compose up` করলেই চলবে। পুরো setup, acceptance criteria আর experiment ওই folder এর `README.md` তে আছে।
 
 আমরা ৩টা identical TypeScript/Express backend instance বানাব, আর তাদের সামনে Nginx বসাব reverse proxy + load balancer হিসেবে। Backend এর TypeScript অংশ `tsc --noEmit` দিয়ে verify করা হয়েছে (clean pass)। কিন্তু পুরো Docker Compose + Nginx integration টা এখানে সরাসরি চালিয়ে verify করা হয়নি - **সততার সাথে বলছি, এটা আপনার নিজের মেশিনে চালিয়ে দেখতে হবে।**
 

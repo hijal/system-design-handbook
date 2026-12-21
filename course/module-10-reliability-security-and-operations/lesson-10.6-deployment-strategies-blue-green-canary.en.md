@@ -632,7 +632,7 @@ The basis for the contract is not a date but **measured usage**. And after the c
 
 **Tier 1 - Runnable Code** (three deterministic simulations; a rolling restart with real HTTP on localhost; two labs on real PostgreSQL, with Docker)
 
-> **Ready to run in the repo:** [`exercises/lesson-10.6-deployment/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.6-deployment) - `docker compose up -d --wait`, `npm install`, then `npm run rollout`, `npm run flags`, `npm run drain`, `npm run locks`, `npm run rename`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-10.6-deployment/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.6-deployment) - `docker compose up -d --wait`, `npm install`, then `npm run rollout`, `npm run flags`, `npm run drain`, `npm run locks`, `npm run rename`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `rollout` runs three kinds of bug through six strategies, measures the cost of a good version, shows the statistics of canary size and duration, and compares sticky with random routing. `flags` covers percentage splits, kill switch speed, and mismatches between two services. `drain` runs five kinds of rolling restart with a real round-robin LB and four `node:http` instances on localhost. `locks` measures `ALTER`, indexes, backfills and `NOT NULL` on real Postgres, next to a million rows with live app load. `rename` runs four kinds of app version on the same table on real Postgres and Sequelize: a one-step rename, expand/contract, and four mistakes.
 

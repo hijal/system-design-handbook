@@ -316,7 +316,7 @@ The general lesson: conflict rules must be chosen **by the kind of data, field b
 
 **Tier 1 - Runnable Code** (deterministic)
 
-> **Ready to run in the repo:** [`exercises/lesson-6.4-logical-clocks/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-6.4-logical-clocks) - `npm install`, then `npm run clocks` and `npm run lww`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-6.4-logical-clocks/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-6.4-logical-clocks) - `npm install`, then `npm run clocks` and `npm run lww`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 `clocks.ts` is a hand-checkable example - the rules of Lamport and vector clocks, with comments. `lww.ts` is a simulation of three replicas and three conflict rules, which knows the real causality of every write and uses it to measure what each rule lost.
 

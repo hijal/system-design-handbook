@@ -255,7 +255,7 @@ outbox, on top of the relay crashes: 15 worker crashes after sending the email; 
 | ---------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | পুরো microservices                       | Team এর আকার আর সীমানা এখনও স্থির না; distributed transaction এর দাম (9.1, 9.3) | একটা module এর deploy এর ছন্দ আর team বাকিদের থেকে আলাদা হলে     |
 | Active-active লেখা, একাধিক region এ      | 10.8 এর pilot এ দিনে ~২,০০০ edit চুপচাপ হারানো                                  | Latency এর দাবি home region থেকে মেটানো না গেলে, CRDT এর মডেল সহ |
-| Kafka                                    | ~৯০ event/s এ Redis Streams যথেষ্ট; আরেকটা cluster চালানোর খরচ (7.2)            | Replay এর দীর্ঘ ইতিহাস আর অনেক স্বাধীন consumer লাগলে            |
+| Kafka                                    | ~১৩৫ event/s এ Redis Streams যথেষ্ট; আরেকটা cluster চালানোর খরচ (7.2)           | Replay এর দীর্ঘ ইতিহাস আর অনেক স্বাধীন consumer লাগলে            |
 | আজই hash sharding                        | ১.২: লেখার headroom আছে; cross-shard query আর migration এর দাম                  | ১.৫ এর ধাপ ৪, cell এর পথে                                        |
 | Pessimistic lock (`SELECT … FOR UPDATE`) | User এর ভাবার সময় জুড়ে lock ধরা যায় না; HTTP এর দুই request এ lock অর্থহীন   | একটা ছোট, server এর ভেতরের read-modify-write এ (যেমন counter)    |
 | Description এ CRDT                       | Non-goal; একসাথে লেখা বিরল                                                      | User এর গবেষণায় একসাথে লেখার চাহিদা দেখা গেলে                   |
@@ -353,7 +353,7 @@ outbox, on top of the relay crashes: 15 worker crashes after sending the email; 
 
 **Tier 1 - Runnable Code** (Docker এ Postgres + Redis; Express + Sequelize + Zod + BullMQ, আসল HTTP)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-12.6-capstone-taskflow/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-12.6-capstone-taskflow) - `docker compose up -d --wait`, `npm install`, তারপর `npm run smoke`, `npm run concurrency`, `npm run idempotency`, `npm run crash`, `npm run load`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-12.6-capstone-taskflow/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-12.6-capstone-taskflow) - `docker compose up -d --wait`, `npm install`, তারপর `npm run smoke`, `npm run concurrency`, `npm run idempotency`, `npm run crash`, `npm run load`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `smoke` আসল HTTP এ write path এর ১১টা ধাপ চালায়। `concurrency` ৫০ জনের একসাথে assign এ read-then-write আর optimistic lock তুলনা করে। `idempotency` হারানো response আর retry মাপে, একসাথে চলা জোড়া সহ। `crash` তিনটা লেখার ক্রমে crash ঢোকায়। `load` এই write path এর throughput আর latency মাপে।
 

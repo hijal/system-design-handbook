@@ -403,7 +403,7 @@ The pick: the first - the problem really is only the writer's (read-your-writes)
 
 **Tier 1 - Runnable Code** (Postgres in Docker; `inverted` doesn't need Docker)
 
-> **Ready to run in the repo:** [`exercises/lesson-8.3-search/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-8.3-search) - `docker compose up -d --wait && npm install && npm run seed`, then `npm run like` and `npm run inverted`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-8.3-search/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-8.3-search) - `docker compose up -d --wait && npm install && npm run seed`, then `npm run like` and `npm run inverted`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in that folder's `README.md`.
 
 `seed` builds a million comments from a fixed formula (comment number i always has the same text). `like` searches four ways - no index, B-tree, trigram, full-text - along with words vs substrings, write cost, and misspellings. `inverted` builds its own inverted index over the same comments - analyzer, posting lists, intersection, BM25.
 

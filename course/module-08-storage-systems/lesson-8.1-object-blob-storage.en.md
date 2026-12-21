@@ -459,7 +459,7 @@ The last word: the question isn't "do we need a backup", it's "which failure do 
 
 **Tier 1 - Runnable Code** (Postgres + SeaweedFS in Docker; `durability` doesn't need Docker)
 
-> **Ready to run in the repo:** [`exercises/lesson-8.1-object-storage/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-8.1-object-storage) - `docker compose up -d --wait && npm install`, then `npm run where`, `npm run stateless`, `npm run durability`, `npm run inspect`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-8.1-object-storage/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-8.1-object-storage) - `docker compose up -d --wait && npm install`, then `npm run where`, `npm run stateless`, `npm run durability`, `npm run inspect`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in that folder's `README.md`.
 
 `where` stores the same files in Postgres's `bytea` and in object storage - measuring WAL, size and `pg_dump` - then serves files three ways while the board's queries run (through the app, the database from a separate process, and directly from object storage). `stateless` runs two Express instances, local disk vs a bucket, round robin and sticky. `durability` is a calculation and a seeded rack simulation. `inspect` shows the S3 API's seven rules directly.
 

@@ -63,7 +63,7 @@ export class ProgressStore {
 		if (!saved) return;
 		for (const id of this.completed) if (!saved.completed.includes(id)) this.completed.delete(id);
 		for (const id of saved.completed) this.completed.add(id);
-		this.lastVisited = saved.lastVisited ?? this.lastVisited;
+		this.lastVisited = saved.lastVisited;
 	}
 
 	isCompleted(id: string): boolean {

@@ -344,7 +344,7 @@ export const commentCreatedSchema = z.object({
 
 **Tier 1 - Runnable Code** (Docker এ Postgres + Redis; writer আর relay আসলেই মাঝপথে `SIGKILL` হয়)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.5-outbox/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.5-outbox) - `docker compose up -d --wait && npm install`, তারপর `npm run scenario` (তিনটা mode পরপর, ~৪০ সেকেন্ড)। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-7.5-outbox/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.5-outbox) - `docker compose up -d --wait && npm install`, তারপর `npm run scenario` (তিনটা mode পরপর, ~৪০ সেকেন্ড)। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
 
 `writer.ts` তিনটা mode এ comment তৈরি করে আর ঠিক দুই লেখার মাঝে নিজেকে `SIGKILL` করে; `relay.ts` outbox থেকে Redis Stream এ পাঠায় (`FOR UPDATE SKIP LOCKED`), আর সেও মাঝে মাঝে পাঠানো আর commit এর মাঝে মরে; `scenario.ts` মরা writer/relay এর জায়গায় নতুন চালায়, চাইলে Redis বন্ধ করে, আর শেষে Postgres এর comment আর stream এর event comment id ধরে মেলায়।
 

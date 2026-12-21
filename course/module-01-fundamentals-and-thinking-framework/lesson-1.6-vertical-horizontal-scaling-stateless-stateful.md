@@ -138,14 +138,14 @@ Stateless approach:
               [দুটো server ই একই External Store থেকে session data পড়তে পারে]
 ```
 
-এখন যেকোনো request যেকোনো server এ গেলেও, session data সবসময় accessible - কারণ সেটা কোনো নির্দিষ্ট server এর memory তে না, একটা shared জায়গায় আছে। এটাই Module 4.4 এ আমরা hands-on করব (Redis দিয়ে session store)।
+এখন যেকোনো request যেকোনো server এ গেলেও, session data সবসময় accessible - কারণ সেটা কোনো নির্দিষ্ট server এর memory তে না, একটা shared জায়গায় আছে। এটাই Lesson 4.4 এ আমরা hands-on করব (Redis দিয়ে session store)।
 
 > **আপনার stack এর প্রেক্ষিতে:** যদি আপনার Express app এ `express-session` মিডলওয়্যার default memory store দিয়ে ব্যবহার করা হয় (যেটা প্রায়ই tutorial এ default থাকে), সেটা **stateful** - শুধুমাত্র single-server deployment এই কাজ করবে। Horizontal scale করার জন্য সেটাকে Redis store এ পরিবর্তন করতে হবে (`connect-redis` এর মতো একটা adapter দিয়ে) - এটাই stateless বানানোর practical পদক্ষেপ।
 
 **Stateless শুধু session এর জন্য না - আরও উদাহরণ:**
 
 - **File upload (Lesson 1.1 এর exercise মনে আছে?):** যদি uploaded file server এর local disk এ save হয়, সেটাও stateful (শুধু সেই server ই জানে ফাইলটা কোথায় আছে) - এই কারণেই আমরা 1.1 এর Deep Dive এ "S3-তে store হবে" কে "Solution" হিসেবে চিহ্নিত করেছিলাম, এটাই সেই কারণ যেটা তখন explain করিনি, আজকে করলাম।
-- **In-memory rate limiting counter:** যদি "এই user কতবার request পাঠিয়েছে" এই count টা server এর memory তে রাখা হয়, প্রতিটা server এর নিজের আলাদা count থাকবে, যেটা ভুল রেজাল্ট দেবে (Module 9.5 তে এটা বিস্তারিত দেখব)।
+- **In-memory rate limiting counter:** যদি "এই user কতবার request পাঠিয়েছে" এই count টা server এর memory তে রাখা হয়, প্রতিটা server এর নিজের আলাদা count থাকবে, যেটা ভুল রেজাল্ট দেবে (Lesson 9.5 তে এটা বিস্তারিত দেখব)।
 
 > **Interview এ common question:** "আপনার API stateless কিনা কীভাবে বুঝবেন?" - সহজ test: **যদি আপনি server টা যেকোনো মুহূর্তে বন্ধ করে নতুন একটা server দিয়ে replace করেন (কোনো data loss ছাড়া), আর ইউজার কিছুই টের না পায় - তাহলে সেটা stateless।** যদি server বন্ধ করলে কিছু হারিয়ে যায় (session, uploaded file, in-progress data), সেটা stateful।
 
@@ -197,9 +197,9 @@ Stateless vs Stateful এই concept টা প্রায় **প্রতি
 <details>
 <summary><strong>Answer Key</strong></summary>
 
-**প্রশ্ন ১:** যদিও আজকে TaskFlow এ একটাই server আছে (তাই এখনই এটা technically সমস্যা তৈরি করছে না), ভবিষ্যতের জন্য সবচেয়ে ভালো practice হলো শুরু থেকেই session data কে **database এ** (বা future এ Redis এ) রাখা, server এর নিজের memory তে না। এতে করে যখন horizontal scaling দরকার হবে, তখন কোনো বড় refactor লাগবে না - architecture টা আগে থেকেই "scale-ready" থাকবে। এটাই ভালো engineering practice - যদিও আজকে দরকার নেই, ভবিষ্যতের migration cost কমানোর জন্য শুরু থেকেই sensible decision নেওয়া (তবে এটা Module 1.1 এর "over-engineering" এর বিরুদ্ধে না যায় - এখানে extra infrastructure লাগছে না, শুধু "কোথায় data রাখব" এই সিদ্ধান্তটা ভালোভাবে নেওয়া হচ্ছে, যেটা প্রায় বিনামূল্যে পাওয়া যায়)।
+**প্রশ্ন ১:** যদিও আজকে TaskFlow এ একটাই server আছে (তাই এখনই এটা technically সমস্যা তৈরি করছে না), ভবিষ্যতের জন্য সবচেয়ে ভালো practice হলো শুরু থেকেই session data কে **database এ** (বা future এ Redis এ) রাখা, server এর নিজের memory তে না। এতে করে যখন horizontal scaling দরকার হবে, তখন কোনো বড় refactor লাগবে না - architecture টা আগে থেকেই "scale-ready" থাকবে। এটাই ভালো engineering practice - যদিও আজকে দরকার নেই, ভবিষ্যতের migration cost কমানোর জন্য শুরু থেকেই sensible decision নেওয়া (তবে এটা Lesson 1.1 এর "over-engineering" এর বিরুদ্ধে না যায় - এখানে extra infrastructure লাগছে না, শুধু "কোথায় data রাখব" এই সিদ্ধান্তটা ভালোভাবে নেওয়া হচ্ছে, যেটা প্রায় বিনামূল্যে পাওয়া যায়)।
 
-**প্রশ্ন ২:** এটা **stateful**, কারণ rate limit count টা একটা নির্দিষ্ট server এর memory তে (plain object) রাখা হচ্ছে। Horizontal scaling এ সমস্যা: ধরুন একটা user এর rate limit হলো "১ মিনিটে ১০টা request"। যদি ৩টা server এর মধ্যে Load Balancer request ভাগ করে দেয়, তাহলে প্রতিটা server আলাদাভাবে count করবে - Server 1 হয়তো দেখবে সেই user ৪টা request পাঠিয়েছে (তার limit এর মধ্যে), Server 2 আলাদাভাবে দেখবে ৪টা (তারও limit এর মধ্যে), Server 3 আরও ৪টা। বাস্তবে সেই user মোট ১২টা request পাঠিয়ে ফেলেছে (১০ এর বেশি!), কিন্তু কোনো একটা server এর কাছেই সম্পূর্ণ ছবি নেই, তাই limit ঠিকভাবে enforce হচ্ছে না। এই সমস্যার সমাধান Module 9.5 তে - rate limit counter কে Redis এর মতো একটা shared store এ রাখতে হয়, যাতে সব server একই count দেখে।
+**প্রশ্ন ২:** এটা **stateful**, কারণ rate limit count টা একটা নির্দিষ্ট server এর memory তে (plain object) রাখা হচ্ছে। Horizontal scaling এ সমস্যা: ধরুন একটা user এর rate limit হলো "১ মিনিটে ১০টা request"। যদি ৩টা server এর মধ্যে Load Balancer request ভাগ করে দেয়, তাহলে প্রতিটা server আলাদাভাবে count করবে - Server 1 হয়তো দেখবে সেই user ৪টা request পাঠিয়েছে (তার limit এর মধ্যে), Server 2 আলাদাভাবে দেখবে ৪টা (তারও limit এর মধ্যে), Server 3 আরও ৪টা। বাস্তবে সেই user মোট ১২টা request পাঠিয়ে ফেলেছে (১০ এর বেশি!), কিন্তু কোনো একটা server এর কাছেই সম্পূর্ণ ছবি নেই, তাই limit ঠিকভাবে enforce হচ্ছে না। এই সমস্যার সমাধান Lesson 9.5 তে - rate limit counter কে Redis এর মতো একটা shared store এ রাখতে হয়, যাতে সব server একই count দেখে।
 
 </details>
 

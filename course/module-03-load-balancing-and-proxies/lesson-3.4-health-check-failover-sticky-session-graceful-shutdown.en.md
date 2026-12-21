@@ -93,7 +93,7 @@ Now a new problem - say you want to deploy new code to one of TaskFlow's backend
    only then shut the server down completely
 ```
 
-In Node.js/Express this is implemented practically by handling the SIGTERM signal - the server stops accepting new connections, lets existing ones finish, then exits the process. This is a pattern directly relevant during deployment in any production system - and we go deeper into it in Module 10.6 (deployment strategies - blue-green, canary).
+In Node.js/Express this is implemented practically by handling the SIGTERM signal - the server stops accepting new connections, lets existing ones finish, then exits the process. This is a pattern directly relevant during deployment in any production system - and we go deeper into it in Lesson 10.6 (deployment strategies - blue-green, canary).
 
 > **Trade-off Table - This Lesson's Concepts**
 
@@ -111,7 +111,7 @@ In Node.js/Express this is implemented practically by handling the SIGTERM signa
 
 A common terminology distinction (Kubernetes-influenced, but important generally) - **liveness vs readiness**. A "liveness check" asks "is this server alive (has it crashed)?" while a "readiness check" asks "is this server ready to take new traffic **right now**?" (it might be alive but still opening database connections at startup, or in the middle of a graceful shutdown). A good `/health` endpoint should be able to answer those two questions separately - just returning "OK" is not deep enough for a production system.
 
-Another frequent question - "how would you do a zero-downtime deployment?" Mention graceful shutdown together with the load balancer's draining ability - starting servers on the new version, telling the LB to shift traffic over gradually, draining the old version and only then shutting it down. That whole pattern is called a **rolling deployment** (detailed in Module 10.6).
+Another frequent question - "how would you do a zero-downtime deployment?" Mention graceful shutdown together with the load balancer's draining ability - starting servers on the new version, telling the LB to shift traffic over gradually, draining the old version and only then shutting it down. That whole pattern is called a **rolling deployment** (detailed in Lesson 10.6).
 
 ---
 
