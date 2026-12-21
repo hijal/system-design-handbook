@@ -98,174 +98,186 @@ async function main(): Promise<void> {
 		LOCK_MS: String(config.LOCK_MS),
 		STALLED_MS: String(config.STALLED_MS)
 	};
-	let api = await start('api.js', apiEnv);
+	let api: { child: ChildProcess; url: string } | null = null;
 	const workers: ChildProcess[] = [];
-	for (let i = 0; i < config.WORKER_PROCS; i++)
-		workers.push((await start('worker.js', workerEnv)).child);
+	let load: ReturnType<typeof setInterval> | undefined;
+	let sampler: ReturnType<typeof setInterval> | undefined;
+	try {
+		api = await start('api.js', apiEnv);
+		for (let i = 0; i < config.WORKER_PROCS; i++)
+			workers.push((await start('worker.js', workerEnv)).child);
 
-	const setLatency = (latencyMs: number): Promise<Response> =>
-		fetch(`${provider.url}/admin/mode`, {
-			method: 'POST',
-			headers: { 'content-type': 'application/json' },
-			body: JSON.stringify({ latencyMs })
-		});
-
-	const t0 = Date.now();
-	const log = (text: string): void =>
-		console.log(`   ${fmt(Date.now() - t0).padStart(7)}  ${text}`);
-	const samples: Sample[] = [];
-	const accepted = new Set<string>();
-	const inFlight = new Set<Promise<void>>();
-	let nextTaskId = 1;
-	let peakWaiting = 0;
-	let peakDelayed = 0;
-
-	function submit(job: AssignEmail): void {
-		const startedAt = Date.now();
-		const done = fetch(`${api.url}/api/tasks/${job.taskId}/assign`, {
-			method: 'POST',
-			headers: { 'content-type': 'application/json' },
-			body: JSON.stringify({ assigneeId: job.assigneeId, assigneeEmail: job.to }),
-			signal: AbortSignal.timeout(CLIENT_TIMEOUT_MS)
-		})
-			.then(async (res) => {
-				await res.arrayBuffer();
-				if (res.status === 202) accepted.add(assignJobId(job));
-				return res.status === 202;
-			})
-			.catch(() => false)
-			.then((ok) => {
-				samples.push({ start: startedAt - t0, ms: Date.now() - startedAt, ok });
+		const setLatency = (latencyMs: number): Promise<Response> =>
+			fetch(`${provider.url}/admin/mode`, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ latencyMs })
 			});
-		inFlight.add(done);
-		void done.finally(() => inFlight.delete(done));
-	}
 
-	const load = setInterval(() => {
-		const taskId = nextTaskId++;
-		const job: AssignEmail = {
-			taskId,
-			assigneeId: (taskId % 50) + 1,
-			to: `user${taskId}@taskflow.test`
-		};
-		submit(job);
-		if (config.DOUBLE_SUBMIT === '1') submit(job);
-	}, 1000 / config.ASSIGN_RPS);
+		const t0 = Date.now();
+		const log = (text: string): void =>
+			console.log(`   ${fmt(Date.now() - t0).padStart(7)}  ${text}`);
+		const samples: Sample[] = [];
+		const accepted = new Set<string>();
+		const inFlight = new Set<Promise<void>>();
+		let nextTaskId = 1;
+		let peakWaiting = 0;
+		let peakDelayed = 0;
 
-	const sampler = setInterval(() => {
-		queue
-			.getJobCounts('waiting', 'delayed')
-			.then((c) => {
-				peakWaiting = Math.max(peakWaiting, c['waiting'] ?? 0);
-				peakDelayed = Math.max(peakDelayed, c['delayed'] ?? 0);
+		function submit(job: AssignEmail): void {
+			const currentApi = api;
+			if (currentApi === null) return;
+			const startedAt = Date.now();
+			const done = fetch(`${currentApi.url}/api/tasks/${job.taskId}/assign`, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ assigneeId: job.assigneeId, assigneeEmail: job.to }),
+				signal: AbortSignal.timeout(CLIENT_TIMEOUT_MS)
 			})
-			.catch(() => {});
-	}, 250);
+				.then(async (res) => {
+					await res.arrayBuffer();
+					if (res.status === 202) accepted.add(assignJobId(job));
+					return res.status === 202;
+				})
+				.catch(() => false)
+				.then((ok) => {
+					samples.push({ start: startedAt - t0, ms: Date.now() - startedAt, ok });
+				});
+			inFlight.add(done);
+			void done.finally(() => inFlight.delete(done));
+		}
 
-	console.log(
-		`   load: ${config.ASSIGN_RPS} assign per second · worker process ${config.WORKER_PROCS} × concurrency ${config.CONCURRENCY} · CRASH=${config.CRASH}${config.FAIL_RATE ? ` · FAIL_RATE=${config.FAIL_RATE}` : ''}${config.DOUBLE_SUBMIT === '1' ? ' · DOUBLE_SUBMIT' : ''}\n`
-	);
-	log(`provider normal (${NORMAL_LATENCY_MS} ms)`);
+		load = setInterval(() => {
+			const taskId = nextTaskId++;
+			const job: AssignEmail = {
+				taskId,
+				assigneeId: (taskId % 50) + 1,
+				to: `user${taskId}@taskflow.test`
+			};
+			submit(job);
+			if (config.DOUBLE_SUBMIT === '1') submit(job);
+		}, 1000 / config.ASSIGN_RPS);
 
-	const events: Promise<void>[] = [
-		sleep(config.PHASE_MS)
-			.then(() => setLatency(config.SLOW_LATENCY_MS))
-			.then(() => log(`provider slowed down (${fmt(config.SLOW_LATENCY_MS)} per email)`)),
-		sleep(2 * config.PHASE_MS)
-			.then(() => setLatency(NORMAL_LATENCY_MS))
-			.then(() => log('provider normal again'))
-	];
-	if (config.CRASH !== 'none') {
-		events.push(
-			sleep(config.CRASH_AT_MS).then(async () => {
-				if (config.CRASH === 'api') {
-					api.child.kill('SIGKILL');
-					log('API process SIGKILL - a new API is starting');
-					api = await start('api.js', apiEnv);
-					return;
-				}
-				const victim = workers.shift();
-				if (!victim) return;
-				const counts = await queue.getJobCounts('active');
-				victim.kill(config.CRASH === 'worker-kill' ? 'SIGKILL' : 'SIGTERM');
-				log(
-					`worker ${config.CRASH === 'worker-kill' ? 'SIGKILL' : 'SIGTERM'} (active in the queue at the time: ${counts['active'] ?? 0}) - a new worker is starting`
-				);
-				workers.push((await start('worker.js', workerEnv)).child);
-			})
-		);
-	}
-	await Promise.all(events);
-	await sleep(config.PHASE_MS);
-	clearInterval(load);
-	log('load stopped - waiting for the queue to empty');
-	await Promise.all([...inFlight]);
+		sampler = setInterval(() => {
+			queue
+				.getJobCounts('waiting', 'delayed')
+				.then((c) => {
+					peakWaiting = Math.max(peakWaiting, c['waiting'] ?? 0);
+					peakDelayed = Math.max(peakDelayed, c['delayed'] ?? 0);
+				})
+				.catch(() => {});
+		}, 250);
 
-	for (let waited = 0; waited < 120_000; waited += 500) {
-		const c = await queue.getJobCounts('waiting', 'active', 'delayed', 'prioritized');
-		if (Object.values(c).every((n) => n === 0)) break;
-		await sleep(500);
-	}
-	log('queue empty');
-	clearInterval(sampler);
-
-	const stats = providerStatsSchema.parse(
-		await (await fetch(`${provider.url}/admin/stats`)).json()
-	);
-	const completed = await queue.getJobs(['completed'], 0, -1);
-	const failedJobs = await queue.getJobs(['failed'], 0, -1);
-	const counts = await queue.getJobCounts('completed', 'failed');
-	for (const child of [provider.child, api.child, ...workers]) child.kill('SIGTERM');
-	await queue.close();
-
-	// ── report ────────────────────────────────────────────────────────────────────────
-	const phases = [
-		{ name: 'normal', from: 0, to: config.PHASE_MS },
-		{ name: 'provider slow', from: config.PHASE_MS, to: 2 * config.PHASE_MS },
-		{ name: 'after recovery', from: 2 * config.PHASE_MS, to: 3 * config.PHASE_MS }
-	];
-	console.log('\n   phase            API p50 / p99     API failed');
-	for (const phase of phases) {
-		const xs = samples.filter((s) => s.start >= phase.from && s.start < phase.to);
-		const ms = xs.map((s) => s.ms);
-		const failed = xs.filter((s) => !s.ok).length;
 		console.log(
-			`   ${phase.name.padEnd(15)}  ${fmt(percentile(ms, 50)).padStart(7)} / ${fmt(percentile(ms, 99)).padEnd(7)}  ${String(failed).padStart(9)}`
+			`   load: ${config.ASSIGN_RPS} assign per second · worker process ${config.WORKER_PROCS} × concurrency ${config.CONCURRENCY} · CRASH=${config.CRASH}${config.FAIL_RATE ? ` · FAIL_RATE=${config.FAIL_RATE}` : ''}${config.DOUBLE_SUBMIT === '1' ? ' · DOUBLE_SUBMIT' : ''}\n`
 		);
+		log(`provider normal (${NORMAL_LATENCY_MS} ms)`);
+
+		const events: Promise<void>[] = [
+			sleep(config.PHASE_MS)
+				.then(() => setLatency(config.SLOW_LATENCY_MS))
+				.then(() => log(`provider slowed down (${fmt(config.SLOW_LATENCY_MS)} per email)`)),
+			sleep(2 * config.PHASE_MS)
+				.then(() => setLatency(NORMAL_LATENCY_MS))
+				.then(() => log('provider normal again'))
+		];
+		if (config.CRASH !== 'none') {
+			events.push(
+				sleep(config.CRASH_AT_MS).then(async () => {
+					if (config.CRASH === 'api') {
+						api?.child.kill('SIGKILL');
+						log('API process SIGKILL - a new API is starting');
+						api = await start('api.js', apiEnv);
+						return;
+					}
+					const victim = workers.shift();
+					if (!victim) return;
+					const counts = await queue.getJobCounts('active');
+					victim.kill(config.CRASH === 'worker-kill' ? 'SIGKILL' : 'SIGTERM');
+					log(
+						`worker ${config.CRASH === 'worker-kill' ? 'SIGKILL' : 'SIGTERM'} (active in the queue at the time: ${counts['active'] ?? 0}) - a new worker is starting`
+					);
+					workers.push((await start('worker.js', workerEnv)).child);
+				})
+			);
+		}
+		await Promise.all(events);
+		await sleep(config.PHASE_MS);
+		clearInterval(load);
+		log('load stopped - waiting for the queue to empty');
+		await Promise.all([...inFlight]);
+
+		for (let waited = 0; waited < 120_000; waited += 500) {
+			const c = await queue.getJobCounts('waiting', 'active', 'delayed', 'prioritized');
+			if (Object.values(c).every((n) => n === 0)) break;
+			await sleep(500);
+		}
+		log('queue empty');
+		clearInterval(sampler);
+
+		const stats = providerStatsSchema.parse(
+			await (await fetch(`${provider.url}/admin/stats`)).json()
+		);
+		const completed = await queue.getJobs(['completed'], 0, -1);
+		const failedJobs = await queue.getJobs(['failed'], 0, -1);
+		const counts = await queue.getJobCounts('completed', 'failed');
+
+		// ── report ────────────────────────────────────────────────────────────────────────
+		const phases = [
+			{ name: 'normal', from: 0, to: config.PHASE_MS },
+			{ name: 'provider slow', from: config.PHASE_MS, to: 2 * config.PHASE_MS },
+			{ name: 'after recovery', from: 2 * config.PHASE_MS, to: 3 * config.PHASE_MS }
+		];
+		console.log('\n   phase            API p50 / p99     API failed');
+		for (const phase of phases) {
+			const xs = samples.filter((s) => s.start >= phase.from && s.start < phase.to);
+			const ms = xs.map((s) => s.ms);
+			const failed = xs.filter((s) => !s.ok).length;
+			console.log(
+				`   ${phase.name.padEnd(15)}  ${fmt(percentile(ms, 50)).padStart(7)} / ${fmt(percentile(ms, 99)).padEnd(7)}  ${String(failed).padStart(9)}`
+			);
+		}
+
+		const delivered = Object.entries(stats.deliveries);
+		const duplicates = delivered.filter(([, n]) => n > 1).length;
+		const lost = [...accepted].filter((id) => !(id in stats.deliveries)).length;
+		const delays = completed.flatMap((j) => (j.finishedOn ? [j.finishedOn - j.timestamp] : []));
+		const attempts = new Map<number, number>();
+		for (const j of completed)
+			attempts.set(j.attemptsMade, (attempts.get(j.attemptsMade) ?? 0) + 1);
+
+		console.log('');
+		console.log(
+			`   API returned 202: ${samples.filter((s) => s.ok).length} times, distinct jobs: ${accepted.size}`
+		);
+		console.log(
+			`   most in the queue: waiting ${peakWaiting}, delayed (waiting to retry) ${peakDelayed}`
+		);
+		console.log(
+			`   jobs: completed ${counts['completed'] ?? 0}, failed ${counts['failed'] ?? 0}` +
+				`   · attempts needed: ${[...attempts.entries()]
+					.sort((a, b) => a[0] - b[0])
+					.map(([n, c]) => `${n} → ${c}`)
+					.join(', ')}`
+		);
+		console.log(
+			`   provider: distinct emails delivered ${delivered.length}, returned 503 ${stats.rejected} times`
+		);
+		console.log(
+			`   email delivery (from job added): p50 ${fmt(percentile(delays, 50))}, p99 ${fmt(percentile(delays, 99))}, max ${fmt(Math.max(0, ...delays))}`
+		);
+		const reasons = new Map<string, number>();
+		for (const j of failedJobs) reasons.set(j.failedReason, (reasons.get(j.failedReason) ?? 0) + 1);
+		for (const [reason, n] of reasons) console.log(`   reason for failed: "${reason}" × ${n}`);
+		console.log(`   "got 202, the email never went": ${lost}`);
+		console.log(`   the same email delivered twice (or more): ${duplicates}`);
+	} finally {
+		if (load) clearInterval(load);
+		if (sampler) clearInterval(sampler);
+		for (const child of [provider.child, ...(api ? [api.child] : []), ...workers])
+			child.kill('SIGTERM');
+		await queue.close();
 	}
-
-	const delivered = Object.entries(stats.deliveries);
-	const duplicates = delivered.filter(([, n]) => n > 1).length;
-	const lost = [...accepted].filter((id) => !(id in stats.deliveries)).length;
-	const delays = completed.flatMap((j) => (j.finishedOn ? [j.finishedOn - j.timestamp] : []));
-	const attempts = new Map<number, number>();
-	for (const j of completed) attempts.set(j.attemptsMade, (attempts.get(j.attemptsMade) ?? 0) + 1);
-
-	console.log('');
-	console.log(
-		`   API returned 202: ${samples.filter((s) => s.ok).length} times, distinct jobs: ${accepted.size}`
-	);
-	console.log(
-		`   most in the queue: waiting ${peakWaiting}, delayed (waiting to retry) ${peakDelayed}`
-	);
-	console.log(
-		`   jobs: completed ${counts['completed'] ?? 0}, failed ${counts['failed'] ?? 0}` +
-			`   · attempts needed: ${[...attempts.entries()]
-				.sort((a, b) => a[0] - b[0])
-				.map(([n, c]) => `${n} → ${c}`)
-				.join(', ')}`
-	);
-	console.log(
-		`   provider: distinct emails delivered ${delivered.length}, returned 503 ${stats.rejected} times`
-	);
-	console.log(
-		`   email delivery (from job added): p50 ${fmt(percentile(delays, 50))}, p99 ${fmt(percentile(delays, 99))}, max ${fmt(Math.max(0, ...delays))}`
-	);
-	const reasons = new Map<string, number>();
-	for (const j of failedJobs) reasons.set(j.failedReason, (reasons.get(j.failedReason) ?? 0) + 1);
-	for (const [reason, n] of reasons) console.log(`   reason for failed: "${reason}" × ${n}`);
-	console.log(`   "got 202, the email never went": ${lost}`);
-	console.log(`   the same email delivered twice (or more): ${duplicates}`);
 }
 
 main().catch((error: unknown) => {

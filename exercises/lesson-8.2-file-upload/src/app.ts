@@ -120,7 +120,7 @@ function main(): void {
 		res.json({ ok: true });
 	});
 
-	const server = app.listen(0, () => {
+	const server = app.listen(0, '127.0.0.1', () => {
 		const { port } = server.address() as AddressInfo; // after listen(0), address() is always an AddressInfo
 		const ready: Message = { type: 'ready', port };
 		process.send?.(ready);

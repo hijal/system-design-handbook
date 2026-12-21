@@ -50,11 +50,17 @@ for (const policy of policies) {
 		if (policy.mode === 'fail') {
 			if (random() < USER_RETRY) {
 				const second = call();
-				if (firstCharged && (second === 'charged' || second === 'timeout-charged')) doubles++;
+				if (firstCharged) {
+					if (second === 'charged' || second === 'timeout-charged') doubles++;
+					else orphans++;
+				}
 			} else if (firstCharged) orphans++;
 		} else if (policy.mode === 'retry-new') {
 			const second = call();
-			if (firstCharged && (second === 'charged' || second === 'timeout-charged')) doubles++;
+			if (firstCharged) {
+				if (second === 'charged' || second === 'timeout-charged') doubles++;
+				else orphans++;
+			}
 		} else if (policy.mode === 'unknown') {
 			const lost = random() < WEBHOOK_LOST;
 			waits.push(

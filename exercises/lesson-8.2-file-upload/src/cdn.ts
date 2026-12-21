@@ -96,7 +96,7 @@ function startCdn(mode: Mode, counters: Counters): Promise<{ url: string; server
 		})().catch(next);
 	});
 	return new Promise((resolve) => {
-		const server = app.listen(0, () => {
+		const server = app.listen(0, '127.0.0.1', () => {
 			const { port } = server.address() as AddressInfo; // after listen(0), address() is always an AddressInfo
 			resolve({ url: `http://127.0.0.1:${port}`, server });
 		});
@@ -110,7 +110,8 @@ async function run(
 ): Promise<{ name: string; c: Counters }> {
 	const c: Counters = { requests: 0, hits: 0, originRequests: 0, originBytes: 0, rejected: 0 };
 	const cdn = mode === 'direct' ? null : await startCdn(mode, c);
-	// every URL's signing time is in the past, but within the expiry (1 hour)
+	// every URL's signing time is unique and within expiry (1 hour), even when VIEWERS is scaled up
+	const expiresIn = Math.max(3600, views.length + 300);
 	const base = Date.now() - views.length * 1000;
 	let i = 0;
 	for (const key of views) {
@@ -123,7 +124,7 @@ async function run(
 		} else {
 			// every viewer gets their own URL at a different moment (a different signingDate) - as in reality
 			const signed = await getSignedUrl(s3, new GetObjectCommand({ Bucket: B, Key: key }), {
-				expiresIn: 3600,
+				expiresIn,
 				signingDate: new Date(base + i * 1000)
 			});
 			url = cdn ? signed.replace(env.S3_ENDPOINT, cdn.url) : signed;

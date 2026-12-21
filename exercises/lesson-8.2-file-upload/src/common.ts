@@ -32,7 +32,7 @@ export function s3Client(extra: Partial<S3ClientConfig> = {}): S3Client {
 		credentials: { accessKeyId: env.S3_ACCESS_KEY, secretAccessKey: env.S3_SECRET_KEY },
 		// Newer versions of AWS SDK v3 by default put a checksum of the body in a presigned PUT's URL -
 		// at signing time there is no body, so it's the checksum of an empty body; when the real file arrives the server says BadDigest.
-		// checksums only where needed (presign.ts's test 7 shows this trap)
+		// checksums only where needed (presign.ts's test 8 shows this trap)
 		requestChecksumCalculation: 'WHEN_REQUIRED',
 		...extra
 	});

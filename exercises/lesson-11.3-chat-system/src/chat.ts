@@ -119,7 +119,9 @@ export class ChatCore {
 		kind: 'delivered' | 'read',
 		fromGateway: string
 	): void {
-		const message = this.conversations.get(conv)?.log[seq - 1];
+		const c = this.conversations.get(conv);
+		if (c === undefined || !c.members.includes(by)) return;
+		const message = c.log[seq - 1];
 		if (message === undefined) return;
 		this.send(message.from, { type: 'receipt', conv, seq, by, kind }, fromGateway);
 	}
@@ -154,7 +156,7 @@ export class Gateway {
 
 	listen(): Promise<number> {
 		return new Promise((resolve) => {
-			this.server.listen(0, () => {
+			this.server.listen(0, '127.0.0.1', () => {
 				const address = this.server.address();
 				resolve(address !== null && typeof address !== 'string' ? address.port : 0);
 			});

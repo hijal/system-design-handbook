@@ -10,7 +10,7 @@ const ONLY = env('ONLY', 0);
 const suffixes: Record<string, number> = { k: 1e3, m: 1e6, b: 1e9, t: 1e12 };
 
 const answerPattern =
-	/^([0-9][0-9,]*(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?)\s*(?:([kmbt])(?![a-z]))?[a-z%/ ]*$/;
+	/^([0-9][0-9,]*(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?)(?:([kmbt])(?![a-z]))?[a-z%/ ]*$/;
 
 const answerSchema = z
 	.string()

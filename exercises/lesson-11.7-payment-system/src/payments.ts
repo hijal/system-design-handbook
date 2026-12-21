@@ -77,10 +77,15 @@ export class PaymentService {
 		]);
 	}
 
-	create(body: z.infer<typeof CreatePayment>): Payment {
+	create(
+		body: z.infer<typeof CreatePayment>
+	): { kind: 'ok'; payment: Payment; replay: boolean } | { kind: 'conflict' } {
 		const existing = this.byKey.get(`${body.merchantId}:${body.idempotencyKey}`);
 		const found = existing === undefined ? undefined : this.payments.get(existing);
-		if (found !== undefined) return found;
+		if (found !== undefined) {
+			if (found.amount !== body.amount) return { kind: 'conflict' };
+			return { kind: 'ok', payment: found, replay: true };
+		}
 		const p: Payment = {
 			id: `pay_${this.nextId++}`,
 			merchantId: body.merchantId,
@@ -97,7 +102,7 @@ export class PaymentService {
 		if (result.kind === 'charged') this.succeed(p, 'psp');
 		else if (result.kind === 'declined') p.state = { kind: 'failed', reason: 'card_declined' };
 		else p.state = { kind: 'unknown', since: this.now() };
-		return p;
+		return { kind: 'ok', payment: p, replay: false };
 	}
 
 	webhook(raw: string, signature: string): 'ok' | 'bad-signature' | 'unknown-payment' {
@@ -105,7 +110,13 @@ export class PaymentService {
 		const given = Buffer.from(signature, 'hex');
 		if (given.length !== expected.length || !timingSafeEqual(given, expected))
 			return 'bad-signature';
-		const body = Webhook.safeParse(JSON.parse(raw));
+		let parsedJson: unknown;
+		try {
+			parsedJson = JSON.parse(raw);
+		} catch {
+			return 'bad-signature';
+		}
+		const body = Webhook.safeParse(parsedJson);
 		if (!body.success) return 'bad-signature';
 		const p = this.payments.get(body.data.ref);
 		if (p === undefined) return 'unknown-payment';
@@ -163,14 +174,20 @@ export class PaymentService {
 
 	reconcile(report: readonly { ref: string; amount: number }[]): string[] {
 		const issues: string[] = [];
-		const seen = new Map<string, number>();
-		for (const r of report) seen.set(r.ref, (seen.get(r.ref) ?? 0) + 1);
-		for (const [ref, count] of seen) {
+		const seen = new Map<string, number[]>();
+		for (const r of report) {
+			const list = seen.get(r.ref);
+			if (list === undefined) seen.set(r.ref, [r.amount]);
+			else list.push(r.amount);
+		}
+		for (const [ref, amounts] of seen) {
 			const p = this.payments.get(ref);
 			if (p === undefined) issues.push(`${ref}: at the PSP, not with us`);
 			else if (p.state.kind !== 'succeeded')
 				issues.push(`${ref}: the PSP charged it, we say ${p.state.kind}`);
-			else if (count > 1) issues.push(`${ref}: ${count} times at the PSP`);
+			else if (amounts.length > 1) issues.push(`${ref}: ${amounts.length} times at the PSP`);
+			else if (amounts[0] !== p.amount)
+				issues.push(`${ref}: amount mismatch (PSP ${amounts[0]}, ours ${p.amount})`);
 		}
 		for (const p of this.payments.values())
 			if (p.state.kind === 'succeeded' && !seen.has(p.id))
@@ -193,9 +210,12 @@ export function createApp(service: PaymentService): Express {
 			res.status(400).json({ error: 'invalid_body' });
 			return;
 		}
-		const before = service.payments.size;
-		const p = service.create(body.data);
-		const replay = service.payments.size === before;
+		const created = service.create(body.data);
+		if (created.kind === 'conflict') {
+			res.status(409).json({ error: 'idempotency_conflict' });
+			return;
+		}
+		const { payment: p, replay } = created;
 		res
 			.status(
 				replay ? 200 : p.state.kind === 'failed' ? 402 : p.state.kind === 'unknown' ? 202 : 201

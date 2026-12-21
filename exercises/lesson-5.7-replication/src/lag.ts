@@ -45,10 +45,12 @@ async function main(): Promise<void> {
 
 	console.log('\n   create (primary) → findByPk right away (replica)');
 	console.log(`   ${'situation'.padEnd(38)}  not found   time until visible on the replica`);
-	await run('normal (same machine, no load)', 0, 200);
-	await run('replica 200 ms behind (simulated lag)', 200, 50);
-
-	await setApplyDelay(0);
+	try {
+		await run('normal (same machine, no load)', 0, 200);
+		await run('replica 200 ms behind (simulated lag)', 200, 50);
+	} finally {
+		await setApplyDelay(0);
+	}
 	console.log('');
 	await closeAll();
 }

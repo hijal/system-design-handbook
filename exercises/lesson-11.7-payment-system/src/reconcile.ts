@@ -78,10 +78,17 @@ const strategies: Strategy[] = [
 		run: () => {
 			const flagged = new Set<number>();
 			const pool = new Map<number, number[]>();
-			for (const t of theirsOn(DAY)) pool.set(t.amount, [...(pool.get(t.amount) ?? []), t.ref]);
+			for (const t of theirsOn(DAY)) {
+				let list = pool.get(t.amount);
+				if (list === undefined) {
+					list = [];
+					pool.set(t.amount, list);
+				}
+				list.push(t.ref);
+			}
 			for (const o of oursOn(DAY)) {
 				const list = pool.get(o.amount);
-				const got = list?.shift();
+				const got = list?.pop();
 				if (got === undefined) flagged.add(o.id);
 			}
 			for (const [, rest] of pool) for (const ref of rest) flagged.add(ref);

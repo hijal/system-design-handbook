@@ -28,11 +28,24 @@ async function startInstance(port: number, honestReadiness: boolean): Promise<In
 			return;
 		}
 		inflight++;
+		let released = false;
+		const release = (): void => {
+			if (released) return;
+			released = true;
+			inflight--;
+		};
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		req.once('close', () => {
+			if (!req.complete) {
+				if (timer) clearTimeout(timer);
+				release();
+			}
+		});
 		req.resume();
 		req.on('end', () => {
 			const work = Math.min(800, lognormal(random, 40, 0.6)) + (warm() ? 0 : 400);
-			setTimeout(() => {
-				inflight--;
+			timer = setTimeout(() => {
+				release();
 				if (!res.destroyed) res.writeHead(200, { 'content-type': 'text/plain' }).end('ok');
 			}, work);
 		});
@@ -180,7 +193,10 @@ function load(port: number): { stop: () => Promise<Sample[]> } {
 		const started = performance.now();
 		const body = method === 'POST' ? '{"title":"New task"}' : '';
 		pending++;
+		let settled = false;
 		const done = (ok: boolean): void => {
+			if (settled) return;
+			settled = true;
 			pending--;
 			samples.push({ method, ok, latency: performance.now() - started });
 		};
@@ -276,24 +292,30 @@ async function runMode(mode: Mode): Promise<Sample[]> {
 	const instances: Instance[] = [];
 	for (const p of ports) instances.push(await startInstance(p, mode.honestReadiness));
 	const lb = await startLb(lbPort, ports, mode.healthCheck, mode.retryGet);
-	await sleep(WARMUP_MS + CHECK_MS * 2);
-	const traffic = load(lbPort);
-	await sleep(1_000);
-	for (let i = 0; i < instances.length; i++) {
-		const old = instances[i];
-		const p = ports[i];
-		if (!old || p === undefined) continue;
-		await old.stop(mode.stop);
-		await sleep(RESTART_MS);
-		instances[i] = await startInstance(p, mode.honestReadiness);
-		await sleep(WARMUP_MS + CHECK_MS * 2 + 200);
+	let traffic: { stop: () => Promise<Sample[]> } | null = null;
+	try {
+		await sleep(WARMUP_MS + CHECK_MS * 2);
+		traffic = load(lbPort);
+		await sleep(1_000);
+		for (let i = 0; i < instances.length; i++) {
+			const old = instances[i];
+			const p = ports[i];
+			if (!old || p === undefined) continue;
+			await old.stop(mode.stop);
+			await sleep(RESTART_MS);
+			instances[i] = await startInstance(p, mode.honestReadiness);
+			await sleep(WARMUP_MS + CHECK_MS * 2 + 200);
+		}
+		await sleep(1_000);
+		const samples = await traffic.stop();
+		traffic = null;
+		return samples;
+	} finally {
+		if (traffic) await traffic.stop();
+		await lb.close();
+		for (const instance of instances) await instance.stop('kill');
+		await sleep(300);
 	}
-	await sleep(1_000);
-	const samples = await traffic.stop();
-	await lb.close();
-	for (const instance of instances) await instance.stop('kill');
-	await sleep(300);
-	return samples;
 }
 
 async function main(): Promise<void> {
@@ -337,4 +359,7 @@ async function main(): Promise<void> {
 	);
 }
 
-void main();
+main().catch((error: unknown) => {
+	console.error(error);
+	process.exit(1);
+});

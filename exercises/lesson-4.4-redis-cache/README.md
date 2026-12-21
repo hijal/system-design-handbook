@@ -32,9 +32,9 @@ Port হিসেবে **5433** (Postgres) আর **6380** (Redis) ব্যব
 ## Setup
 
 ```bash
-docker compose up -d     # Postgres + Redis
+docker compose up -d --wait   # Postgres + Redis
 npm install
-npm run seed             # creates 5000 tasks for user 7
+npm run seed                  # creates 5000 tasks for user 7
 ```
 
 ## Run
@@ -179,8 +179,10 @@ lesson-4.4-redis-cache/
     ├── db.ts            # Sequelize + Task model (InferAttributes সহ)
     ├── cache.ts         # Redis client, Zod validation, fail-safe helper
     ├── server.ts        # Express - cache-aside read, invalidate-on-write
+    ├── singleflight.ts  # in-flight request coalescing (Lesson 4.6)
     ├── seed.ts          # ৫০০০ task তৈরি করে
-    └── bench.ts         # MISS বনাম HIT মেপে দেখায়
+    ├── bench.ts         # MISS বনাম HIT মেপে দেখায়
+    └── stampede.ts      # ৫০ concurrent request এ single-flight ছাড়া বনাম সহ (Lesson 4.6)
 ```
 
 ## Verification status

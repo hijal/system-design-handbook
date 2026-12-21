@@ -81,84 +81,89 @@ async function main(): Promise<void> {
 	const alice = new Client('alice');
 	const bob = new Client('bob');
 	const carol = new Client('carol');
-	await alice.connect(p1);
-	await bob.connect(p2);
+	const clients: Client[] = [alice, bob, carol];
+	try {
+		await alice.connect(p1);
+		await bob.connect(p2);
 
-	heading(
-		'two gateways (gw1, gw2), one chat core (registry + store); alice on gw1, bob on gw2, carol offline'
-	);
-	console.log(padEnd('#', 4) + padEnd('step', 64) + 'result');
+		heading(
+			'two gateways (gw1, gw2), one chat core (registry + store); alice on gw1, bob on gw2, carol offline'
+		);
+		console.log(padEnd('#', 4) + padEnd('step', 64) + 'result');
 
-	alice.send({ type: 'send', conv: 'dm', clientMsgId: 'a-1', text: 'hi' });
-	const [ack] = await alice.waitFor(isAck);
-	show('alice → bob: "hi"', `ack seq ${ack?.seq} (✓ durable on the server)`);
-	await bob.waitFor(isMessage);
-	show('bob received it (on gw2, via the registry)', bob.messages('dm').join(', '));
-	await alice.waitFor(isReceipt);
-	show('bob\'s phone sends "delivered" automatically', 'alice got receipt: delivered (✓✓)');
-	bob.send({ type: 'read', conv: 'dm', seq: 1 });
-	await alice.waitFor(isReceipt, 2);
-	show('bob read it', 'alice got receipt: read (blue ✓✓)');
+		alice.send({ type: 'send', conv: 'dm', clientMsgId: 'a-1', text: 'hi' });
+		const [ack] = await alice.waitFor(isAck);
+		show('alice → bob: "hi"', `ack seq ${ack?.seq} (✓ durable on the server)`);
+		await bob.waitFor(isMessage);
+		show('bob received it (on gw2, via the registry)', bob.messages('dm').join(', '));
+		await alice.waitFor(isReceipt);
+		show('bob\'s phone sends "delivered" automatically', 'alice got receipt: delivered (✓✓)');
+		bob.send({ type: 'read', conv: 'dm', seq: 1 });
+		await alice.waitFor(isReceipt, 2);
+		show('bob read it', 'alice got receipt: read (blue ✓✓)');
 
-	alice.send({ type: 'send', conv: 'dm', clientMsgId: 'a-1', text: 'hi' });
-	const acks = await alice.waitFor(isAck, 2);
-	await settle();
-	show(
-		'alice resent the same client_msg_id (as if the ack was lost)',
-		`ack seq ${acks[1]?.seq}, duplicate: ${String(acks[1]?.duplicate)}; ${bob.messages('dm').length} at bob`
-	);
+		alice.send({ type: 'send', conv: 'dm', clientMsgId: 'a-1', text: 'hi' });
+		const acks = await alice.waitFor(isAck, 2);
+		await settle();
+		show(
+			'alice resent the same client_msg_id (as if the ack was lost)',
+			`ack seq ${acks[1]?.seq}, duplicate: ${String(acks[1]?.duplicate)}; ${bob.messages('dm').length} at bob`
+		);
 
-	for (const text of ['standup?', 'at 10', 'ok'])
-		alice.send({ type: 'send', conv: 'team', clientMsgId: `a-${text}`, text });
-	await bob.waitFor(isMessage, 4);
-	show(
-		'alice → team, 3 messages, carol offline',
-		`bob: ${bob.messages('team').join(', ')}; offline push: ${core.stats.offlinePush}`
-	);
+		for (const text of ['standup?', 'at 10', 'ok'])
+			alice.send({ type: 'send', conv: 'team', clientMsgId: `a-${text}`, text });
+		await bob.waitFor(isMessage, 4);
+		show(
+			'alice → team, 3 messages, carol offline',
+			`bob: ${bob.messages('team').join(', ')}; offline push: ${core.stats.offlinePush}`
+		);
 
-	await carol.connect(p1);
-	carol.send({ type: 'sync', cursors: {} });
-	await carol.waitFor(isSynced);
-	show('carol online (gw1), sync { }', carol.messages('team').join(', '));
+		await carol.connect(p1);
+		carol.send({ type: 'sync', cursors: {} });
+		await carol.waitFor(isSynced);
+		show('carol online (gw1), sync { }', carol.messages('team').join(', '));
 
-	gw2.crash();
-	await settle();
-	alice.send({ type: 'send', conv: 'dm', clientMsgId: 'a-2', text: 'you there?' });
-	alice.send({ type: 'send', conv: 'dm', clientMsgId: 'a-3', text: 'call me' });
-	await alice.waitFor(isAck, 4 + 2);
-	await settle();
-	show(
-		'gw2 crashes; alice → bob 2 messages (registry still gw2)',
-		`stale route: ${core.stats.staleRoute}, ${core.conversations.get('dm')?.log.length ?? 0} in dm in the store`
-	);
-	const bob2 = new Client('bob');
-	await bob2.connect(p1);
-	bob2.send({ type: 'sync', cursors: { dm: 1, team: 3 } });
-	await bob2.waitFor(isSynced);
-	show('bob reconnects on gw1, sync { dm: 1, team: 3 }', bob2.messages('dm').join(', '));
+		gw2.crash();
+		await settle();
+		alice.send({ type: 'send', conv: 'dm', clientMsgId: 'a-2', text: 'you there?' });
+		alice.send({ type: 'send', conv: 'dm', clientMsgId: 'a-3', text: 'call me' });
+		await alice.waitFor(isAck, 4 + 2);
+		await settle();
+		show(
+			'gw2 crashes; alice → bob 2 messages (registry still gw2)',
+			`stale route: ${core.stats.staleRoute}, ${core.conversations.get('dm')?.log.length ?? 0} in dm in the store`
+		);
+		const bob2 = new Client('bob');
+		await bob2.connect(p1);
+		bob2.send({ type: 'sync', cursors: { dm: 1, team: 3 } });
+		await bob2.waitFor(isSynced);
+		show('bob reconnects on gw1, sync { dm: 1, team: 3 }', bob2.messages('dm').join(', '));
 
-	alice.send({ type: 'send', conv: 'team', clientMsgId: 'a-x', text: 'me first' });
-	bob2.send({ type: 'send', conv: 'team', clientMsgId: 'b-x', text: 'no, me' });
-	await carol.waitFor(isMessage, 2);
-	await settle();
-	const carolView = carol.messages('team').slice(-2).join(', ');
-	const tail = (c: Client): string[] =>
-		c.frames
-			.filter(isAck)
-			.filter((a) => a.clientMsgId === 'a-x' || a.clientMsgId === 'b-x')
-			.map((a) => String(a.seq));
-	show(
-		'alice and bob in team at the same time',
-		`carol sees: ${carolView}; seq: ${[...tail(alice), ...tail(bob2)].sort().join(', ')}`
-	);
+		alice.send({ type: 'send', conv: 'team', clientMsgId: 'a-x', text: 'me first' });
+		bob2.send({ type: 'send', conv: 'team', clientMsgId: 'b-x', text: 'no, me' });
+		await carol.waitFor(isMessage, 2);
+		await settle();
+		const carolView = carol.messages('team').slice(-2).join(', ');
+		const tail = (c: Client): string[] =>
+			c.frames
+				.filter(isAck)
+				.filter((a) => a.clientMsgId === 'a-x' || a.clientMsgId === 'b-x')
+				.map((a) => String(a.seq));
+		show(
+			'alice and bob in team at the same time',
+			`carol sees: ${carolView}; seq: ${[...tail(alice), ...tail(bob2)].sort().join(', ')}`
+		);
 
-	show(
-		"the core's counts",
-		`stored ${core.stats.stored}, duplicate ${core.stats.duplicates}, other gateway ${core.stats.crossGateway}, same gateway ${core.stats.sameGateway}`
-	);
+		show(
+			"the core's counts",
+			`stored ${core.stats.stored}, duplicate ${core.stats.duplicates}, other gateway ${core.stats.crossGateway}, same gateway ${core.stats.sameGateway}`
+		);
 
-	for (const c of [alice, bob2, carol]) c.close();
-	await Promise.all([gw1.close()]);
+		for (const c of [alice, bob2, carol]) c.close();
+	} finally {
+		for (const c of clients) c.close();
+		await Promise.all([gw1.close(), gw2.close()]);
+	}
 }
 
 main().catch((error: unknown) => {

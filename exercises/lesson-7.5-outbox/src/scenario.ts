@@ -1,4 +1,4 @@
-import { fork, spawnSync, type ChildProcess } from 'node:child_process';
+import { fork, spawn, type ChildProcess } from 'node:child_process';
 import path from 'node:path';
 import { Op } from 'sequelize';
 import { z } from 'zod';
@@ -46,8 +46,14 @@ function percentile(values: number[], p: number): number {
 	return sorted[Math.min(sorted.length - 1, Math.ceil((p / 100) * sorted.length) - 1)] ?? 0;
 }
 
-function compose(action: 'stop' | 'start'): void {
-	spawnSync('docker', ['compose', action, 'redis'], { cwd: root, stdio: 'ignore' });
+function compose(action: 'stop' | 'start'): Promise<void> {
+	return new Promise((resolve, reject) => {
+		const proc = spawn('docker', ['compose', action, 'redis'], { cwd: root, stdio: 'ignore' });
+		proc.once('error', reject);
+		proc.once('exit', (code) =>
+			code === 0 ? resolve() : reject(new Error(`docker compose ${action} redis exited ${code}`))
+		);
+	});
 }
 
 interface Report {
@@ -157,54 +163,59 @@ async function run(mode: Mode): Promise<Report> {
 	const outage =
 		config.REDIS_OUTAGE_MS > 0
 			? sleep(500).then(async () => {
-					compose('stop');
+					await compose('stop');
 					console.log(`   (Redis down, ${fmt(config.REDIS_OUTAGE_MS)})`);
 					await sleep(config.REDIS_OUTAGE_MS);
-					compose('start');
+					await compose('start');
 					console.log('   (Redis up again)');
 				})
 			: Promise.resolve();
 
-	await runWriter(mode, report);
-	await outage;
+	try {
+		await runWriter(mode, report);
+		await outage;
 
-	if (mode === 'outbox') {
-		for (let waited = 0; waited < 60_000; waited += 200) {
-			if ((await OutboxEvent.count({ where: { publishedAt: null } })) === 0) break;
-			await sleep(200);
+		if (mode === 'outbox') {
+			for (let waited = 0; waited < 60_000; waited += 200) {
+				if ((await OutboxEvent.count({ where: { publishedAt: null } })) === 0) break;
+				await sleep(200);
+			}
+			stopping = true;
+			relay.current?.kill('SIGKILL');
+			report.unpublished = await OutboxEvent.count({ where: { publishedAt: null } });
+			const published = await OutboxEvent.findAll({ where: { publishedAt: { [Op.ne]: null } } });
+			const lags = published.flatMap((e) =>
+				e.publishedAt ? [e.publishedAt.getTime() - e.createdAt.getTime()] : []
+			);
+			report.lagP50 = percentile(lags, 50);
+			report.lagP99 = percentile(lags, 99);
 		}
+
+		// ── the check ───────────────────────────────────────────────────────────────────
+		for (let i = 0; i < 50 && redis.status !== 'ready'; i++) await sleep(200);
+		const comments = new Set((await Comment.findAll({ attributes: ['id'] })).map((c) => c.id));
+		const entries = await redis.xrange(STREAM, '-', '+');
+		const perComment = new Map<number, number>();
+		const eventIds = new Set<string>();
+		for (const [, fields] of entries) {
+			const data = fields[fields.indexOf('data') + 1];
+			if (data === undefined) continue;
+			const event = commentCreatedSchema.parse(JSON.parse(data));
+			perComment.set(event.commentId, (perComment.get(event.commentId) ?? 0) + 1);
+			eventIds.add(event.eventId);
+		}
+		report.comments = comments.size;
+		report.events = entries.length;
+		report.distinctEventIds = eventIds.size;
+		report.missing = [...comments].filter((id) => !perComment.has(id)).length;
+		report.ghost = [...perComment.keys()].filter((id) => !comments.has(id)).length;
+		report.duplicates = [...perComment.values()].reduce((sum, n) => sum + Math.max(0, n - 1), 0);
+		return report;
+	} finally {
 		stopping = true;
 		relay.current?.kill('SIGKILL');
-		report.unpublished = await OutboxEvent.count({ where: { publishedAt: null } });
-		const published = await OutboxEvent.findAll({ where: { publishedAt: { [Op.ne]: null } } });
-		const lags = published.flatMap((e) =>
-			e.publishedAt ? [e.publishedAt.getTime() - e.createdAt.getTime()] : []
-		);
-		report.lagP50 = percentile(lags, 50);
-		report.lagP99 = percentile(lags, 99);
+		redis.disconnect();
 	}
-
-	// ── the check ───────────────────────────────────────────────────────────────────
-	for (let i = 0; i < 50 && redis.status !== 'ready'; i++) await sleep(200);
-	const comments = new Set((await Comment.findAll({ attributes: ['id'] })).map((c) => c.id));
-	const entries = await redis.xrange(STREAM, '-', '+');
-	const perComment = new Map<number, number>();
-	const eventIds = new Set<string>();
-	for (const [, fields] of entries) {
-		const data = fields[fields.indexOf('data') + 1];
-		if (data === undefined) continue;
-		const event = commentCreatedSchema.parse(JSON.parse(data));
-		perComment.set(event.commentId, (perComment.get(event.commentId) ?? 0) + 1);
-		eventIds.add(event.eventId);
-	}
-	report.comments = comments.size;
-	report.events = entries.length;
-	report.distinctEventIds = eventIds.size;
-	report.missing = [...comments].filter((id) => !perComment.has(id)).length;
-	report.ghost = [...perComment.keys()].filter((id) => !comments.has(id)).length;
-	report.duplicates = [...perComment.values()].reduce((sum, n) => sum + Math.max(0, n - 1), 0);
-	redis.disconnect();
-	return report;
 }
 
 function print(r: Report): void {
