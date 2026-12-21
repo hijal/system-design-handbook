@@ -357,7 +357,7 @@ Chat system interview এর সবচেয়ে প্রচলিত "real-t
 
 **Tier 1 - Runnable Code** (তিনটা deterministic model আর `ws` দিয়ে একটা আসল দুই-gateway chat; Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.3-chat-system/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.3-chat-system) - `npm install`, তারপর `npm run estimate`, `npm run gateway`, `npm run delivery`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.3-chat-system/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.3-chat-system) - `npm install`, তারপর `npm run estimate`, `npm run gateway`, `npm run delivery`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `estimate` connection, memory, gateway, heartbeat, fan-out, receipt, storage আর presence হিসাব করে। `gateway` routing এর চারটা পথ তুলনা করে, একটা gateway এর crash এর পরে চারটা reconnect নীতি চালায় (প্রত্যাখ্যানের খরচ সহ), আর registry পুরনো থাকার সময় হারানো message গোনে। `delivery` ৩% packet হারানো network এ তিনটা delivery নীতি, আর group এ চারটা ক্রমের নিয়ম মাপে। `smoke` দুটো আসল WebSocket gateway, একটা `ChatCore` আর তিনজন user দিয়ে ১১টা ধাপ চালায়।
 

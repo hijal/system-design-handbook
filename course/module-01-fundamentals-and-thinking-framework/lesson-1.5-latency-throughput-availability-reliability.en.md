@@ -82,7 +82,7 @@ It is usually expressed as a percentage, and the industry talks about it in term
 
 | Availability | Common name   | Downtime per year | Downtime per month |
 | ------------ | ------------- | ----------------- | ------------------ |
-| 99%          | "two nines"   | ~3.65 days        | ~7.3 hours         |
+| 99%          | "two nines"   | ~3.65 days        | ~7.2 hours         |
 | 99.9%        | "three nines" | ~8.76 hours       | ~43.2 minutes      |
 | 99.99%       | "four nines"  | ~52.6 minutes     | ~4.3 minutes       |
 | 99.999%      | "five nines"  | ~5.26 minutes     | ~26 seconds        |
@@ -103,7 +103,7 @@ Available + Unreliable  →  up, but returning wrong/corrupt data  (dangerous - 
 Unavailable             →  not responding at all                 (obvious, so caught quickly)
 ```
 
-This distinction matters because **an unreliable but available system is often the more dangerous one** - monitoring does not catch it easily (the server shows as "up"!). This is exactly why checking "is the server running" is not enough - in Module 10.4 (Observability) we will see how to monitor correctness, not just uptime.
+This distinction matters because **an unreliable but available system is often the more dangerous one** - monitoring does not catch it easily (the server shows as "up"!). This is exactly why checking "is the server running" is not enough - in Lesson 10.4 (Observability) we will see how to monitor correctness, not just uptime.
 
 ### 1.5 SLA, SLO, and Error Budget - How They Work Together
 
@@ -201,9 +201,9 @@ Think it through yourself first, then open the answer key.
 <details>
 <summary><strong>Answer Key</strong></summary>
 
-**Question 1:** Such a large gap between the average and p99 (80ms vs 3000ms) says **most requests are fast, but a small slice (~1%) is very slow for some reason**. That usually points to a specific edge case or resource contention - certain queries getting stuck on a database lock, a particular user's dataset being unusually large (the N+1 query problem, which we cover in Module 5.6), or periodic garbage collection pauses. The key insight is that the gap itself tells you the problem is _not_ evenly spread - it happens under some specific condition, which is what you need to find.
+**Question 1:** Such a large gap between the average and p99 (80ms vs 3000ms) says **most requests are fast, but a small slice (~1%) is very slow for some reason**. That usually points to a specific edge case or resource contention - certain queries getting stuck on a database lock, a particular user's dataset being unusually large (the N+1 query problem, which we cover in Lesson 5.6), or periodic garbage collection pauses. The key insight is that the gap itself tells you the problem is _not_ evenly spread - it happens under some specific condition, which is what you need to find.
 
-**Question 2:** To verify reliability you cannot only check "did a response come back" - you have to check **whether the content of the response is correct**. That needs synthetic monitoring (sending test requests with known inputs and comparing against expected outputs), error rate tracking (an HTTP 200 can still carry an error message in the body), and alerts on data correctness (for example, "task count suddenly dropped to 0" is suspicious even while the server is "up"). This deeper monitoring is covered in detail in Module 10.4.
+**Question 2:** To verify reliability you cannot only check "did a response come back" - you have to check **whether the content of the response is correct**. That needs synthetic monitoring (sending test requests with known inputs and comparing against expected outputs), error rate tracking (an HTTP 200 can still carry an error message in the body), and alerts on data correctness (for example, "task count suddenly dropped to 0" is suspicious even while the server is "up"). This deeper monitoring is covered in detail in Lesson 10.4.
 
 </details>
 

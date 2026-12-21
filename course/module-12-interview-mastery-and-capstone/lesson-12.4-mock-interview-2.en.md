@@ -183,13 +183,13 @@ Did 12.3's two lowest dimensions move? If not, why: was the question harder, or 
 ```
 Commits (metadata writes): 10 million × 20 = 2 × 10⁸/day; ÷ 10⁵ ≈ 2,000/s (exactly ~2,300), × 3 → ~7,000/s peak
 Upload bytes:              2 × 10⁸ × 500 KB = 100 TB/day ≈ 1 GB/s ≈ 8 Gbps average, peak ~25 Gbps
-Download:                  each change to ~2 other devices on average → ~200 TB/day, ~6 PB of egress a month
+Download:                  each change to ~1 other device on average → ~100 TB/day, ~3 PB of egress a month
 Total storage:             50 million × 2 GB = 10⁸ GB = 100 PB (before versions and dedupe)
 Metadata:                  50 million × 1,000 files = 5 × 10¹⁰ entries × ~500 B ≈ 25 TB (excluding versions)
 Online connections:        10 million × 2 devices × ~50% online = ~10 million; 200,000 per gateway, 50% headroom → ~100 gateways
 ```
 
-"So": (1) **Bytes and metadata are two separate worlds.** The 100 PB of bytes go to object storage (8.1), and the API servers never touch bytes: the client sends them directly to a presigned URL (8.2). (2) **Metadata doesn't fit in one database:** 25 TB and 7,000 commits/s, so sharded from the start. What to shard by becomes a big question later. (3) **The egress bill is a main cost** (as in 11.6): ~6 PB a month. So send only what changed, not the whole file. (4) ~10 million open connections means 11.3's gateway.
+"So": (1) **Bytes and metadata are two separate worlds.** The 100 PB of bytes go to object storage (8.1), and the API servers never touch bytes: the client sends them directly to a presigned URL (8.2). (2) **Metadata doesn't fit in one database:** 25 TB and 7,000 commits/s, so sharded from the start. What to shard by becomes a big question later. (3) **The egress bill is a main cost** (as in 11.6): ~3 PB a month. So send only what changed, not the whole file. (4) ~10 million open connections means 11.3's gateway.
 
 **10:00–20:00 - High level, data model, API.**
 
@@ -270,7 +270,7 @@ Three solutions, each with a different price: (a) dedupe only within the same na
 ### 1.6 Where candidates usually fall on this question
 
 - _"The upload API goes straight to the API server, then the server sends it on to S3."_ - 8-25 Gbps of bytes through the app servers. 12.1's mistake 2: the "so" from the candidate's own numbers never came out. 8.2's presigned URL exists exactly for this.
-- _"When a file changes, the whole file is uploaded again."_ - mistakes 8 and 2: the ~6 PB of monthly egress says this is impossible.
+- _"When a file changes, the whole file is uploaded again."_ - mistakes 8 and 2: the ~3 PB of monthly egress says this is impossible.
 - _"The devices ask the server every 30 seconds whether anything changed."_ - 20 million devices × every 30 seconds = ~670,000 requests a second, nearly all answered "no". Mistake 2.
 - _"After follow-up 4: 'Then let me redo the whole design.'"_ - a big loss on judgement and communication, because the rest of the time goes to redrawing old things. The right answer: which one decision broke, its name, and changing only that.
 - _"Last write wins on a conflict, using timestamps."_ - mistake 9 and 6.4: the two devices' clocks differ, and one person's work silently disappears. The push-back catches this.
@@ -396,7 +396,7 @@ Send the full score, the comparison table, the three answers on follow-up 4, and
 Completed: Modules 1 – 11 (complete, with exit challenges), 12.1, 12.2, 12.3
 Current: 12.4 - Mock Interview #2 (file sync, like Dropbox)
 TaskFlow state: as at the end of Module 10 (on the side today).
-Mock #2 - 10 million DAU, 50 million users × 2 GB = 100 PB; peak ~7,000 commits/s, upload ~25 Gbps, ~6 PB of egress a
+Mock #2 - 10 million DAU, 50 million users × 2 GB = 100 PB; peak ~7,000 commits/s, upload ~25 Gbps, ~3 PB of egress a
 month, metadata ~25 TB, ~10 million online connections (~100 gateways). Bytes to object storage by presigned URL
 (content-hash blocks, content-defined chunking - with fixed blocks, inserting one byte at the start sends the whole
 file); metadata in a change journal sharded by namespace (seq, cursor). Commit: blocks first, then atomic metadata - half

@@ -161,7 +161,7 @@ TTL and invalidation are both about "the data is no longer correct". Eviction is
 
 In Redis you set a memory limit and tell it what to do when the limit is exceeded:
 
-```bash
+```
 maxmemory 2gb
 maxmemory-policy allkeys-lru
 ```

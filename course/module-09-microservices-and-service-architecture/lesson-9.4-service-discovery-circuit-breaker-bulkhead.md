@@ -328,7 +328,7 @@ Bulkhead এর রূপ কয়েকটা, একই ধারণা: আ�
 
 **Tier 1 - Runnable Code** (আলাদা port এ আসল HTTP server; Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-9.4-discovery-breaker-bulkhead/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-9.4-discovery-breaker-bulkhead) - `npm install`, তারপর `npm run discovery`, `npm run circuit`, `npm run isolation`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-9.4-discovery-breaker-bulkhead/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-9.4-discovery-breaker-bulkhead) - `npm install`, তারপর `npm run discovery`, `npm run circuit`, `npm run isolation`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `discovery` তিনটা billing instance চালায়, একটাকে মেরে ফেলে, আর static list বনাম registry + heartbeat/TTL এর ব্যর্থতা গোনে - সাথে TTL এর জানালাটা মাপে; তারপর একটা instance কে "অসুস্থ" (heartbeat পাঠাচ্ছে, অথচ 500) বানিয়ে দেখায় registry কেন নির্বিকার। `circuit` billing কে ২ সেকেন্ড ধীর করে দিয়ে breaker ছাড়া আর breaker সহ ops/s, p50 আর মরতে থাকা service এ পৌঁছানো call গোনে, তারপর billing সুস্থ করে half-open দিয়ে recovery মাপে, আর শেষে fail-fast এর বদলে fallback চালায়। `isolation` ৭০% "task তৈরি" আর ৩০% "board খোলা" মিশিয়ে চালায় - একবার ভাগ করা pool এ, একবার আলাদা bulkhead এ - আর দুটো কাজের p50/p99 আলাদা করে দেখায়।
 

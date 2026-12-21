@@ -404,7 +404,7 @@ Lesson 5.5 এর ACID এর **I** - isolation: একটা transaction এর
 
 **Tier 1 - Runnable Code** (Docker এ Postgres 17 - দুটো আলাদা database দুটো "service")
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-9.3-saga-2pc/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-9.3-saga-2pc) - `npm install`, `docker compose up -d --wait`, তারপর `npm run twopc` আর `npm run saga`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-9.3-saga-2pc/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-9.3-saga-2pc) - `npm install`, `docker compose up -d --wait`, তারপর `npm run twopc` আর `npm run saga`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
 
 `twopc` Postgres এর আসল `PREPARE TRANSACTION` দিয়ে দুটো database জুড়ে 2PC চালায় - 9.1 এর একই ৩০০০টা operation আর ৮৩টা crash - তারপর coordinator কে PREPARE এর পরে মেরে in-doubt transaction বানায়, তাদের lock এর উপর ৮ জন client চালায় (`lock_timeout` সহ ও ছাড়া), আর দেখায় coordinator এর log থেকে recovery বনাম একটা participant এর নিজে সিদ্ধান্ত। `saga` একটা orchestrated saga চালায় - billing এ সংরক্ষণ, task তৈরি, archived project এ compensation - crash, log থেকে recovery, idempotent আর idempotent না ধাপ সহ; আর সীমার কাছে একসাথে অনেক saga চালিয়ে "আগে সংরক্ষণ" বনাম "আগে দেখা" এর ভুল গোনে।
 

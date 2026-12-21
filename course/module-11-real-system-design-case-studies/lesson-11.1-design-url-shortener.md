@@ -474,7 +474,7 @@ URL shortener প্রায়ই প্রথম বা দ্বিতীয
 
 **Tier 1 - Runnable Code** (তিনটা deterministic model আর একটা আসল Express + Zod shortener; Docker বা database লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.1-url-shortener/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.1-url-shortener) - `npm install`, তারপর `npm run estimate`, `npm run keygen`, `npm run redirect`, `npm run smoke` (আর নিজে খেলতে `npm run serve`)। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.1-url-shortener/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.1-url-shortener) - `npm install`, তারপর `npm run estimate`, `npm run keygen`, `npm run redirect`, `npm run smoke` (আর নিজে খেলতে `npm run serve`)। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `estimate` traffic, storage, keyspace আর যন্ত্রগুলোর দাম হিসাব করে। `keygen` code বানানোর চারটা পথ আর range allocation চালায়: retry, collision (birthday এর আন্দাজের সাথে), অনুমান করে খোঁজা, আর permutation এক-এক কিনা তার পুরো যাচাই। `redirect` Zipf traffic এ LRU cache, hot key, 301 বনাম 302 (analytics আর link বন্ধ করা), আর unique visitor এর memory মাপে। `smoke` একটা আসল Express server চালায় (Zod দিয়ে validation, range allocator, Feistel permutation, click এর buffer) আর ১৮টা ধাপ আর ১০,০০০ link এর একটা যাচাই করে।
 

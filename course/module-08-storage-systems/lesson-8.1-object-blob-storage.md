@@ -459,7 +459,7 @@ async function saveAttachment(input: NewAttachment, body: Buffer): Promise<Attac
 
 **Tier 1 - Runnable Code** (Docker এ Postgres + SeaweedFS; `durability` এ Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-8.1-object-storage/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-8.1-object-storage) - `docker compose up -d --wait && npm install`, তারপর `npm run where`, `npm run stateless`, `npm run durability`, `npm run inspect`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-8.1-object-storage/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-8.1-object-storage) - `docker compose up -d --wait && npm install`, তারপর `npm run where`, `npm run stateless`, `npm run durability`, `npm run inspect`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
 
 `where` একই file গুলো Postgres এর `bytea` আর object storage এ রাখে - WAL, আকার, `pg_dump` মাপে - তারপর board এর query চলার সময় file দেয় তিনভাবে (app এর ভেতর দিয়ে, আলাদা process থেকে database, আর সরাসরি object storage)। `stateless` দুটো Express instance চালায়, local disk বনাম bucket, round robin আর sticky। `durability` একটা হিসাব আর একটা seed দেওয়া rack এর simulation। `inspect` S3 API এর সাতটা নিয়ম সরাসরি দেখায়।
 

@@ -286,7 +286,7 @@ CTO এর প্রশ্নের উত্তরও এখন দেওয়
 
 **Tier 1 - Runnable Code** (single-process simulation)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.9-quorum/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.9-quorum) - `npm install`, তারপর `npm run quorum` আর `npm run partition`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.9-quorum/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.9-quorum) - `npm install`, তারপর `npm run quorum` আর `npm run partition`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 একটা ছোট, seed দেওয়া simulation - প্রতিটা network যাত্রার সময় নিয়ন্ত্রিত, তাই প্রতিবার হুবহু একই ফল। `quorum` ছয়টা (W, R) জোড়া মাপে; `partition` একটা ৩|২ partition এ CP আর AP এর গল্প চালায়। Sandbox এ চালিয়ে যাচাই করা হয়েছে: `tsc --noEmit` clean, কয়েকবার চালিয়ে হুবহু একই output। মনে রাখবেন এটা simulation - আসল leaderless database এর সব আচরণ (hinted handoff, read repair) এতে নেই।
 

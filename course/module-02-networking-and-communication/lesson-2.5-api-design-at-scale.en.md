@@ -200,7 +200,7 @@ A common pagination question - "which pagination would you use for a social medi
 
 **Tier 1 - Runnable Code**
 
-> **It is ready to run in the repo:** [`exercises/lesson-2.5-idempotency/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-2.5-idempotency) - `npm install && npm run dev` and it runs. The full setup, acceptance criteria, and experiments are in that folder's `README.md`.
+> **It is ready to run in the repo:** [`exercises/lesson-2.5-idempotency/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-2.5-idempotency) - `npm install && npm run dev` and it runs. The full setup, acceptance criteria, and experiments are in that folder's `README.md`.
 
 The exercise is an Express + TypeScript endpoint that uses the `Idempotency-Key` header to prevent duplicate task creation - so that a network retry never creates the same task twice. It follows all the code rules: TypeScript with `strict: true`, not a single `any`, and Zod validating the runtime input.
 
@@ -244,7 +244,7 @@ res.status(201).json(newTask);
 
 1. Send the same key but a **different body** (a different title). This code currently returns the old cached result even though the body changed. Is that the right behaviour? (Real-world systems like Stripe return a `409 Conflict` when the same key arrives with a different body - try adding that.)
 2. Add a TTL/expiry to the `idempotencyStore` (following your answer to reflection question 2).
-3. Stop the server and start it again - why did all the idempotency records vanish? That is the limitation of in-memory storage, and it is exactly why this belongs in Redis after Module 4.4: (a) data survives a restart, (b) with horizontal scaling (Lesson 1.6) the state is shared across servers.
+3. Stop the server and start it again - why did all the idempotency records vanish? That is the limitation of in-memory storage, and it is exactly why this belongs in Redis after Lesson 4.4: (a) data survives a restart, (b) with horizontal scaling (Lesson 1.6) the state is shared across servers.
 
 ---
 
@@ -253,7 +253,7 @@ res.status(201).json(newTask);
 ```
 === PROGRESS LEDGER ===
 Completed: Module 1 (1.1–1.6) + Exit Challenge, Module 2 (2.1–2.5)
-Current: Module 2 complete; Module 2 Exit Challenge remaining
+Current: 2.5 (Module 2 complete; Module 2 Exit Challenge remaining)
 TaskFlow state: single Express server + 1 Postgres, ~100 users
 Terms learned (Module 1): [System Design, Trade-off, Requirements, Scope, Estimation,
 HLD/Deep Dive, DAU/QPS, TCP Handshake, TLS, Latency/Throughput, Availability/

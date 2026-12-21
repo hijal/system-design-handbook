@@ -488,7 +488,7 @@ The pick: (c) for the board's thumbnails - many small files, the same question f
 
 **Tier 1 - Runnable Code** (SeaweedFS in Docker, authentication on)
 
-> **Ready to run in the repo:** [`exercises/lesson-8.2-file-upload/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-8.2-file-upload) - `docker compose up -d --wait && npm install`, then `npm run through-app`, `npm run presign`, `npm run resume`, `npm run cdn`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-8.2-file-upload/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-8.2-file-upload) - `docker compose up -d --wait && npm install`, then `npm run through-app`, `npm run presign`, `npm run resume`, `npm run cdn`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in that folder's `README.md`.
 
 `through-app` runs TaskFlow's API in a separate process and compares three upload paths - the app's memory, open uploads, the event loop. `presign` verifies the rules of presigned PUT/GET with real requests, along with the confirm step and CORS. `resume` sends a single PUT and multipart over a broken network - with the connection really cut midway - and ends with a 1000-seed model. `cdn` runs a small CDN and measures the cache hits of presigned URLs vs CDN tokens.
 

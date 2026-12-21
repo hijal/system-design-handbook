@@ -280,7 +280,7 @@ Solutions:
 
 **Tier 1 - Runnable Code** (Postgres in Docker; DuckDB as an npm library; and a deterministic stream simulation)
 
-> **Ready to run in the repo:** [`exercises/lesson-7.6-batch-stream-olap/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.6-batch-stream-olap) - `docker compose up -d --wait && npm install && npm run seed`, then `npm run olap` and `npm run stream`. The full setup, acceptance criteria, experiments and teardown are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-7.6-batch-stream-olap/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.6-batch-stream-olap) - `docker compose up -d --wait && npm install && npm run seed`, then `npm run olap` and `npm run stream`. The full setup, acceptance criteria, experiments and teardown are in that folder's `README.md`.
 
 `seed` builds 3 million `task_events` from the same formula in two places - Postgres (limited to 2 CPUs) and a DuckDB file - and checks that the analytics question's results match. `olap` measures the board's query alone and together with finance's query, then the same question on the two engines. `stream` generates a day's events with delays and an outage, and counts the hourly numbers with eight approaches.
 

@@ -130,7 +130,7 @@ Technical গভীরতা         _        _        _
 - **Alex Xu - _System Design Interview_ (খণ্ড ১ আর ২)।** Interview এর প্রশ্নের ব্যাপ্তি দেখার জন্য: এখানে যা করেননি এমন প্রশ্ন (web crawler, key-value store, proximity service, Google Maps), প্রতিটা একটা নতুন mock এর কাঁচামাল। খণ্ড ২ এর "proximity service" অধ্যায় পর্ব ২ এর প্রশ্ন ৩ এর একটা উত্তর - **পর্ব ২ শেষ করার পরে** পড়ুন।
 - **Roberto Vitillo - _Understanding Distributed Systems_।** ছোট, আর Module 5-10 এর একটা পরিষ্কার পুনরাবৃত্তি। Interview এর আগের সপ্তাহে দ্রুত চোখ বুলানোর জন্য ভালো।
 - **Google - _Site Reliability Engineering_ আর _The Site Reliability Workbook_।** দুটোই অনলাইনে বিনামূল্যে প্রকাশিত। Module 10 এর SLO, error budget, alert, incident আর postmortem এর মূল উৎস; 12.6 এর failure mode এর টেবিলের ভাবনার পরের ধাপ।
-- **Alex Petrov - _Database Internals_।** Module 5.3 আর 6.2 এর গভীরে যেতে চাইলে: B-tree আর LSM এর ভেতর, আর consensus এর algorithm গুলো।
+- **Alex Petrov - _Database Internals_।** Lesson 5.3 আর 6.2 এর গভীরে যেতে চাইলে: B-tree আর LSM এর ভেতর, আর consensus এর algorithm গুলো।
 
 **দেখার জন্য:**
 

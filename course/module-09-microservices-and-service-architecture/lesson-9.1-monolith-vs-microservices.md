@@ -59,7 +59,7 @@ CTO এর উত্তর: "ভাঙার আগে বলুন - ভাঙ�
 
 ### ১.২ দাম ১ - function call থেকে network call
 
-একটা function call মানে একই memory তে একটা লাফ - nanosecond। একটা network call মানে: object কে JSON এ বদলানো, socket এ লেখা, অন্য process এ পৌঁছানো, parse, যাচাই, কাজ, আবার JSON, ফেরা, parse, যাচাই। Lesson 1.3 এর সংখ্যায়: একই data center এর মধ্যে round trip ~০.৫ ms - memory পড়ার চেয়ে লাখ গুণ বেশি।
+একটা function call মানে একই memory তে একটা লাফ - nanosecond। একটা network call মানে: object কে JSON এ বদলানো, socket এ লেখা, অন্য process এ পৌঁছানো, parse, যাচাই, কাজ, আবার JSON, ফেরা, parse, যাচাই। Lesson 1.3 এর সংখ্যায়: একই data center এর মধ্যে round trip ~০.৫ ms - memory পড়ার চেয়ে পাঁচ হাজার গুণ বেশি।
 
 Exercise এর `npm run latency`: TaskFlow এর board - একটা project এর ৫০টা task, প্রতিটার assignee আর comment এর সংখ্যা। একই code, তিনভাবে। Microservices এ tasks service বাকি দুটোকে ডাকে - হয় প্রতিটা task এর জন্য আলাদা (**chatty** - ORM এর lazy load এর মতো সরল code), নয়তো সব একবারে (**batched**):
 
@@ -373,7 +373,7 @@ Preference আর email: প্রতিটা notification এ identity কে 
 
 **Tier 1 - Runnable Code** (আলাদা Node process গুলো আলাদা service; `transaction` এ Docker এ Postgres)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-9.1-monolith-vs-microservices/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-9.1-monolith-vs-microservices) - `npm install`, তারপর `npm run latency` আর `npm run failure` (Docker ছাড়া); `docker compose up -d --wait`, তারপর `npm run transaction`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-9.1-monolith-vs-microservices/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-9.1-monolith-vs-microservices) - `npm install`, তারপর `npm run latency` আর `npm run failure` (Docker ছাড়া); `docker compose up -d --wait`, তারপর `npm run transaction`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
 
 `latency` একই board তিনভাবে দেয় - এক process এ, আর তিনটা process এ chatty বা batched call দিয়ে - আর মাপে একা একজন user এর সময়, ব্যস্ত সময়ের board/s, আর সব process মিলিয়ে board প্রতি CPU। `failure` একটা ভারী export আর crash এর সময় board এর কী হয় দেখায় - timeout আর fallback সহ ও ছাড়া - আর availability এর গুণ। `transaction` "task তৈরি" কে এক database এর transaction আর দুটো database এর দুটো লেখায় চালায়, মাঝে seed দেওয়া crash সহ।
 

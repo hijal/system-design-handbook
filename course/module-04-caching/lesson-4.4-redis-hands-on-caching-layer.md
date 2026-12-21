@@ -206,7 +206,7 @@ enableOfflineQueue: false         : ~১২ ms প্রতিবার - Redis 
 
 **Tier 1 - Runnable Code**
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-4.4-redis-cache/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-4.4-redis-cache) - `docker compose up -d && npm install && npm run seed` তারপর `npm run build && npm start`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-4.4-redis-cache/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-4.4-redis-cache) - `docker compose up -d && npm install && npm run seed` তারপর `npm run build && npm start`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 এই exercise এ Module 4 এর সব সিদ্ধান্ত একসাথে বসানো - Cache-Aside read, invalidate-on-write (derived view সহ), TTL ৬০s, `allkeys-lru`, আর fail-safe cache layer।
 

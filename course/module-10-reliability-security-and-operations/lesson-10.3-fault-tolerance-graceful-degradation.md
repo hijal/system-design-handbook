@@ -512,7 +512,7 @@ Fault tolerance প্রায় কখনো নিজে প্রশ্ন 
 
 **Tier 1 - Runnable Code** (পাঁচটা script, সবগুলো deterministic simulation; Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.3-fault-tolerance/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.3-fault-tolerance) - `npm install`, তারপর `npm run matrix`, `npm run redundancy`, `npm run brownout`, `npm run static`, `npm run chaos`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.3-fault-tolerance/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.3-fault-tolerance) - `npm install`, তারপর `npm run matrix`, `npm run redundancy`, `npm run brownout`, `npm run static`, `npm run chaos`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `matrix` TaskFlow এর সাতটা journey কে দুইভাবে লেখা code এ চালায় - আগের code আর degradation মাথায় রেখে লেখা code - প্রতিটা dependency কে একবার মেরে, একবার ধীর করে; তারপর ১০ বছরের simulated outage এ availability মাপে। `redundancy` তিনটা copy এর সূত্রকে instance, AZ আর deploy এর failure এর সামনে রাখে। `brownout` সোমবার সকালের ভিড়ে পাঁচটা নীতি পাশাপাশি চালায়। `static` control plane এর ৪৫ মিনিটের outage এ চারটা config নকশা, crash আর autoscale সহ। `chaos` blast radius আর দুই রকম abort এর নিয়ম মাপে - জোরালো bug, সূক্ষ্ম bug, আর নিরীহ fault।
 

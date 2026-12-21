@@ -82,7 +82,7 @@ Server এর response (ঠিক এই field গুলোই, আর কিছ
 **সমস্যা - GraphQL এর নিজস্ব cost:**
 
 - **Caching কঠিন** - REST এ URL দিয়ে cache করা যায় (`GET /api/tasks/123` সবসময় একই resource বোঝায়), কিন্তু GraphQL এ সব query একটা মাত্র endpoint এ যায় (`POST /graphql`), তাই traditional HTTP/CDN caching কাজ করে না সহজে - আলাদা caching layer বানাতে হয়
-- **N+1 Problem** - এটা আপনার Sequelize অভিজ্ঞতা থেকে পরিচিত শব্দ (Module 5.6 তে formally আসবে) হতে পারে। GraphQL server-side এ, যদি একটা query তে ১০০টা task চাওয়া হয়, আর প্রতিটা task এর assignee ও চাওয়া হয়, তাহলে naive implementation এ প্রতিটা task এর জন্য আলাদা assignee-fetch query চলে যেতে পারে - মানে ১০০টা task fetch + ১০০টা assignee fetch = ১০১টা database query! এটা resolver design ভালোভাবে না করলে সহজেই ঘটে যায় (DataLoader এর মতো batching pattern দিয়ে এটা সমাধান করা হয়, কিন্তু এই জটিলতাটা backend এ যোগ হয়)
+- **N+1 Problem** - এটা আপনার Sequelize অভিজ্ঞতা থেকে পরিচিত শব্দ (Lesson 5.6 তে formally আসবে) হতে পারে। GraphQL server-side এ, যদি একটা query তে ১০০টা task চাওয়া হয়, আর প্রতিটা task এর assignee ও চাওয়া হয়, তাহলে naive implementation এ প্রতিটা task এর জন্য আলাদা assignee-fetch query চলে যেতে পারে - মানে ১০০টা task fetch + ১০০টা assignee fetch = ১০১টা database query! এটা resolver design ভালোভাবে না করলে সহজেই ঘটে যায় (DataLoader এর মতো batching pattern দিয়ে এটা সমাধান করা হয়, কিন্তু এই জটিলতাটা backend এ যোগ হয়)
 - **Backend complexity বেশি** - schema define করা, resolver লেখা, authorization প্রতিটা field-level এ চিন্তা করা - REST এর তুলনায় অনেক বেশি setup effort
 
 ### ১.৩ gRPC - Service-to-Service Communication এর জন্য তৈরি

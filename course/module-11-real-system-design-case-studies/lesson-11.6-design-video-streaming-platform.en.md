@@ -324,7 +324,7 @@ Think for yourself before looking at the answers. Write at least two or three li
 
 **Tier 1 - Runnable Code** (four deterministic models and a real Express + Zod VOD service, with HLS playlists; no Docker or ffmpeg needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-11.6-video-streaming/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.6-video-streaming) - `npm install`, then `npm run estimate`, `npm run transcode`, `npm run abr`, `npm run cdn`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-11.6-video-streaming/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.6-video-streaming) - `npm install`, then `npm run estimate`, `npm run transcode`, `npm run abr`, `npm run cdn`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `estimate` works out egress, bandwidth, uploads, storage, transcoding and the monthly cost. `transcode` runs four pipeline designs with spot worker interruptions. `abr` measures five bitrate policies on a fluctuating network. `cdn` works out edge space, the long tail and AV1's economics from the popularity distribution. `smoke` runs a real VOD service and shows 12 steps from upload to player.
 

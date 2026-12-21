@@ -190,7 +190,12 @@ instance
 `npm run storage` অংশ ক, ২৪ মাস: শুরুতে ১৮ TB attachment আর ১৪ TB পুরনো version (8.1 এর versioning, lifecycle ছাড়া), মাসে ১.২ TB নতুন (+৩%/মাস)। File গুলো প্রথম মাসে অনেক পড়া হয়, তারপর প্রায় না। গুনতিতে ৬০% ছোট object (thumbnail, avatar, ~৪০ KB), কিন্তু bytes এ মাত্র ২.৯%:
 
 ```
-
+policy                                                     month 1  month 24  total, 24 months  transition fee  retrieval fee
+all Standard, old versions forever                            $775    $2,066           $32,424             $0             $0
++ old versions deleted at 30 days                             $453    $1,386           $20,859             $0             $0
++ everything to IA at 30 days (small ones too)                $280      $877           $13,336           $473           $240
++ only ≥128 KB to IA, Glacier IR at 180 days                  $126      $479            $7,445           $462           $364
+the same, exporting 3.0 TB of old files in month 18           $126      $479            $7,533           $462           $452
 ```
 
 - **পুরনো version এর lifecycle একাই এক তৃতীয়াংশ।** Versioning (8.1 এ ভুল মোছা থেকে বাঁচতে) চালু, কিন্তু পুরনো version কখনো মোছা হয় না। ২৪ মাসে ৩০.৫ TB পুরনো version, যা কেউ কখনো পড়বে না। একটা rule: "পুরনো version ৩০ দিন পরে মুছুন।"
@@ -463,7 +468,7 @@ log:              প্রতি email এ একটা লাইন, 1.8M × 3
 
 **Tier 1 - Runnable Code** (চারটা deterministic cost model; cloud account বা Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.7-cost/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.7-cost) - `npm install`, তারপর `npm run bill`, `npm run capacity`, `npm run storage`, `npm run traffic`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.7-cost/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.7-cost) - `npm install`, তারপর `npm run bill`, `npm run capacity`, `npm run storage`, `npm run traffic`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `bill` TaskFlow এর মাসিক বিল ২৩টা লাইনে বানায় (আগে আর পরে), plan আর endpoint ধরে ভাগ করে, আর ৬০ দিনের দৈনিক বিলে চারটা anomaly detector চালায়। `capacity` এক সপ্তাহের traffic এক মিনিট করে চালায় চারটা নীতিতে, commitment এর পরিমাণ খোঁজে, আর একটা DDoS এর বিল চার জায়গায় থামিয়ে মাপে। `storage` ২৪ মাসে attachment এর lifecycle, ছোট object এর ফাঁদ, log এর ঢোকানো বনাম রাখা, আর activity এর offload মাপে। `traffic` egress, NAT বনাম endpoint আর AZ জুড়ে traffic এর নকশা তুলনা করে। `bill` এর app এর লাইন `capacity` এর একই model থেকে আসে (`src/fleet.ts`)।
 

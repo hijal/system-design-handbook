@@ -82,7 +82,7 @@ This adds another one or two round trips (it depends on the TLS version - TLS 1.
 
 **The core point:** between the TCP handshake and the TLS handshake, two to three network round trips are spent _before_ your actual data goes out. If the client is far from the server (a different continent, RTT ~150ms from the Lesson 1.3 table), just establishing the connection can cost **300–450ms** - before the real request and response even begin.
 
-This is exactly why things like CDNs (Module 4.5) and multi-region deployment (Module 10.8) matter - putting a server closer to the client shrinks this handshake cost too.
+This is exactly why things like CDNs (Lesson 4.5) and multi-region deployment (Lesson 10.8) matter - putting a server closer to the client shrinks this handshake cost too.
 
 ### 1.4 Keep-Alive - Not Doing the Handshake Over and Over
 
@@ -100,7 +100,7 @@ The answer is **keep-alive** (also called a **persistent connection**). It means
 [closes after an idle timeout (typically seconds to minutes)]
 ```
 
-For your Express server, think of it this way: Node.js's `http` module supports HTTP keep-alive by default. And this is the same reason you use the `pool` option in Sequelize for database connections - it solves the identical underlying problem, just for database connections. **Creating a connection is expensive, so reuse it** - the same principle applies to TCP connections, database connections, even Redis connections (you will see this in Module 4.4). This is a repeating pattern in system design, not something specific to HTTP.
+For your Express server, think of it this way: Node.js's `http` module supports HTTP keep-alive by default. And this is the same reason you use the `pool` option in Sequelize for database connections - it solves the identical underlying problem, just for database connections. **Creating a connection is expensive, so reuse it** - the same principle applies to TCP connections, database connections, even Redis connections (you will see this in Lesson 4.4). This is a repeating pattern in system design, not something specific to HTTP.
 
 > **A common interview question:** "Why does keep-alive matter?" - answering just "it's faster" is incomplete. A good answer: "Every new connection costs extra round trips for the TCP handshake, plus the TLS handshake if it is HTTPS, which adds meaningful latency proportional to RTT. Keep-alive pays that cost once and amortises it across many requests."
 

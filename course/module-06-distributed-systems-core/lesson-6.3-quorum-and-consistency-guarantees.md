@@ -287,7 +287,7 @@ Version token এই তিনটাই একসাথে ঠিক করে, 
 
 **Tier 1 - Runnable Code** (তিনটা deterministic simulation)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-6.3-session-guarantees/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-6.3-session-guarantees) - `npm install`, তারপর `npm run session`, `npm run prefix`, `npm run quorum`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-6.3-session-guarantees/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-6.3-session-guarantees) - `npm install`, তারপর `npm run session`, `npm run prefix`, `npm run quorum`। Docker লাগবে না। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 `src/replica.ts` এ async replica এর একটা মডেল - lag, মাঝে মাঝে আটকে যাওয়া, ক্রমানুসারে প্রয়োগ, আর `replayedAt()` (Postgres এর `pg_last_wal_replay_lsn()` এর মতো)। বাকি তিনটা file সেই মডেলের উপর তিনটা প্রশ্ন।
 

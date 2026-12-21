@@ -289,7 +289,7 @@ The choice: (a) for an unread count - the error is harmless, the cost is low, an
 
 **Tier 1 - Runnable Code** (three deterministic simulations)
 
-> **Ready to run in the repo:** [`exercises/lesson-6.3-session-guarantees/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-6.3-session-guarantees) - `npm install`, then `npm run session`, `npm run prefix`, `npm run quorum`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-6.3-session-guarantees/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-6.3-session-guarantees) - `npm install`, then `npm run session`, `npm run prefix`, `npm run quorum`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 `src/replica.ts` holds a model of an async replica - lag, occasional stalls, in-order application, and `replayedAt()` (like Postgres's `pg_last_wal_replay_lsn()`). The other three files ask three questions of that model.
 

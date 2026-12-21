@@ -119,7 +119,7 @@ A common conceptual question - "are a load balancer and a reverse proxy the same
 
 **Tier 2 - Infra Setup**
 
-> **It is ready to run in the repo:** [`exercises/lesson-3.3-nginx-reverse-proxy/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-3.3-nginx-reverse-proxy) - `docker compose up` and it runs. The full setup, acceptance criteria, and experiments are in that folder's `README.md`.
+> **It is ready to run in the repo:** [`exercises/lesson-3.3-nginx-reverse-proxy/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-3.3-nginx-reverse-proxy) - `docker compose up` and it runs. The full setup, acceptance criteria, and experiments are in that folder's `README.md`.
 
 We build three identical TypeScript/Express backend instances with Nginx in front of them as a reverse proxy and load balancer. The backend's TypeScript part is verified with `tsc --noEmit` (clean pass). But the full Docker Compose + Nginx integration was **not** verified by running it here - **honestly, you have to run that on your own machine.**
 

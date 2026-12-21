@@ -403,7 +403,7 @@ TaskFlow এ ১০ লাখ comment, প্রতিদিন কয়েক 
 
 **Tier 1 - Runnable Code** (Docker এ Postgres; `inverted` এ Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-8.3-search/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-8.3-search) - `docker compose up -d --wait && npm install && npm run seed`, তারপর `npm run like` আর `npm run inverted`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-8.3-search/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-8.3-search) - `docker compose up -d --wait && npm install && npm run seed`, তারপর `npm run like` আর `npm run inverted`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
 
 `seed` ১০ লাখ comment বানায় একটা নির্দিষ্ট সূত্রে (comment নম্বর i এর text সবসময় একই)। `like` চারটা উপায়ে খোঁজে - index ছাড়া, B-tree, trigram, full-text - সাথে শব্দ বনাম substring, লেখার দাম, আর ভুল বানান। `inverted` একই comment এর উপর নিজের একটা inverted index বানায় - analyzer, posting list, intersection, BM25।
 

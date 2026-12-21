@@ -318,7 +318,7 @@ The general rule: **where the risk of having no limit exceeds the inconvenience 
 
 **Tier 1 - Runnable Code** (Express middleware + real HTTP; no Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-9.5-rate-limiting/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-9.5-rate-limiting) - `npm install`, then `npm run window`, `npm run bucket` and `npm run distributed`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-9.5-rate-limiting/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-9.5-rate-limiting) - `npm install`, then `npm run window`, `npm run bucket` and `npm run distributed`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `window` puts the three window algorithms through the same test - a burst arranged around a window boundary, then the worst case over **every possible start offset** for how much one user can send, and finally how much memory each costs per user at 50,000 users (measuring the heap before and after with `--expose-gc`). `bucket` runs identical arrivals (a burst of 30 at t=0, then 5/s) through a token bucket and a queue-based leaky bucket and draws the **shape of the output** side by side, then shows burst tolerance versus peak downstream load at capacities of 1 / 5 / 10 / 50. `distributed` runs three real Express instances with the same middleware - once with per-instance counting, once with a shared store - and finally prints the real 429 response (`retry-after`, `x-ratelimit-*`).
 

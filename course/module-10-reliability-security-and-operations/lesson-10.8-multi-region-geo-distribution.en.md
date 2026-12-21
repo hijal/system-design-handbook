@@ -394,7 +394,7 @@ The most uncertain is **decide**. In a partial outage (some services slow, some 
 
 **Tier 1 - Runnable Code** (four deterministic models; no cloud account or Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-10.8-multi-region/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.8-multi-region) - `npm install`, then `npm run latency`, `npm run failover`, `npm run conflicts`, `npm run residency`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-10.8-multi-region/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.8-multi-region) - `npm install`, then `npm run latency`, `npm run failover`, `npm run conflicts`, `npm run residency`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `latency` runs users from five cities through four topologies: opening a board, creating a task, stale reads after writes. Plus majority commits across regions. `failover` covers five DR strategies in Singapore's four-hour outage (RTO, RPO, cost), the tail after a DNS change, and three failover policies under a partition. `conflicts` compares three LWW rules and home regions over a day of a million edits. `residency` counts an EU customer's 12 data paths under three designs, and compares a cell's cost with its revenue.
 

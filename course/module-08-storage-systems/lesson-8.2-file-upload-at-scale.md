@@ -488,7 +488,7 @@ HTML এর user: content-type এর নাম দিয়ে কিছু প
 
 **Tier 1 - Runnable Code** (Docker এ SeaweedFS, authentication চালু)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-8.2-file-upload/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-8.2-file-upload) - `docker compose up -d --wait && npm install`, তারপর `npm run through-app`, `npm run presign`, `npm run resume`, `npm run cdn`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-8.2-file-upload/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-8.2-file-upload) - `docker compose up -d --wait && npm install`, তারপর `npm run through-app`, `npm run presign`, `npm run resume`, `npm run cdn`। পুরো setup, acceptance criteria, experiment আর teardown (`docker compose down -v`) ওখানকার `README.md` এ আছে।
 
 `through-app` TaskFlow এর API কে আলাদা process এ চালিয়ে তিনটা upload এর পথ তুলনা করে - app এর memory, খোলা upload, event loop। `presign` presigned PUT/GET এর নিয়ম আসল request দিয়ে যাচাই করে, সাথে confirm ধাপ আর CORS। `resume` ভাঙা network এ একটা PUT আর multipart পাঠায় - connection আসলেই মাঝপথে কাটা - আর শেষে ১০০০ seed এর একটা model। `cdn` একটা ছোট CDN চালিয়ে presigned URL আর CDN token এর cache hit মাপে।
 

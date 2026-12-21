@@ -318,7 +318,7 @@ Think for yourself before looking at the answers. Write at least two or three li
 
 **Tier 1 - Runnable Code** (three deterministic models and a real Express + Zod hybrid feed service; no Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-11.4-news-feed/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.4-news-feed) - `npm install`, then `npm run estimate`, `npm run fanout`, `npm run read`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-11.4-news-feed/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.4-news-feed) - `npm install`, then `npm run estimate`, `npm run fanout`, `npm run read`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `estimate` works out traffic and the writes, reads and cache of push, pull and hybrid from a power law follower distribution (fitted to an average of 200). `fanout` runs a 10-minute fan-out queue, with celebrities' posts, under three policies. `read` measures the tail of K fetches in a feed read (with hedging) and offset vs cursor on a moving feed. `smoke` runs a real hybrid feed service and shows 10 steps.
 

@@ -394,7 +394,7 @@ traffic        5 মি   (DNS TTL ৬০ s, বা global LB এ এক ক্�
 
 **Tier 1 - Runnable Code** (চারটা deterministic model; cloud account বা Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.8-multi-region/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.8-multi-region) - `npm install`, তারপর `npm run latency`, `npm run failover`, `npm run conflicts`, `npm run residency`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.8-multi-region/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.8-multi-region) - `npm install`, তারপর `npm run latency`, `npm run failover`, `npm run conflicts`, `npm run residency`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `latency` পাঁচটা শহরের user কে চারটা topology তে চালায়: board খোলা, task তৈরি, লেখার পরে পুরনো পড়া। সাথে region জুড়ে majority এর commit। `failover` এ সিঙ্গাপুরের চার ঘণ্টার বিভ্রাটে পাঁচটা DR কৌশল (RTO, RPO, খরচ), DNS বদলানোর পরের লেজ, আর partition এ তিনটা failover এর নীতি। `conflicts` এক দিনের ১০ লাখ edit এ LWW এর তিনটা নিয়ম আর home region তুলনা করে। `residency` একজন EU customer এর data এর ১২টা পথ তিনটা নকশায় গোনে, আর একটা cell এর দাম তার আয়ের সাথে মেলায়।
 

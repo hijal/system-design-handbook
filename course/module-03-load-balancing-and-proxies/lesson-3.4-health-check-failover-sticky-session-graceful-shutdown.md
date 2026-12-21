@@ -93,7 +93,7 @@ Lesson 3.2 তে আমরা IP Hash সম্পর্কে শিখেছ�
    গেছে) - তখনই server টা সম্পূর্ণ বন্ধ করা
 ```
 
-Node.js/Express এ practically এটা implement হয় SIGTERM signal handle করে - server নতুন connection নেওয়া বন্ধ করে, কিন্তু existing connection গুলো শেষ হতে দেয়, তারপর process exit করে। এটা এমন একটা pattern যেটা যেকোনো production system এ deployment এর সময় সরাসরি প্রাসঙ্গিক - এটা বিস্তারিত আমরা Module 10.6 (Deployment strategies - blue-green, canary) এ আরও গভীরে দেখব।
+Node.js/Express এ practically এটা implement হয় SIGTERM signal handle করে - server নতুন connection নেওয়া বন্ধ করে, কিন্তু existing connection গুলো শেষ হতে দেয়, তারপর process exit করে। এটা এমন একটা pattern যেটা যেকোনো production system এ deployment এর সময় সরাসরি প্রাসঙ্গিক - এটা বিস্তারিত আমরা Lesson 10.6 (Deployment strategies - blue-green, canary) এ আরও গভীরে দেখব।
 
 > **Trade-off Table - এই lesson এর concept গুলো**
 
@@ -111,7 +111,7 @@ Node.js/Express এ practically এটা implement হয় SIGTERM signal han
 
 একটা common (Kubernetes-প্রভাবিত, কিন্তু general concept হিসেবেও গুরুত্বপূর্ণ) terminology distinction - **Liveness vs Readiness**। "Liveness check" জিজ্ঞেস করে "server টা কি বেঁচে আছে (crash করেনি)?", আর "Readiness check" জিজ্ঞেস করে "server টা কি **এই মুহূর্তে** নতুন traffic নেওয়ার জন্য প্রস্তুত?" (হয়তো এটা বেঁচে আছে, কিন্তু startup এ এখনও database connection সম্পূর্ণ হয়নি, বা graceful shutdown চলছে)। একটা ভালো `/health` endpoint এই দুটো প্রশ্নের আলাদা উত্তর দিতে পারা উচিত - শুধু "OK" বলে দেওয়া যথেষ্ট গভীর না production system এ।
 
-আরেকটা প্রশ্ন যেটা প্রায়ই আসে - "Zero-downtime deployment কীভাবে করবেন?" এখানে Graceful Shutdown + Load Balancer এর draining ক্ষমতা একসাথে mention করা উচিত - নতুন version এর server চালু করা, LB কে ধীরে ধীরে নতুন version এ traffic পাঠাতে বলা, পুরনো version কে drain করে তারপর বন্ধ করা - এই পুরো pattern টাকে বলে **Rolling Deployment** (Module 10.6 এ বিস্তারিত)।
+আরেকটা প্রশ্ন যেটা প্রায়ই আসে - "Zero-downtime deployment কীভাবে করবেন?" এখানে Graceful Shutdown + Load Balancer এর draining ক্ষমতা একসাথে mention করা উচিত - নতুন version এর server চালু করা, LB কে ধীরে ধীরে নতুন version এ traffic পাঠাতে বলা, পুরনো version কে drain করে তারপর বন্ধ করা - এই পুরো pattern টাকে বলে **Rolling Deployment** (Lesson 10.6 এ বিস্তারিত)।
 
 ---
 

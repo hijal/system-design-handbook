@@ -138,7 +138,7 @@ vnode / node          heaviest       lightest  points on ring   lookup steps
 
 1. **Virtual node ছাড়া ring প্রায় অর্থহীন।** একটা বিন্দুতে সবচেয়ে ভারী node ন্যায্য ভাগের **৩ গুণ**, আর সবচেয়ে হালকাটা প্রায় কিছুই পায় না (০.০২x)। এটা একটা ব্যতিক্রমী দুর্ভাগ্য না - ১০টা এলোমেলো বিন্দু বৃত্তকে এরকম অসমানভাবেই ভাগ করে।
 2. **উন্নতি কমতে কমতে আসে।** ১০ থেকে ১০০ এ ভারীটা ১.৫১x থেকে ১.১৫x; ১০০ থেকে ১০০০ এ মাত্র ১.১৫x থেকে ১.০৪x। মোটা দাগে বিচ্যুতিটা virtual node সংখ্যার বর্গমূলের বিপরীতে কমে - ১০০ গুণ বিন্দু দিয়ে বিচ্যুতি মাত্র ~১০ গুণ কমে।
-3. **Lookup এর দাম লগারিদমিক, কিন্তু বাকি দাম সরাসরি।** ১০ থেকে ১০,০০০ বিন্দুতে binary search ৬.৭ থেকে ১৩.৩ ধাপ - হাজার গুণ বিন্দু, দ্বিগুণ কাজ, সেটা নগণ্য। কিন্তু ring এর memory, আর node যোগ-বাদের সময় ring নতুন করে বানানো আর **প্রতিটা client এ পৌঁছানো**, বিন্দু সংখ্যার সাথে সরাসরি বাড়ে। হাজার হাজার client এর প্রত্যেকে ১০,০০০ বিন্দুর ring রাখলে সেটা আর নগণ্য না।
+3. **Lookup এর দাম লগারিদমিক, কিন্তু বাকি দাম সরাসরি।** ১০০ থেকে ১০,০০০ বিন্দুতে (প্রতি node এ ১০ থেকে ১,০০০ vnode) binary search ৬.৭ থেকে ১৩.৩ ধাপ - একশো গুণ বিন্দু, দ্বিগুণ কাজ (আর ১০ থেকে ১০,০০০ বিন্দুতে ৩.৪ থেকে ১৩.৩ ধাপ - হাজার গুণ বিন্দুতে ~৪ গুণ কাজ), সেটা নগণ্য। কিন্তু ring এর memory, আর node যোগ-বাদের সময় ring নতুন করে বানানো আর **প্রতিটা client এ পৌঁছানো**, বিন্দু সংখ্যার সাথে সরাসরি বাড়ে। হাজার হাজার client এর প্রত্যেকে ১০,০০০ বিন্দুর ring রাখলে সেটা আর নগণ্য না।
 
 আর একটা সুবিধা যেটা টেবিলে নেই কিন্তু ১.২ এর দ্বিতীয় টেবিলে দেখেছেন: অনেক virtual node মানে একটা node মরলে তার key **সবার মধ্যে** ছড়ায় (২৯/১৯/২৫/২৭%)। একই কারণে নতুন node যোগ হলে সে data **সবার কাছ থেকে একটু একটু** টানে - একজনের কাছ থেকে সব না। Storage system এ (Cassandra এর মতো) এর মানে নতুন node কে ভরানো অনেকগুলো পুরনো node থেকে সমান্তরালে চলে।
 
@@ -392,7 +392,7 @@ bounded load, c = 1.25               1.25x                 1.25x                
 
 **Tier 1 - Runnable Code** (deterministic simulation; Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.1-consistent-hashing/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.1-consistent-hashing) - `npm install`, তারপর `npm run rebalance`, `npm run vnodes`, `npm run cache`, `npm run compare`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-10.1-consistent-hashing/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.1-consistent-hashing) - `npm install`, তারপর `npm run rebalance`, `npm run vnodes`, `npm run cache`, `npm run compare`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 একটা hash ring (virtual node, weight, আর replica বাছাইয়ের তিনটা নিয়ম), আর তার পাশে `hash % N`, rendezvous hashing আর jump hash - সবাই একই `Router` interface এ। `rebalance` node যোগ আর বাদে কত key নড়ে, কোথায় যায়, আর মরা node এর ভার কে নেয় সেটা গোনে। `vnodes` virtual node এর সংখ্যা বনাম ভাগের সমতা, weight, আর ৬টা node / ৩টা AZ এ replica এর তিন নিয়ম পাশাপাশি দেখায়। `cache` TaskFlow এর গল্পটা চালায় - গরম cache এ ৩ থেকে ৪ node, প্রথম সেকেন্ডে DB তে কত query; তারপর একটা node ৩০ সেকেন্ড বাইরে থেকে পুরনো data নিয়ে ফিরলে কত stale read। `compare` তিনটা পদ্ধতি পাশাপাশি রাখে, আর শেষে Zipf traffic এ hot key আর bounded load।
 

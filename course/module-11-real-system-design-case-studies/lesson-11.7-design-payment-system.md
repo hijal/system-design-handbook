@@ -340,7 +340,7 @@ Smoke এর ধাপ ১১: PSP এর report এ `pay_3` দুবার (PS
 
 **Tier 1 - Runnable Code** (চারটা deterministic model আর একটা আসল Express + Zod payment service, fake PSP আর HMAC দেওয়া webhook সহ; Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.7-payment-system/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.7-payment-system) - `npm install`, তারপর `npm run estimate`, `npm run timeout`, `npm run ledger`, `npm run reconcile`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.7-payment-system/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.7-payment-system) - `npm install`, তারপর `npm run estimate`, `npm run timeout`, `npm run ledger`, `npm run reconcile`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `estimate` চাপ, টাকা, ভুলের দাম, ledger এর আকার আর একটা payment এর টাকার পথ হিসাব করে। `timeout` PSP timeout এর চারটা নীতি আর crash এ লেখার দুটো ক্রম মাপে। `ledger` একটা গরম merchant সহ balance column আর double-entry এর চারটা নকশা virtual time এ চালায়, আর float বনাম পয়সা আর rounding দেখায়। `reconcile` একটা দিনের data তে তিনটা মেলানোর নিয়ম তুলনা করে। `smoke` একটা আসল payment service কে fake PSP সহ ১৩টা ধাপে চালায়।
 

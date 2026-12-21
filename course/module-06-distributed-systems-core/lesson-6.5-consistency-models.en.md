@@ -280,7 +280,7 @@ So the "strongly consistent" claim is wrong - `SERIALIZABLE` speaks about one la
 
 **Tier 1 - Runnable Code** (deterministic)
 
-> **Ready to run in the repo:** [`exercises/lesson-6.5-consistency-models/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-6.5-consistency-models) - `npm install`, then `npm run models` and `npm run jepsen`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-6.5-consistency-models/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-6.5-consistency-models) - `npm install`, then `npm run models` and `npm run jepsen`. No Docker needed. The full setup, acceptance criteria and experiments are in that folder's `README.md`.
 
 `checker.ts` has checkers for six models - searching for a possible line for linearizable and sequential (backtracking + memo), happens-before for causal (6.4), and direct checks for the session guarantees. `models.ts` holds seven incidents from Modules 5–6, `jepsen.ts` four simulated systems.
 

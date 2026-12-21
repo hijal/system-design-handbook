@@ -146,7 +146,7 @@ Shard key পরে বদলানো প্রায় নতুন করে
 1. **অনেক আলাদা মান** - শুধু ৫টা মান থাকলে ৫টার বেশি shard কখনো কাজে আসবে না
 2. **Data আর load সমানভাবে ভাগ করে** - কোনো একটা মান অস্বাভাবিক বড় না
 3. **সবচেয়ে ঘন ঘন চলা query গুলো এক shard এ শেষ হয়** - Lesson 5.1 এর access pattern আবার
-4. **যা একসাথে transaction এ বদলায়, তা একসাথে থাকে** - কারণ shard পেরোলে transaction নেই (১.৫)
+4. **যা একসাথে transaction এ বদলায়, তা একসাথে থাকে** - কারণ shard পেরোলে transaction নেই (১.৬)
 
 Exercise এর `npm run keys` একই দিনের ১০ লাখ write চারটা ভিন্ন key দিয়ে ৪টা shard এ ভাগ করে দেখায় (৪০% write একটা বিশাল workspace থেকে):
 
@@ -319,7 +319,7 @@ Data সরানোর কাজটা নিজেও কঠিন - চাল
 
 **Tier 1 - Runnable Code** (Docker এ ৩টা Postgres)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.8-sharding/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.8-sharding) - `docker compose up -d --wait && npm install`, তারপর `npm run partition`, `npm run shard`, `npm run keys`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.8-sharding/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.8-sharding) - `docker compose up -d --wait && npm install`, তারপর `npm run partition`, `npm run shard`, `npm run keys`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 তিনটা আলাদা Postgres, প্রতিটা একটা shard। `partition` একটা database এর ভেতরে মাস অনুযায়ী partitioning মাপে; `shard` `workspaceId` দিয়ে আসল routing, scatter-gather আর shard পেরোনো কাজ দেখায়; `keys` database ছাড়া (deterministic) shard key আর resharding এর হিসাব করে। Sandbox এ চালিয়ে যাচাই করা হয়েছে: `tsc --noEmit` clean; `partition` দুবার, `shard` আর `keys` তিনবার - shard এর ভাগ আর `keys` এর সংখ্যা প্রতিবার হুবহু এক।
 

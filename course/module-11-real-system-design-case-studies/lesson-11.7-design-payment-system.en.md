@@ -340,7 +340,7 @@ Think for yourself before looking at the answers. Write at least two or three li
 
 **Tier 1 - Runnable Code** (four deterministic models and a real Express + Zod payment service, with a fake PSP and HMAC-signed webhooks; no Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-11.7-payment-system/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.7-payment-system) - `npm install`, then `npm run estimate`, `npm run timeout`, `npm run ledger`, `npm run reconcile`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-11.7-payment-system/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.7-payment-system) - `npm install`, then `npm run estimate`, `npm run timeout`, `npm run ledger`, `npm run reconcile`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `estimate` works out the load, the money, the price of mistakes, the ledger's size and the path of one payment's money. `timeout` measures four policies for PSP timeouts and two write orders under crashes. `ledger` runs four designs, balance column and double-entry, with a hot merchant, in virtual time, and shows float vs cents and rounding. `reconcile` compares three matching rules on one day's data. `smoke` runs a real payment service with a fake PSP through 13 steps.
 

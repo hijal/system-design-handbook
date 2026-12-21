@@ -328,7 +328,7 @@ Smoke এর ধাপ ৩-৪ এটা চালায়: bob এর ৫০�
 
 **Tier 1 - Runnable Code** (চারটা deterministic model আর একটা আসল Express + Zod notification service, fake provider সহ; Docker লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.5-notification-system/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.5-notification-system) - `npm install`, তারপর `npm run estimate`, `npm run queue`, `npm run retry`, `npm run aggregate`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.5-notification-system/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.5-notification-system) - `npm install`, তারপর `npm run estimate`, `npm run queue`, `npm run retry`, `npm run aggregate`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `estimate` চাপ, campaign, channel ধরে খরচ, মরা token আর ইতিহাস হিসাব করে। `queue` provider এর সীমার নিচে campaign আর OTP কে চারটা নীতিতে চালায়। `retry` timeout আর ব্যর্থতায় retry, idempotency key আর failover, আর provider এর outage এ backoff বনাম breaker মাপে। `aggregate` viral like এর চারটা নীতি আর রাতের নীরবতা দেখায়। `smoke` একটা আসল notification service কে fake provider সহ ১০টা ধাপে চালায়।
 

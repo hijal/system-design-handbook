@@ -1,3 +1,5 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createCatalog, lessonDescription } from './catalog';
 import { renderLesson } from './render';
@@ -141,5 +143,24 @@ describe('lesson rendering', () => {
 		);
 		expect(description.length).toBeLessThanOrEqual(160);
 		expect(description).toMatch(/word\d+…$/);
+	});
+	it('links every exercise GitHub URL in course/ to the real repository and existing directory', () => {
+		const repoPrefix = 'https://github.com/hijal/system-design-handbook/tree/main/';
+		let checked = 0;
+		for (const mod of readdirSync('course')) {
+			if (!mod.startsWith('module-')) continue;
+			for (const file of readdirSync(join('course', mod))) {
+				if (!file.endsWith('.md')) continue;
+				const raw = readFileSync(join('course', mod, file), 'utf8');
+				for (const match of raw.matchAll(/https:\/\/github\.com\/hijal\/[^\s)"'`]+/g)) {
+					const url = match[0];
+					expect(url.startsWith(repoPrefix), `${mod}/${file}: wrong repo URL ${url}`).toBe(true);
+					const relPath = url.slice(repoPrefix.length).replace(/\/$/, '');
+					expect(existsSync(relPath), `${mod}/${file}: missing path ${relPath}`).toBe(true);
+					checked++;
+				}
+			}
+		}
+		expect(checked).toBeGreaterThanOrEqual(94);
 	});
 });

@@ -600,7 +600,7 @@ And a third thing almost always comes up in the postmortem: someone noticed with
 
 **Tier 1 - Runnable Code** (five deterministic scripts; no network, identity provider, CDN or Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-10.5-security-jwt-oauth-ddos/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.5-security-jwt-oauth-ddos) - `npm install`, then `npm run authz`, `npm run sessions`, `npm run oauth`, `npm run secrets`, `npm run abuse`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-10.5-security-jwt-oauth-ddos/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.5-security-jwt-oauth-ddos) - `npm install`, then `npm run authz`, `npm run sessions`, `npm run oauth`, `npm run secrets`, `npm run abuse`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `authz` has naive and strict verifiers with real RS256 tokens, a BOLA scan over 60,000 boards, UUIDs versus leaked ids, and the route × actor matrix test. `sessions` runs 60,000 sessions for 8 hours under six token policies (revocation delay, identity load, outage tolerance), plus two refresh-token-theft scenarios. `oauth` has an authorization server and a client, four attacks × five sets of defences, and ID tokens versus access tokens. `secrets` has a secret scanner on a small git history, the lifetime of 1,000 leaks under four policies, and splitting secrets per service. `abuse` has 1.2 million attempts of credential stuffing under six policies, and volumetric and L7 floods.
 

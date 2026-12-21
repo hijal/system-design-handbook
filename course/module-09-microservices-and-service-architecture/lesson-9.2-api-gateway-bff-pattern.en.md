@@ -328,7 +328,7 @@ Putting the user's JWT in the event is wrong because: (a) a token is a bearer cr
 
 **Tier 1 - Runnable Code** (separate Node processes as separate services; no Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-9.2-gateway-bff/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-9.2-gateway-bff) - `npm install`, then `npm run bff` and `npm run gateway`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-9.2-gateway-bff/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-9.2-gateway-bff) - `npm install`, then `npm run bff` and `npm run gateway`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `bff` opens a "task detail" page three ways - the browser calling three services itself, through the web BFF, and through the mobile BFF - under desktop and mobile network models, measuring requests, steps, bytes and time; and it verifies that the web BFF's page and the browser's own stitched page are identical. `gateway` runs a toy gateway: the cost of the extra hop, token verification and reaching the service directly past the gateway (in both trust and signed modes), and canary routing by user.
 

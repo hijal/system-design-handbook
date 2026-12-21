@@ -474,7 +474,7 @@ Think for yourself before looking at the answers. Write at least two or three li
 
 **Tier 1 - Runnable Code** (three deterministic models and a real Express + Zod shortener; no Docker or database needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-11.1-url-shortener/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.1-url-shortener) - `npm install`, then `npm run estimate`, `npm run keygen`, `npm run redirect`, `npm run smoke` (and `npm run serve` to play with it yourself). The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-11.1-url-shortener/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.1-url-shortener) - `npm install`, then `npm run estimate`, `npm run keygen`, `npm run redirect`, `npm run smoke` (and `npm run serve` to play with it yourself). The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `estimate` works out traffic, storage, the keyspace and the price of the tools. `keygen` runs the four ways of making codes and range allocation: retries, collisions (against the birthday estimate), finding by guessing, and a full check that the permutation is one-to-one. `redirect` measures an LRU cache under Zipf traffic, the hot key, 301 vs 302 (analytics and disabling links), and the memory for unique visitors. `smoke` runs a real Express server (validation with Zod, the range allocator, the Feistel permutation, the click buffer) and checks 18 steps and 10,000 links.
 

@@ -328,7 +328,7 @@ So you need both, and they do different things - the breaker works on time, the 
 
 **Tier 1 - Runnable Code** (real HTTP servers on separate ports; no Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-9.4-discovery-breaker-bulkhead/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-9.4-discovery-breaker-bulkhead) - `npm install`, then `npm run discovery`, `npm run circuit` and `npm run isolation`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-9.4-discovery-breaker-bulkhead/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-9.4-discovery-breaker-bulkhead) - `npm install`, then `npm run discovery`, `npm run circuit` and `npm run isolation`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `discovery` runs three billing instances, kills one, and counts failures for a static list versus a registry with heartbeats and TTL - measuring the TTL window along the way; then it makes an instance "sick" (still heart-beating, but returning 500) to show why the registry is unmoved. `circuit` makes billing 2 seconds slow and counts ops/s, p50 and calls reaching the dying service with and without a breaker, then makes billing healthy and measures recovery through half-open, and finally runs a fallback instead of fail-fast. `isolation` mixes 70% "create task" with 30% "open board" - once on a shared pool, once with separate bulkheads - and reports p50/p99 separately for the two kinds of work.
 

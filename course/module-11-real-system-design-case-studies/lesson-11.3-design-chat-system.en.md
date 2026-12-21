@@ -357,7 +357,7 @@ Think for yourself before looking at the answers. Write at least two or three li
 
 **Tier 1 - Runnable Code** (three deterministic models and a real two-gateway chat with `ws`; no Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-11.3-chat-system/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.3-chat-system) - `npm install`, then `npm run estimate`, `npm run gateway`, `npm run delivery`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-11.3-chat-system/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.3-chat-system) - `npm install`, then `npm run estimate`, `npm run gateway`, `npm run delivery`, `npm run smoke`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `estimate` works out connections, memory, gateways, heartbeats, fan-out, receipts, storage and presence. `gateway` compares four routing paths, runs four reconnect policies after a gateway crash (with the cost of rejections), and counts the messages lost while the registry is stale. `delivery` measures three delivery policies on a network losing 3% of packets, and four ordering rules in a group. `smoke` runs 11 steps with two real WebSocket gateways, a `ChatCore` and three users.
 

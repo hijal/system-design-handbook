@@ -456,7 +456,7 @@ The choice: for TaskFlow, (b) - deadlines change often, and there's no reason to
 
 **Tier 1 - Runnable Code** (Redis in Docker; the API, the worker and a fake email provider as separate Node processes)
 
-> **Ready to run in the repo:** [`exercises/lesson-7.3-bullmq/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-7.3-bullmq) - `docker compose up -d --wait && npm install`, then `npm run scenario` (with `CRASH=api`, `CRASH=worker-kill`, `CRASH=worker-term`, `FAIL_RATE=0.3`, `DOUBLE_SUBMIT=1`) and `npm run inspect`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in that folder's `README.md`.
+> **Ready to run in the repo:** [`exercises/lesson-7.3-bullmq/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-7.3-bullmq) - `docker compose up -d --wait && npm install`, then `npm run scenario` (with `CRASH=api`, `CRASH=worker-kill`, `CRASH=worker-term`, `FAIL_RATE=0.3`, `DOUBLE_SUBMIT=1`) and `npm run inspect`. The full setup, acceptance criteria, experiments and teardown (`docker compose down -v`) are in that folder's `README.md`.
 
 `api.ts` is the producer, `worker.ts` the consumer (with graceful shutdown), `provider.ts` a fake email provider that counts which email was delivered how many times, and `scenario.ts` runs everyone, generates load, kills someone when needed, and reconciles at the end - who was given a `202` versus what actually reached the provider.
 

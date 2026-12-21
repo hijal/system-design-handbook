@@ -324,7 +324,7 @@ over 296 hours a month                   333,367             $40,004         $22
 
 **Tier 1 - Runnable Code** (চারটা deterministic model আর একটা আসল Express + Zod VOD service, HLS এর playlist সহ; Docker বা ffmpeg লাগে না)
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.6-video-streaming/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-11.6-video-streaming) - `npm install`, তারপর `npm run estimate`, `npm run transcode`, `npm run abr`, `npm run cdn`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-11.6-video-streaming/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-11.6-video-streaming) - `npm install`, তারপর `npm run estimate`, `npm run transcode`, `npm run abr`, `npm run cdn`, `npm run smoke`। পুরো setup, acceptance criteria আর experiment ওখানকার `README.md` এ আছে।
 
 `estimate` egress, bandwidth, upload, storage, transcoding আর মাসিক খরচ হিসাব করে। `transcode` চারটা pipeline এর নকশা spot worker এর বাধা সহ চালায়। `abr` ওঠানামা করা network এ পাঁচটা bitrate নীতি মাপে। `cdn` জনপ্রিয়তার বণ্টন থেকে edge এর জায়গা, লম্বা লেজ আর AV1 এর অর্থনীতি হিসাব করে। `smoke` একটা আসল VOD service চালিয়ে upload থেকে player পর্যন্ত ১২টা ধাপ দেখায়।
 

@@ -190,7 +190,12 @@ In 8.1 you saw that object storage is far cheaper than database disk. Now, withi
 `npm run storage` part A, 24 months: starting with 18 TB of attachments and 14 TB of old versions (8.1's versioning, without a lifecycle), 1.2 TB new per month (+3%/month). Files are read a lot in their first month, then hardly at all. By count, 60% are small objects (thumbnails, avatars, ~40 KB), but by bytes only 2.9%:
 
 ```
-
+policy                                                     month 1  month 24  total, 24 months  transition fee  retrieval fee
+all Standard, old versions forever                            $775    $2,066           $32,424             $0             $0
++ old versions deleted at 30 days                             $453    $1,386           $20,859             $0             $0
++ everything to IA at 30 days (small ones too)                $280      $877           $13,336           $473           $240
++ only ≥128 KB to IA, Glacier IR at 180 days                  $126      $479            $7,445           $462           $364
+the same, exporting 3.0 TB of old files in month 18           $126      $479            $7,533           $462           $452
 ```
 
 - **The old-version lifecycle alone is a third.** Versioning is on (to protect against accidental deletes, 8.1), but old versions are never deleted. Over 24 months, 30.5 TB of old versions nobody will ever read. One rule: "delete old versions after 30 days."
@@ -463,7 +468,7 @@ The biggest driver is **events** (the number of emails), not compute. This is a 
 
 **Tier 1 - Runnable Code** (four deterministic cost models; no cloud account or Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-10.7-cost/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-10.7-cost) - `npm install`, then `npm run bill`, `npm run capacity`, `npm run storage`, `npm run traffic`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-10.7-cost/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-10.7-cost) - `npm install`, then `npm run bill`, `npm run capacity`, `npm run storage`, `npm run traffic`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `bill` builds TaskFlow's monthly bill in 23 lines (before and after), splits it by plan and by endpoint, and runs four anomaly detectors over 60 days of daily bills. `capacity` runs a week of traffic one minute at a time under four policies, finds the commitment amount, and measures a DDoS bill stopped in four places. `storage` measures the attachment lifecycle over 24 months, the small-object trap, log ingestion versus retention, and the activity offload. `traffic` compares designs for egress, NAT versus endpoints, and traffic across AZs. `bill`'s app line comes from the same model as `capacity` (`src/fleet.ts`).
 

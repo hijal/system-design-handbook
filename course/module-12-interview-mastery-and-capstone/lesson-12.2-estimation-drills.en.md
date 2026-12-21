@@ -143,7 +143,7 @@ For each: the exact calculation (from `npm run answers`), one rounded-in-your-he
 
 **8. Fan-out tail - ~39.5%.** The chance that every shard is fast is 0.99⁵⁰ = 60.5%; so at least one slow = **39.5%**. In your head: 50 × 1% = 50% (n × p = 0.5, not "small", so the approximation says a bit too much). **So:** a rare per-shard tail becomes a common per-request tail. Hedged requests, or fan out to fewer shards (11.4).
 
-**9. Availability chain - ~129 minutes/month.** 0.999³ = 99.7%; (1 − 0.997) × 43,200 = **129.5**. In your head: 3 × 0.1% = 0.3%, × 43,200 ≈ 130 (here n × p = 0.003, very small, so the approximation is nearly perfect). **So:** three times one service's budget. If the product promises 99.9% for the whole, take one service off the path or make it async (1.5, 10.3).
+**9. Availability chain - ~129.5 minutes/month.** 0.999³ = 99.7003%; (1 − 0.999³) × 43,200 = **129.5** (using rounded 99.7%: 129.6). In your head: 3 × 0.1% = 0.3%, × 43,200 ≈ 130 (here n × p = 0.003, very small, so the approximation is nearly perfect). **So:** three times one service's budget. If the product promises 99.9% for the whole, take one service off the path or make it async (1.5, 10.3).
 
 **10. Log volume - ~1,080 GB/day.** 500 × 50 × 500 B = 12.5 MB/s; × 86,400 = **1,080 GB** (~1 TB). In your head: 12.5 MB × 10⁵ = 1,250 GB. **So:** ~32 TB in 30 days in a search cluster. Sample the debug logs, keep metrics for trends, move old logs to object storage (10.4, 10.7).
 
@@ -163,7 +163,7 @@ drill                                      exact  in your head    off by
 worst rounding error: 1.27×
 ```
 
-(The other five had nothing to round, 1.00×.) The biggest error across the ten is **1.27×**, and even that isn't from rounding but from the n × p approximation (drill 8). No decision changes at this size of error: both 60,000 and 69,000 need a cache.
+(The other five had essentially no rounding error, 1.00×.) The biggest error across the ten is **1.27×**, and even that isn't from rounding but from the n × p approximation (drill 8). No decision changes at this size of error: both 60,000 and 69,000 need a cache.
 
 Part B makes **one step** wrong in the same chains:
 
@@ -291,7 +291,7 @@ Think before you look at the answers. Write at least two or three lines in your 
 
 **Tier 1 - Runnable Code** (an interactive drill that times you and checks your answers, and a script that measures the effect of rounding and of wrong steps; no Docker needed)
 
-> **Ready to run in the repo:** [`exercises/lesson-12.2-estimation-drills/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-12.2-estimation-drills) - `npm install`, then `npm run drill`, `npm run answers`, `npm run rounding`. The full setup, acceptance criteria and experiments are in the `README.md` there.
+> **Ready to run in the repo:** [`exercises/lesson-12.2-estimation-drills/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-12.2-estimation-drills) - `npm install`, then `npm run drill`, `npm run answers`, `npm run rounding`. The full setup, acceptance criteria and experiments are in the `README.md` there.
 
 `drill` shows the ten questions one at a time, times each one, compares your answer (written like `70k` or `20 GB`, validated with Zod) with the reference, and gives a summary at the end: how many within 2×, how many within 10×, how many over the time limit. `answers` shows each drill's chain step by step. `rounding` gives the three tables in 1.5 above.
 

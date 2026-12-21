@@ -183,13 +183,13 @@ Technical গভীরতা         _        _
 ```
 Commit (metadata এ লেখা): ১ কোটি × ২০ = ২ × ১০⁸/দিন; ÷ ১০⁵ ≈ ২,০০০/s (ঠিক ~২,৩০০), × ৩ → ~৭,০০০/s peak
 Upload এর bytes:         ২ × ১০⁸ × ৫০০ KB = ১০০ TB/দিন ≈ ১ GB/s ≈ ৮ Gbps গড়, peak ~২৫ Gbps
-Download:                প্রতিটা বদল গড়ে ~২টা অন্য device এ → ~২০০ TB/দিন, মাসে ~৬ PB egress
+Download:                প্রতিটা বদল গড়ে ~১টা অন্য device এ → ~১০০ TB/দিন, মাসে ~৩ PB egress
 মোট storage:             ৫ কোটি × ২ GB = ১০⁸ GB = ১০০ PB (version আর dedupe এর আগে)
 Metadata:                ৫ কোটি × ১,০০০ file = ৫ × ১০¹⁰ entry × ~৫০০ B ≈ ২৫ TB (version বাদে)
 Online connection:       ১ কোটি × ২ device × ~৫০% online = ~১ কোটি; ২ লাখ প্রতি gateway, ৫০% headroom → ~১০০ gateway
 ```
 
-"তাই": (১) **Bytes আর metadata দুটো আলাদা জগৎ।** ১০০ PB এর bytes object storage এ (8.1), আর API server কখনো bytes ছোঁয় না: client presigned URL এ সরাসরি পাঠায় (8.2)। (২) **Metadata একটা database এ আঁটে না:** ২৫ TB আর ৭,০০০ commit/s, তাই শুরু থেকেই shard। কী দিয়ে shard, সেটা পরে বড় প্রশ্ন হবে। (৩) **Egress এর বিল একটা প্রধান খরচ** (11.6 এর মতো): মাসে ~৬ PB। তাই যা বদলেছে শুধু সেটা পাঠানো, পুরো file না। (৪) ~১ কোটি খোলা connection মানে 11.3 এর gateway।
+"তাই": (১) **Bytes আর metadata দুটো আলাদা জগৎ।** ১০০ PB এর bytes object storage এ (8.1), আর API server কখনো bytes ছোঁয় না: client presigned URL এ সরাসরি পাঠায় (8.2)। (২) **Metadata একটা database এ আঁটে না:** ২৫ TB আর ৭,০০০ commit/s, তাই শুরু থেকেই shard। কী দিয়ে shard, সেটা পরে বড় প্রশ্ন হবে। (৩) **Egress এর বিল একটা প্রধান খরচ** (11.6 এর মতো): মাসে ~৩ PB। তাই যা বদলেছে শুধু সেটা পাঠানো, পুরো file না। (৪) ~১ কোটি খোলা connection মানে 11.3 এর gateway।
 
 **10:00–20:00 - High-level, data model, API।**
 
@@ -270,7 +270,7 @@ _Push-back (জেতানো বনাম দুটো রাখা):_ "দু
 ### ১.৬ এই প্রশ্নে candidate রা সাধারণত কোথায় পড়ে
 
 - _"Upload এর API সরাসরি API server এ, তারপর server S3 এ পাঠায়।"_ - ৮-২৫ Gbps এর bytes app server এর মধ্য দিয়ে। 12.1 এর ভুল ২: নিজের হিসাবের সংখ্যা থেকে "তাই" টা বের হয়নি। 8.2 এর presigned URL ঠিক এর জন্য।
-- _"File বদলালে পুরো file আবার upload।"_ - ভুল ৮ আর ২: মাসে ~৬ PB egress এর সংখ্যা এটাকে অসম্ভব বলে।
+- _"File বদলালে পুরো file আবার upload।"_ - ভুল ৮ আর ২: মাসে ~৩ PB egress এর সংখ্যা এটাকে অসম্ভব বলে।
 - _"Device গুলো প্রতি ৩০ সেকেন্ডে server কে জিজ্ঞেস করে কিছু বদলেছে কিনা।"_ - ২ কোটি device × প্রতি ৩০ সেকেন্ডে = সেকেন্ডে ~৬.৭ লাখ request, প্রায় সবগুলোর উত্তর "না"। ভুল ২।
 - _"Follow-up ৪ এর পরে: 'তাহলে পুরো নকশা নতুন করে করি।'"_ - বিচার আর যোগাযোগে বড় ক্ষতি, কারণ বাকি সময় যায় পুরনো জিনিস আবার আঁকতে। ঠিক উত্তর: কোন একটা সিদ্ধান্ত ভাঙল, তার নাম, আর শুধু সেটা বদলানো।
 - _"Conflict এ last write wins, কারণ timestamp দিয়ে।"_ - ভুল ৯ আর 6.4: দুটো device এর ঘড়ি আলাদা, আর এক জনের কাজ চুপচাপ হারায়। Push-back এ এটা ধরা পড়ে।
@@ -396,7 +396,7 @@ _Push-back (জেতানো বনাম দুটো রাখা):_ "দু
 Completed: Module 1 – 11 (সম্পূর্ণ, exit challenge সহ), 12.1, 12.2, 12.3
 Current: 12.4 - Mock Interview #2 (file sync, Dropbox এর মতো)
 TaskFlow state: Module 10 এর শেষ অবস্থায় (আজ পাশে)।
-Mock #2 - ১ কোটি DAU, ৫ কোটি user × ২ GB = ১০০ PB; peak ~৭,০০০ commit/s, upload ~২৫ Gbps, মাসে ~৬ PB egress, metadata
+Mock #2 - ১ কোটি DAU, ৫ কোটি user × ২ GB = ১০০ PB; peak ~৭,০০০ commit/s, upload ~২৫ Gbps, মাসে ~৩ PB egress, metadata
 ~২৫ TB, ~১ কোটি online connection (~১০০ gateway)। Bytes presigned URL এ object storage এ (content hash এর block,
 content-defined chunking - fixed block এ শুরুতে এক byte ঢোকালে পুরো file); metadata namespace ধরে shard করা change journal
 এ (seq, cursor)। Commit: block আগে, তারপর atomic metadata - অর্ধেক file দৃশ্যমান না। Sync: "দেখুন" এর খবর + cursor থেকে

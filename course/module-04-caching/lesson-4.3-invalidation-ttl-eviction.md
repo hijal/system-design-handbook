@@ -161,7 +161,7 @@ TTL আর invalidation, দুটোই "data টা আর ঠিক নেই
 
 Redis এ আপনি একটা memory সীমা ঠিক করে দিন, আর বলে দিন সীমা ছাড়ালে সে কী করবে:
 
-```bash
+```
 maxmemory 2gb
 maxmemory-policy allkeys-lru
 ```

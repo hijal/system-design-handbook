@@ -370,7 +370,7 @@ indexes (besides the PK)   time               WAL        total index size
 
 **Tier 1 - Runnable Code**
 
-> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.4-indexing/`](https://github.com/hijal/system-design/tree/main/exercises/lesson-5.4-indexing) - `docker compose up -d --wait && npm install && npm run seed`, তারপর `npm run lab` আর `npm run writecost`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
+> **Repo তে চালানোর মতো অবস্থায় আছে:** [`exercises/lesson-5.4-indexing/`](https://github.com/hijal/system-design-handbook/tree/main/exercises/lesson-5.4-indexing) - `docker compose up -d --wait && npm install && npm run seed`, তারপর `npm run lab` আর `npm run writecost`। পুরো setup, acceptance criteria আর experiment গুলো ওখানকার `README.md` এ আছে।
 
 ১০ লাখ task এর একটা lab - ৭টা ধাপে TaskFlow এর আসল query, প্রতিটা ভিন্ন index দিয়ে, `EXPLAIN (ANALYZE, BUFFERS)` এর ফল পাশাপাশি। Index তৈরি হয় `queryInterface.addIndex` দিয়ে, ঠিক যেভাবে Sequelize migration এ লেখা হয়। Sandbox এ চালিয়ে যাচাই করা হয়েছে: `tsc --noEmit` clean, lab কয়েকবার চালিয়ে plan আর pages প্রতিবার একই, `writecost` দুবার চালিয়ে WAL হুবহু একই।
 
