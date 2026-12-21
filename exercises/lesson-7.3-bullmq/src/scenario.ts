@@ -31,7 +31,20 @@ const config = z
 		// every assign sent twice - like a double click, or a client's retry after a timeout
 		DOUBLE_SUBMIT: z.enum(['0', '1']).default('0')
 	})
-	.parse(process.env);
+	.parse({
+		PHASE_MS: process.env.PHASE_MS,
+		SLOW_LATENCY_MS: process.env.SLOW_LATENCY_MS,
+		ASSIGN_RPS: process.env.ASSIGN_RPS,
+		CRASH: process.env.CRASH,
+		CRASH_AT_MS: process.env.CRASH_AT_MS,
+		FAIL_RATE: process.env.FAIL_RATE,
+		ATTEMPTS: process.env.ATTEMPTS,
+		WORKER_PROCS: process.env.WORKER_PROCS,
+		CONCURRENCY: process.env.CONCURRENCY,
+		LOCK_MS: process.env.LOCK_MS,
+		STALLED_MS: process.env.STALLED_MS,
+		DOUBLE_SUBMIT: process.env.DOUBLE_SUBMIT
+	});
 
 const NORMAL_LATENCY_MS = 150;
 const CLIENT_TIMEOUT_MS = 5000;
